@@ -1,0 +1,58 @@
+# Valores iniciales para mayor calidad (requiere comprobar que el equipo sostiene la captura). No son mediciones.
+[project]
+schema_version = "1.0"
+output_root = "sessions"
+
+[capture]
+width = 1920
+height = 1080
+fps = 30
+fourcc = "MJPG"
+max_queue_frames_per_camera = 30
+drop_policy = "drop_newest"
+preview_fps = 0
+lock_controls = true
+
+[sync]
+target_fps = 30
+max_pair_skew_ms = 16.7
+allow_partial_pairs = true
+
+# Rellene con los id que devuelve `mocap-core devices list`.
+# [[cameras]]
+# camera_id = "cam0"
+# device_id = "msmf:..."
+# [[cameras]]
+# camera_id = "cam1"
+# device_id = "msmf:..."
+
+[tracking]
+device = "cpu"
+max_workers = 1
+frame_stride = 1
+inference_width = 0   # 0 = resolución original; los recortes de manos usan siempre la original
+hand_roi = "always"
+save_debug_overlay = false
+# [tracking.cameras.cam0]
+# mirrored = true          # solo si el vídeo grabado está en espejo
+# actor_hint = [0.5, 0.5]  # posición del actor si hay más personas
+
+[reconstruction]
+mode = "auto"
+allow_mono_fallback = true
+max_short_gap_frames = 4
+posture = "seated"
+# actor_height_m = 1.75      # escala en modo estimado
+
+[instrument]
+profile = "configs/instrument_example.json"
+contact_mode = "annotated"
+
+[retarget]
+rig_profile = "configs/retarget_mixamo.json"
+root_motion_mode = "in_place"
+export_fps = 30
+
+[export]
+format = "fbx"
+blender_executable = ""      # vacío: PATH, MOCAP_BLENDER o carpeta estándar

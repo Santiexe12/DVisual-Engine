@@ -1,0 +1,720 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dvisual:dvnav:1",
+  "title": "DVisual dvnav spatial v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "dvnav"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "coordinate_system": {
+      "const": {
+        "handedness": "right",
+        "up": "Y",
+        "plane": "XZ"
+      }
+    },
+    "units": {
+      "enum": [
+        "meter",
+        "map_unit"
+      ]
+    },
+    "transform": {
+      "type": "object",
+      "properties": {
+        "world_from_source": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "source_from_world": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "units": {
+          "enum": [
+            "meter",
+            "map_unit"
+          ]
+        },
+        "source_axes": {
+          "type": "string"
+        },
+        "convention": {
+          "type": "string"
+        },
+        "handedness": {
+          "enum": [
+            "preserved",
+            "mirrored"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "world_from_source",
+        "source_from_world",
+        "units",
+        "source_axes",
+        "convention",
+        "handedness",
+        "method",
+        "residuals"
+      ]
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "importer": {
+      "type": "string"
+    },
+    "import_options": {
+      "type": "object"
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "geometry": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "heights": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "collision": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "navigation": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "layers": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "units": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "objects": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "materials": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        },
+        "metadata": {
+          "enum": [
+            "REAL",
+            "ESTIMATED",
+            "MANUAL",
+            "UNAVAILABLE"
+          ]
+        }
+      },
+      "required": [
+        "image",
+        "geometry",
+        "heights",
+        "collision",
+        "navigation",
+        "layers",
+        "units",
+        "objects",
+        "materials",
+        "metadata"
+      ]
+    },
+    "source_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "sha256",
+          "bytes"
+        ]
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_key": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "raster",
+              "vector",
+              "tilelayer",
+              "objectgroup",
+              "imagelayer",
+              "mesh",
+              "mask"
+            ]
+          },
+          "order_key": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "REAL",
+              "ESTIMATED",
+              "MANUAL",
+              "UNAVAILABLE"
+            ]
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "level_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source_key",
+          "kind",
+          "order_key",
+          "source",
+          "confidence",
+          "visible",
+          "locked",
+          "opacity",
+          "level_id"
+        ]
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_key": {
+            "type": "string"
+          },
+          "layer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "geometry_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "triangle_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "REAL",
+              "ESTIMATED",
+              "MANUAL",
+              "UNAVAILABLE"
+            ]
+          },
+          "walkability": {
+            "enum": [
+              "unknown",
+              "suggested",
+              "confirmed",
+              "blocked"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source_key",
+          "layer_id",
+          "level_id",
+          "bounds",
+          "geometry_hash",
+          "triangle_count",
+          "revision",
+          "source",
+          "confidence",
+          "walkability"
+        ]
+      }
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_key": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "height_range": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source_key",
+          "source",
+          "height_range"
+        ]
+      }
+    },
+    "payloads": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "npy",
+              "binary"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "bytes",
+          "kind"
+        ]
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "severity",
+          "code",
+          "message",
+          "details"
+        ]
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "schedules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "portals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "behavior_version": {
+      "const": 1
+    },
+    "behavior_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "condition_keys": {
+      "type": "object"
+    },
+    "population_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "nav_grids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "stage": {
+      "enum": [
+        "ND1_spatial_only",
+        "ND2_behavior_preview"
+      ]
+    },
+    "certification": {
+      "enum": [
+        "geometry_only_not_pathfinding",
+        "preview_not_game_physics"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "project_id",
+    "revision",
+    "source_fingerprint",
+    "coordinate_system",
+    "units",
+    "transform",
+    "bounds",
+    "importer",
+    "import_options",
+    "capabilities",
+    "source_files",
+    "layers",
+    "surfaces",
+    "levels",
+    "payloads",
+    "diagnostics",
+    "routes",
+    "zones",
+    "profiles",
+    "agents",
+    "schedules",
+    "interactions",
+    "portals",
+    "events",
+    "stage",
+    "certification"
+  ]
+}

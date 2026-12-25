@@ -1,0 +1,122 @@
+{
+  "status": "executed",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 9,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "rss_measurement": "sampled process RSS (15 ms), per-case delta; no subprocess",
+  "raster_size": [
+    2048,
+    2048
+  ],
+  "mesh_triangles": 100000,
+  "cases": [
+    {
+      "source": "raster.png",
+      "bytes": 16741,
+      "dimensions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          512.0,
+          0.0,
+          512.0
+        ]
+      ],
+      "triangles": 0,
+      "layers": 1,
+      "surfaces": 0,
+      "import_ms": 44.483,
+      "save_ms": 1.714,
+      "reload_validate_ms": 0.809,
+      "index_ms": 0.007,
+      "preview_size": [
+        1024,
+        1024
+      ],
+      "cold_preview_ms": 470.124,
+      "cold_tiles": {
+        "samples": 16,
+        "p50_ms": 20.602,
+        "p95_ms": 75.369
+      },
+      "warm_viewport": {
+        "samples": 5,
+        "p50_ms": 8.387,
+        "p95_ms": 9.408
+      },
+      "height_queries": null,
+      "cache_hits": 80,
+      "cache_misses": 16,
+      "cache_bytes": 4194304,
+      "phases": {
+        "import": 1,
+        "raster": 1,
+        "save_blobs": 1
+      },
+      "baseline_rss_mib": 47.23,
+      "peak_rss_mib": 84.92,
+      "extra_rss_mib": 37.7
+    },
+    {
+      "source": "grid.obj",
+      "bytes": 2491149,
+      "dimensions": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          250.0,
+          0.0,
+          200.0
+        ]
+      ],
+      "triangles": 100000,
+      "layers": 1,
+      "surfaces": 1,
+      "import_ms": 1299.234,
+      "save_ms": 6.72,
+      "reload_validate_ms": 6.521,
+      "index_ms": 336.83,
+      "preview_size": [
+        512,
+        512
+      ],
+      "cold_preview_ms": 5424.178,
+      "cold_tiles": {
+        "samples": 4,
+        "p50_ms": 1325.559,
+        "p95_ms": 1496.394
+      },
+      "warm_viewport": {
+        "samples": 5,
+        "p50_ms": 2.032,
+        "p95_ms": 2.794
+      },
+      "height_queries": {
+        "samples": 100,
+        "p50_ms": 0.171,
+        "p95_ms": 0.468
+      },
+      "cache_hits": 20,
+      "cache_misses": 4,
+      "cache_bytes": 1048576,
+      "phases": {
+        "import": 1,
+        "obj_parse": 147456,
+        "surface_components": 150000,
+        "save_blobs": 3
+      },
+      "baseline_rss_mib": 84.92,
+      "peak_rss_mib": 114.64,
+      "extra_rss_mib": 29.71
+    }
+  ]
+}

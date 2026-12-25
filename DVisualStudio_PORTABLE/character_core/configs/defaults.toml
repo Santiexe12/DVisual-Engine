@@ -1,0 +1,37 @@
+[project]
+output_root = "projects"
+locale = "es"
+
+[backend]
+blender_executable = ""   # vacío: CHARACTER_CORE_BLENDER, PATH o carpetas estándar
+bpy_python = ""           # alternativa: intérprete de un venv que tenga `bpy`
+timeout_s = 600.0
+threads = 0               # 0: decide Blender; con el módulo bpy solo es orientativo
+
+[generation]
+seed = 42
+
+[classification]          # umbrales de arranque, no probabilidades calibradas
+min_high_score = 0.85
+min_high_margin = 0.20
+min_medium_score = 0.55
+
+[cache]
+max_mb = 1024             # caché regenerable por proyecto; se borra primero lo más antiguo
+
+[limits]                  # archivos ajenos; los límites son del proceso
+max_zip_entries = 50000
+max_zip_total_mb = 1500
+max_zip_entry_mb = 600
+max_image_side = 8192
+max_model_mb = 500
+
+[privacy]
+telemetry = false
+remote_processing = false
+
+[live]
+texture_limit = 512
+timeout_s = 90.0
+settle_ms = 550
+coalesce_ms = 35

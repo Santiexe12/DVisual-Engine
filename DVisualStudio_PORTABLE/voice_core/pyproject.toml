@@ -1,0 +1,7 @@
+[project]
+name = "dvisual-voice-core"
+version = "1.0.0"
+description = "Isolated DVisual Studio Voice V1 integration"
+requires-python = ">=3.11"
+dependencies = []
+# The optional worker is installed by backend.prepare from requirements-cpu.lock.

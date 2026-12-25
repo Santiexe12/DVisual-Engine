@@ -1,0 +1,69 @@
+test_CLI_end_to_end (test_nd1.ND1.test_CLI_end_to_end) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T01_calibration_raster_roundtrip_and_preview (test_nd1.ND1.test_T01_calibration_raster_roundtrip_and_preview) ... ok
+test_T01_raster_decoders (test_nd1.ND1.test_T01_raster_decoders) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T02_gltf_instances_and_hierarchy (test_nd1.ND1.test_T02_gltf_instances_and_hierarchy) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T02_obj_concave_and_normals (test_nd1.ND1.test_T02_obj_concave_and_normals) ... ok
+test_T03_height16_raw_no_data (test_nd1.ND1.test_T03_height16_raw_no_data) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T03_svg_safe_vector (test_nd1.ND1.test_T03_svg_safe_vector) ... ok
+test_T03_tiled_flags_chunks_objects_collision (test_nd1.ND1.test_T03_tiled_flags_chunks_objects_collision) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T04_bridge_two_levels_and_cache (test_nd1.ND1.test_T04_bridge_two_levels_and_cache) ... ok
+test_T04_neutral_roundtrip (test_nd1.ND1.test_T04_neutral_roundtrip) ... ok
+test_T04_pyramid_pan_reuses_tiles (test_nd1.ND1.test_T04_pyramid_pan_reuses_tiles) ... ok
+test_T05_bad_inputs_paths_and_limits (test_nd1.ND1.test_T05_bad_inputs_paths_and_limits) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T06_save_restore_reimport_orphans_and_cancel (test_nd1.ND1.test_T06_save_restore_reimport_orphans_and_cancel) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T06_worker_and_import_cancel (test_nd1.ND1.test_T06_worker_and_import_cancel) ... ok
+test_CLI_nd2_project_neutral_and_roundtrip (test_nd2.ND2.test_CLI_nd2_project_neutral_and_roundtrip) ... ok
+test_T07_edit_shared_undo_split_merge_and_csv (test_nd2.ND2.test_T07_edit_shared_undo_split_merge_and_csv) ... ok
+test_T07_snap_simplify_preserves_stop_and_transactions (test_nd2.ND2.test_T07_snap_simplify_preserves_stop_and_transactions) ... ok
+test_T08_mesh_corridor_geometry_and_clearance (test_nd2.ND2.test_T08_mesh_corridor_geometry_and_clearance) ... ok
+test_T08_navmesh_area_tags_and_roof_clearance (test_nd2.ND2.test_T08_navmesh_area_tags_and_roof_clearance) ... ok
+test_T08_wall_gap_profile_radius_no_corner_cut (test_nd2.ND2.test_T08_wall_gap_profile_radius_no_corner_cut) ... ok
+test_T09_island_bridge_portal_revision (test_nd2.ND2.test_T09_island_bridge_portal_revision) ... ok
+test_T09_simulation_portal_actual_crossing (test_nd2.ND2.test_T09_simulation_portal_actual_crossing) ... ok
+test_T10_behavior_reimport_and_virtualization (test_nd2.ND2.test_T10_behavior_reimport_and_virtualization) ... ok
+test_T10_zone_dynamic_population_and_weighted_branch (test_nd2.ND2.test_T10_zone_dynamic_population_and_weighted_branch) ... ok
+test_T11_schedule_midnight_dsl_priority_and_resume (test_nd2.ND2.test_T11_schedule_midnight_dsl_priority_and_resume) ... ok
+test_T12_no_access_no_teleport_uncalibrated (test_nd2.ND2.test_T12_no_access_no_teleport_uncalibrated) ... ok
+test_T12_reservation_fairness_timeout_and_interaction_sim (test_nd2.ND2.test_T12_reservation_fairness_timeout_and_interaction_sim) ... ok
+test_T13_queue_seed_snapshot_and_cancellation (test_nd2.ND2.test_T13_queue_seed_snapshot_and_cancellation) ... ok
+test_T15_calibrate_after_import_and_undo (test_nd3.ND3.test_T15_calibrate_after_import_and_undo) ... /workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+/workspace/scratch/567a317d40e2/nd_integration/outer/DVisualStudio_PORTABLE/npc_drawer/src/npc_drawer/core/safeio.py:14: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  all(x not in ("",".","..") and not x.endswith((" ",".")) and not PureWindowsPath(x).is_reserved() for x in s.split("/")),
+ok
+test_T15_revision_cancel_failure_and_recover (test_nd3.ND3.test_T15_revision_cancel_failure_and_recover) ... ok
+test_T15_snapshot_edit_during_save_and_zone_undo (test_nd3.ND3.test_T15_snapshot_edit_during_save_and_zone_undo) ... ok
+test_T15_subset_dependencies (test_nd3.ND3.test_T15_subset_dependencies) ... ok
+test_T16_roundtrip_schema_hash_diff_and_production_block (test_nd3.ND3.test_T16_roundtrip_schema_hash_diff_and_production_block) ... ok
+test_T17_registration_migration_launch (test_nd3.ND3.test_T17_registration_migration_launch) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 4.923s
+
+OK

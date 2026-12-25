@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clip",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "core_version": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "clip": {
+      "type": "object",
+      "properties": {
+        "clip_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "start_s": {
+          "type": "number"
+        },
+        "end_s": {
+          "type": "number"
+        },
+        "fps": {
+          "type": "number"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "root_mode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "clip_id",
+        "type",
+        "start_s",
+        "end_s",
+        "fps",
+        "loop",
+        "root_mode"
+      ],
+      "additionalProperties": true
+    },
+    "origin": {
+      "enum": [
+        "captured",
+        "captured_corrected"
+      ]
+    },
+    "reconstruction_mode": {
+      "type": "string"
+    },
+    "metric": {
+      "type": "boolean"
+    },
+    "limitation": {
+      "type": "string"
+    },
+    "frames": {
+      "type": "integer"
+    },
+    "fps": {
+      "type": "number"
+    },
+    "fps_rational": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "interval": {
+      "type": "string"
+    },
+    "interpolation": {
+      "type": "object"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "string": {
+            "type": "integer"
+          },
+          "time_s": {
+            "type": "number"
+          },
+          "clip_time_s": {
+            "type": "number"
+          },
+          "frame": {
+            "type": "integer"
+          },
+          "frame_offset_ms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "string",
+          "time_s",
+          "clip_time_s",
+          "frame",
+          "frame_offset_ms"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "canonical_axes": {
+      "type": "string"
+    },
+    "rig": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "core_version",
+    "session_id",
+    "clip",
+    "origin",
+    "reconstruction_mode",
+    "metric",
+    "limitation",
+    "frames",
+    "fps",
+    "fps_rational",
+    "interval",
+    "interpolation",
+    "events",
+    "canonical_axes"
+  ],
+  "additionalProperties": false
+}

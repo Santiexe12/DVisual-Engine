@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "landmark_metadata",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "sdk": {
+          "type": "string"
+        },
+        "models": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sdk",
+        "models"
+      ]
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "coordinates": {
+      "type": "object"
+    },
+    "joints": {
+      "type": "object"
+    },
+    "source_confidence": {
+      "type": "object"
+    },
+    "cameras": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "mirrored": {
+            "type": "boolean"
+          },
+          "landmarks": {
+            "type": "string"
+          },
+          "hand_detections": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "mirrored",
+          "landmarks",
+          "hand_detections"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "model",
+    "parameters",
+    "coordinates",
+    "joints",
+    "source_confidence",
+    "cameras"
+  ]
+}

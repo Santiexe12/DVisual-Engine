@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "character_preset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "name", "controls", "height_target_m", "seed"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "kind": {"const": "character_preset"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 80},
+    "controls": {"type": "object", "additionalProperties": {"type": "number"}},
+    "height_target_m": {"type": ["number", "null"], "minimum": 1.2, "maximum": 2.2},
+    "seed": {"type": "integer"}
+  }
+}

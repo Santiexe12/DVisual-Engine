@@ -1,0 +1,917 @@
+{
+  "name": "multicam_mocap_core",
+  "version": "0.5.0",
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "ABRIR_ANIMATION.bat",
+      "bytes": 1168,
+      "sha256": "6961e71de4b249b7016541a49056b0e20746bfb4a2b65a6651f11bb891040f1b"
+    },
+    {
+      "path": "ABRIR_FACIAL.bat",
+      "bytes": 1291,
+      "sha256": "1880ef53f208a261cd2856226ceb9b51c73b1d41d765beb4adbe6ca26ddff432"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 4059,
+      "sha256": "ec3cd00f9664c2b16d77dd24cc6ce472fe0be849868f475cfe27b728c272ab04"
+    },
+    {
+      "path": "LEEME_DVISUAL.md",
+      "bytes": 1270,
+      "sha256": "0766495d511f16726085f12ce610bc2708a8784171b67b2d6aaacfa602816b1c"
+    },
+    {
+      "path": "LICENSES/THIRD_PARTY.md",
+      "bytes": 1016,
+      "sha256": "ba51efbba95f2103fad57775fe8b79402b36018b6b5a7330bcb290edd6f48dc4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17238,
+      "sha256": "257c3c372914e6698860e6a2c99d547e5d20343aa75a529cf33540ded8836f19"
+    },
+    {
+      "path": "REPARAR_Y_ABRIR.bat",
+      "bytes": 2055,
+      "sha256": "b84da9b964c5c49f48042bd6009aad6fee9f8be1e1d352a0844ff77d34e995bf"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "bytes": 8209,
+      "sha256": "d30404c23c67e6cd1b984a311dc0e264fa76cec2a9bebac1117cbb313e64bd76"
+    },
+    {
+      "path": "abrir_motion.bat",
+      "bytes": 222,
+      "sha256": "dd470ecc4a13b4ecc1156d757ffe833f7841000200766efab0d923d6522d169f"
+    },
+    {
+      "path": "configs/annotations_example.json",
+      "bytes": 909,
+      "sha256": "8ef9c78a460e9fee10a4c006925b114bfa7024085b2ee771e4a88aa23c5bc676"
+    },
+    {
+      "path": "configs/instrument_example.json",
+      "bytes": 806,
+      "sha256": "19fe1dd4ba0a4b866a15e260085d4833de53db810d119e0136b115f407735164"
+    },
+    {
+      "path": "configs/low_cpu.toml",
+      "bytes": 1410,
+      "sha256": "a3350c4a9e4cd595a0526f3ef2b54d1ba5fd53c8ec12f853a385c7b71a0a020f"
+    },
+    {
+      "path": "configs/quality.toml",
+      "bytes": 1411,
+      "sha256": "fde738bccf474bfa86f941b6f559edd247ba030fe3db3c91c94aacad189fd27e"
+    },
+    {
+      "path": "configs/retarget_mixamo.json",
+      "bytes": 2785,
+      "sha256": "3e98185ddcd0892ace177f7428614fc0ac14e571c778ce86bd09caed29b99167"
+    },
+    {
+      "path": "docs/ANIMATION_A.md",
+      "bytes": 14180,
+      "sha256": "72126b42bd98cacb524e0f69c244848d449791d30e7f0076e5ce1681b10f2e93"
+    },
+    {
+      "path": "docs/ANIMATION_B.md",
+      "bytes": 7019,
+      "sha256": "fe2c5dde2f1a6686a58a58dc077ad6b9c2e718db3503d3291d44fbeb0ee8de16"
+    },
+    {
+      "path": "docs/API.md",
+      "bytes": 4091,
+      "sha256": "f8893f03d8d9fef0822dd503b925d9f12f146f8f47e849cd50e727be9e55576d"
+    },
+    {
+      "path": "docs/BOOKMARK_ANIMATION_A_B_ENTREGA.md",
+      "bytes": 1896,
+      "sha256": "fdd9202a1cf4b0a3d5162bff7176544ee5e8bb76b1439efdbfbdcfc5b2b0cc0d"
+    },
+    {
+      "path": "docs/BOOKMARK_ANIMATION_A_ENTREGA.md",
+      "bytes": 2483,
+      "sha256": "26ec0d395bcd517f090401e599f6f95301e1ac10208631c436c5a3501c15f333"
+    },
+    {
+      "path": "docs/FACIAL_CONTRACT.md",
+      "bytes": 8661,
+      "sha256": "fd8cbe495f565f33e5a3ec126367d0ee7f638640de94ae5c98b6e6deaafcda2d"
+    },
+    {
+      "path": "docs/FACIAL_CUES_EXAMPLE.json",
+      "bytes": 921,
+      "sha256": "45400ac33535cb2b663be006093ec59e091d9d2dd13813e7c0b094ef59d78e38"
+    },
+    {
+      "path": "docs/FACIAL_F2_GUI.md",
+      "bytes": 6973,
+      "sha256": "32e2daadb4b906842880503c865d9c2eb98a9129a7f3990a91515b36142bff91"
+    },
+    {
+      "path": "docs/FACIAL_F2_TEST_EVIDENCE.json",
+      "bytes": 1252,
+      "sha256": "0a2ee816135359eee3312d365ad1a6e56adf784904f37ac51481e5bcdbdcc93c"
+    },
+    {
+      "path": "docs/FACIAL_F2_TEST_REPORT.md",
+      "bytes": 5292,
+      "sha256": "0d8b50bea220af9abf2e2ee8784b82b2e9e6302adfa07b250b8f495b201a3f30"
+    },
+    {
+      "path": "docs/FACIAL_MANIFEST.json",
+      "bytes": 14314,
+      "sha256": "9ea4c2a3b169e3a4af2b679b299d496db468010857d217e068cfc6366e22a277"
+    },
+    {
+      "path": "docs/FACIAL_README.md",
+      "bytes": 12526,
+      "sha256": "09324fef1ee190ded500ad7be91dc76e8f25c986ed38a4f53202eec2bb8a4918"
+    },
+    {
+      "path": "docs/FACIAL_SCHEMA_V1.json",
+      "bytes": 9497,
+      "sha256": "724da9c8a60f3c6e783ec690d7900c93755a6868df15f4512fcff92b266c1e39"
+    },
+    {
+      "path": "docs/FACIAL_TEST_EVIDENCE.json",
+      "bytes": 11157,
+      "sha256": "2feb56b1b15e075fc8c97423bae0b5df50f272c1f93c47aa326603fb1966c0a2"
+    },
+    {
+      "path": "docs/FACIAL_TEST_REPORT.md",
+      "bytes": 7863,
+      "sha256": "f3ea07f144692f3815f862613a8abef428769c8394095a68731fb5ccad34e689"
+    },
+    {
+      "path": "docs/GUIA.md",
+      "bytes": 4286,
+      "sha256": "a3451d973e9e7ccefe0888415674c57a30a2c18f81247464d4e9ff4c1c89c9a4"
+    },
+    {
+      "path": "docs/TEST_REPORT_ANIMATION_A.md",
+      "bytes": 5052,
+      "sha256": "aaa46fa4a0a43ebc01a33f4d20fabfb447f63154994dfedb644239e344e70066"
+    },
+    {
+      "path": "docs/TEST_REPORT_ANIMATION_B.md",
+      "bytes": 4604,
+      "sha256": "ec6152a7fae2bcaeb45f530a7aa9a922447f884557968d2d4e4c37a56f45ac45"
+    },
+    {
+      "path": "docs/perfil_E.json",
+      "bytes": 6918,
+      "sha256": "c6cc79d4120ef3a08f985bbaf04ed98551a9cfde8f8cedc86cbe0e286542e34e"
+    },
+    {
+      "path": "docs/test_results_E.txt",
+      "bytes": 8001,
+      "sha256": "88e084054d3c5411cfbaae2b21e7b563949360969a9f7dcf0d9b6edcecbe8054"
+    },
+    {
+      "path": "dvisual_motion.py",
+      "bytes": 19670,
+      "sha256": "f1b04ca2da4b963e95fe88fa17e45c7a657cdab1bfdc248487c35c75a6ba098b"
+    },
+    {
+      "path": "examples/ui_client.py",
+      "bytes": 1489,
+      "sha256": "e1070fb1cecaf1e78a51fdcc923e5bb589a277c5d6b5592ae37f2028608c750d"
+    },
+    {
+      "path": "instalar_windows.bat",
+      "bytes": 207,
+      "sha256": "aa8e72de53f9489b98c7a0838916718f62fda31f05d384fefa70bbee5afea80d"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 808,
+      "sha256": "058ad44c58a491af0c7f3a4a5ead169ae66d0732252a3fc6a2c30ff02db422f9"
+    },
+    {
+      "path": "requirements-animation.lock",
+      "bytes": 24212,
+      "sha256": "9f65a1015d5b6a8823cbe1b2de9455d56e7a7dc829bbd4e749f8785e48a71eaa"
+    },
+    {
+      "path": "requirements-tracking.lock",
+      "bytes": 83732,
+      "sha256": "021acdd1147a6aa537ce52623fbacf29815df1074382a0b25309675d36daf3c5"
+    },
+    {
+      "path": "requirements.lock",
+      "bytes": 31149,
+      "sha256": "d9e3109ef99ce472c5104a76b7d32781cfcdbbde872d7d472c5d307e9ee560bc"
+    },
+    {
+      "path": "src/mocap_core/__init__.py",
+      "bytes": 113,
+      "sha256": "3f452492a59f625589f3c6d7a9e32ed99040292106b5157d3d90e2fd2beb9365"
+    },
+    {
+      "path": "src/mocap_core/animation/__init__.py",
+      "bytes": 191,
+      "sha256": "5359dd70f6e3396c2b8ee4deee566c40ea11aaee49d6fb7b0a15988edbfa8223"
+    },
+    {
+      "path": "src/mocap_core/animation/__main__.py",
+      "bytes": 2837,
+      "sha256": "695bf9ec49d7b56760845391818bd76a3c6d9ee616b84e3f6d7fbef096f1ea18"
+    },
+    {
+      "path": "src/mocap_core/animation/correction.py",
+      "bytes": 15411,
+      "sha256": "43d3e5efdcb80063b0d124a4ff3c184d0fe6992dc4d26d2684186ab7c9e4ee9d"
+    },
+    {
+      "path": "src/mocap_core/animation/data.py",
+      "bytes": 4808,
+      "sha256": "9a7f41b6bbbda2720352d269662a01ac2402be849acee002b7dac35e34475eef"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/__init__.py",
+      "bytes": 82,
+      "sha256": "ae5a01bde31112798a0a661b9b6e292dec28c98c8b07e2ef4fc0fb7b501793be"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/controller.py",
+      "bytes": 5613,
+      "sha256": "1df701fd2a2e5e267e6a64dc2314a8e6445a27de976f39b12db16d8b8139463d"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/gl.py",
+      "bytes": 15572,
+      "sha256": "58b2a4ebe3d935dd1abad10aaab8bdeecf1c9eadf637dfb01a3ccfc54a44be02"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/mesh.py",
+      "bytes": 13973,
+      "sha256": "b4b5dadb25a0505e995f9718e932f15e0ec847992deb69da8060d28de06248fb"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/timeline_view.py",
+      "bytes": 10585,
+      "sha256": "38a4fcc408644df193bd740b3a69453b2bff8df4eac097c54f0e1936b689f9df"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/ui.py",
+      "bytes": 51575,
+      "sha256": "ad142e222ae96a77e7cbd689c09eb6c202d0242d145bd318de0c38c0b76886e7"
+    },
+    {
+      "path": "src/mocap_core/animation/editor/viewport.py",
+      "bytes": 8369,
+      "sha256": "aeae3684a85dd8e0f601122ea5140348ec1e79d42f73575ce7c0218833365d34"
+    },
+    {
+      "path": "src/mocap_core/animation/mapping.py",
+      "bytes": 7455,
+      "sha256": "b9cd00be247def72d1bb7750f04e0624f19a94a3013ce389028bef152364b31f"
+    },
+    {
+      "path": "src/mocap_core/animation/project.py",
+      "bytes": 37066,
+      "sha256": "7abe755bdc26566ffa36992747f6e4f56e09d1d147f7404bf62623c93f5bc8cc"
+    },
+    {
+      "path": "src/mocap_core/animation/timeline.py",
+      "bytes": 7351,
+      "sha256": "f7bb2b00fe2764df6c17dfe69ed120c9f56b097163c1bf666997ebd88421d8ac"
+    },
+    {
+      "path": "src/mocap_core/api.py",
+      "bytes": 34399,
+      "sha256": "dc4ad66c75ce9da46d491b825101d7ac6f97792407e8361981ada8263f74b5cd"
+    },
+    {
+      "path": "src/mocap_core/blender/common.py",
+      "bytes": 3065,
+      "sha256": "cf28dd7a3c67d539584635a354072fef79571655bb5722ce6d533fc1ee27eafb"
+    },
+    {
+      "path": "src/mocap_core/blender/export_animation.py",
+      "bytes": 5491,
+      "sha256": "589d595221ab5cf7f8b791cb8c60210c6dd34c269d8c4b4999788e39db723b03"
+    },
+    {
+      "path": "src/mocap_core/blender/facial_attach.py",
+      "bytes": 5197,
+      "sha256": "861a3c99d30a1f5d3e3b23dd1bbabce7193a123e35c3b5fd03c1e57dfc2ec3ae"
+    },
+    {
+      "path": "src/mocap_core/blender/facial_native.py",
+      "bytes": 8352,
+      "sha256": "cb46b29b8af4e68820cb0736ee95de8dc2688eb538c48ea1e18fdc6210435c01"
+    },
+    {
+      "path": "src/mocap_core/blender/facial_preview.py",
+      "bytes": 8512,
+      "sha256": "7c29eda2bc0c440586c90d696a039490d1af593a7489920e8b0ad7aeed69f824"
+    },
+    {
+      "path": "src/mocap_core/blender/facial_worker.py",
+      "bytes": 20501,
+      "sha256": "e4b55dee0e4ff1a35d220c6da1c8afb7826e07124a40888194bde58a8d1dbef3"
+    },
+    {
+      "path": "src/mocap_core/blender/inspect_rig.py",
+      "bytes": 1524,
+      "sha256": "a806e434c4b3763e48797837578f62c53193ca24bc2d05d15aafd04c59cf8a2a"
+    },
+    {
+      "path": "src/mocap_core/blender/make_rig.py",
+      "bytes": 2373,
+      "sha256": "e9276830fcb758d7b6eb97a0a19e26be7537c9850424ac384b116cbfac166ee3"
+    },
+    {
+      "path": "src/mocap_core/blender/preview_asset.py",
+      "bytes": 6745,
+      "sha256": "1fc9d29a13fb0e29e6a9facf8917f64336c4a1e7a21e59cf3d0558f279183235"
+    },
+    {
+      "path": "src/mocap_core/blender/read_animation.py",
+      "bytes": 2419,
+      "sha256": "a86a961250067e60b00bea36fca5da73548d0f3d26cd642266d8bcf9b2ff4071"
+    },
+    {
+      "path": "src/mocap_core/blender/verify_export.py",
+      "bytes": 1759,
+      "sha256": "737c26a2f3e5b043ff9c61ae07b01f5720efc6727698adb6d29df81065eaa99b"
+    },
+    {
+      "path": "src/mocap_core/calibration/__init__.py",
+      "bytes": 49,
+      "sha256": "52c62ee2c5b9b64f6248f5ea732a22ea504d69e972203c22388a4c7c2e518f07"
+    },
+    {
+      "path": "src/mocap_core/calibration/engine.py",
+      "bytes": 13023,
+      "sha256": "d32bf0af0eaac32c0608f590c1beab5625e12fbeda6d2a156c36f96248ac5cd8"
+    },
+    {
+      "path": "src/mocap_core/calibration/extrinsics.py",
+      "bytes": 1700,
+      "sha256": "1d910d8e060e5129257e3115a78d8853cfc9932a563c76750d59825e6858bd7a"
+    },
+    {
+      "path": "src/mocap_core/calibration/intrinsics.py",
+      "bytes": 3607,
+      "sha256": "48bd5216eff7258be75a436e409650b7dfae0c9d6186aa6ec4a9430f9e12146b"
+    },
+    {
+      "path": "src/mocap_core/calibration/pattern.py",
+      "bytes": 4886,
+      "sha256": "c22a14964eb122c0ea9bf1378fc570741748006a4d5877c43b7c3c0c7b2d7d41"
+    },
+    {
+      "path": "src/mocap_core/calibration/validator.py",
+      "bytes": 3241,
+      "sha256": "f93acaf0758316d64132214d654346f8eb821f02ae0776c09d02b4d46d8a887c"
+    },
+    {
+      "path": "src/mocap_core/capture/__init__.py",
+      "bytes": 57,
+      "sha256": "286e806a27fb07ade3bf999b792a1c9d358efcc4e56a9bc13243bf3d418fb28f"
+    },
+    {
+      "path": "src/mocap_core/capture/backend.py",
+      "bytes": 6477,
+      "sha256": "b5e961932409ba6896174afe72ce37db73ae656d1e380ca7898a46e62c066c46"
+    },
+    {
+      "path": "src/mocap_core/capture/clock.py",
+      "bytes": 362,
+      "sha256": "42a06b00c1f9042ead02d418b16eb829d62c54550db78e06ed03a98d902fa01a"
+    },
+    {
+      "path": "src/mocap_core/capture/devices.py",
+      "bytes": 6000,
+      "sha256": "ff78fe5b4e695a5d705c678a5d1b08b37ca6f03c4e4e13051e1764c10ff56d84"
+    },
+    {
+      "path": "src/mocap_core/capture/import_video.py",
+      "bytes": 7532,
+      "sha256": "bcc935ec5142a7bea4e16bab1c1fc0c25fe0634b6fb78ad3d0b9e967d280e397"
+    },
+    {
+      "path": "src/mocap_core/capture/recorder.py",
+      "bytes": 18352,
+      "sha256": "384451e7b913ccedba713977207aced1bf44088e151bb0f67ceaf5150ef93567"
+    },
+    {
+      "path": "src/mocap_core/capture/sync.py",
+      "bytes": 14521,
+      "sha256": "9f6b25b7054512f13ac4e2b1913cda68a0d0093ac5821207b3cdfe3a64ed3c59"
+    },
+    {
+      "path": "src/mocap_core/cli.py",
+      "bytes": 23393,
+      "sha256": "dc383e82cf2b4f4abb553f361e0280d869c837bbd99dea28b583719fbe7fc974"
+    },
+    {
+      "path": "src/mocap_core/config.py",
+      "bytes": 10083,
+      "sha256": "7d3e91235ac0721db30b15957b28263f4ab5ece9e5d5a7ed2b90958e5ebb70ea"
+    },
+    {
+      "path": "src/mocap_core/configio.py",
+      "bytes": 2569,
+      "sha256": "59bfd9a79bea6fc4a39d07cd0d48fa7b9ef630d86eea9823dc1e92afcd9b700a"
+    },
+    {
+      "path": "src/mocap_core/doctor.py",
+      "bytes": 3508,
+      "sha256": "2dbde4f6ae3efd0d49dcbbd73fc9bc782ffd2d590cc36e57cf03f64cccba7381"
+    },
+    {
+      "path": "src/mocap_core/errors.py",
+      "bytes": 789,
+      "sha256": "f1592bf891a6dc88df9501bb333f2f84227a0ab5d958afc3ca27d81364111281"
+    },
+    {
+      "path": "src/mocap_core/events.py",
+      "bytes": 2238,
+      "sha256": "5c74d6a5fd906a72cf1557a46ed1d6107fbb7a1badf1c019a828a1e32ec50a37"
+    },
+    {
+      "path": "src/mocap_core/export/__init__.py",
+      "bytes": 73,
+      "sha256": "585399b1c1769a327359372b5d1357bc53a77862212979c116d542ddac888a8f"
+    },
+    {
+      "path": "src/mocap_core/export/blender_runner.py",
+      "bytes": 4768,
+      "sha256": "bff2aeac18b9332ce2d2f1bdc46de305c11107a436db13d28acce022b76fbe25"
+    },
+    {
+      "path": "src/mocap_core/export/clips.py",
+      "bytes": 4883,
+      "sha256": "d4268b3b4785bbd55fe33352deae3aad433bb1f1dec8e6a8e3663507c2808575"
+    },
+    {
+      "path": "src/mocap_core/export/engine.py",
+      "bytes": 19090,
+      "sha256": "04c002fc44381ceff9699fbb74b86a7a5747f242e8b5e1ee1cc9679424c82456"
+    },
+    {
+      "path": "src/mocap_core/export/retarget.py",
+      "bytes": 3257,
+      "sha256": "e84a26611556555358f8c80f0eec907dd6781f55c65c0688b1b0aa7d73e77b3c"
+    },
+    {
+      "path": "src/mocap_core/export/rig.py",
+      "bytes": 15082,
+      "sha256": "d962b919471015d4b979a3db3c3105e05be262d8730ec221773a395a7f646f45"
+    },
+    {
+      "path": "src/mocap_core/export/validation.py",
+      "bytes": 3135,
+      "sha256": "4c5864ef8ba16b40f1255e55136870400adfa4056fdb9146ddfeb0604f64dd02"
+    },
+    {
+      "path": "src/mocap_core/facial/__init__.py",
+      "bytes": 217,
+      "sha256": "061cf590d0504a3c5c65c1ca9cf72d0b1540b412af8f6e0fba288b496e63936a"
+    },
+    {
+      "path": "src/mocap_core/facial/__main__.py",
+      "bytes": 6329,
+      "sha256": "4a35aad41058f46a876a059358d3d708320ac932b4456fa545571388d2878452"
+    },
+    {
+      "path": "src/mocap_core/facial/api.py",
+      "bytes": 18712,
+      "sha256": "ef2bec5d447171cf9ddc737a0aec0278260a7238587f3cf75377cef9ec204130"
+    },
+    {
+      "path": "src/mocap_core/facial/audio.py",
+      "bytes": 11513,
+      "sha256": "e371c4bb011a5f5a60f89a4166a01c678f3896993ff152b0231cb34217e658a3"
+    },
+    {
+      "path": "src/mocap_core/facial/camera_worker.py",
+      "bytes": 877,
+      "sha256": "fd0cba2355aa794715cbc32235ba7c17860fa8848f6742983a1ad5d7480c90a6"
+    },
+    {
+      "path": "src/mocap_core/facial/contracts.py",
+      "bytes": 12460,
+      "sha256": "7a9abe9a33fdae075e0f3f2f997bfeaffd3ad571ff45edd8aba48e9bbe449335"
+    },
+    {
+      "path": "src/mocap_core/facial/detector.py",
+      "bytes": 9544,
+      "sha256": "2fe091a08a2e8aeb0a0e3dd1f61f044157e15a5baae9aa7775a3ba73fe87182b"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/__init__.py",
+      "bytes": 54,
+      "sha256": "78e8b60fb4bfac88f8ee05951c13412262703f74a0cddfc6280f8d0e3e8f91fe"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/attach.py",
+      "bytes": 1555,
+      "sha256": "3b314d3fa1218cb462329ff640a53df8911b672e29e5b65cb66637301420eeb5"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/dialogs.py",
+      "bytes": 9836,
+      "sha256": "9f5db3157c4ae112cac43d2c8f24122a36436fd5ab81c37a97ee8965d9c45bc8"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/file_video_worker.py",
+      "bytes": 1072,
+      "sha256": "35d9e6aed2ed45e0d4adb0a6fe1782aa490976cb8f29ecfd22d94aee6d8c9926"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/preview.py",
+      "bytes": 10786,
+      "sha256": "ada85eef01b7bfd8d8a2c6ffd679103e68a386644f727668071bf0d5677412cb"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/session.py",
+      "bytes": 10781,
+      "sha256": "4d0a5e7750e2a18f8600b8cf45fc06bfc62b3244f1a96bb4828255ba1a1cfce3"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/ui.py",
+      "bytes": 32861,
+      "sha256": "c4665102ec0cfb370aed670dd7b8c4795d1fd56edd3ffe73b45c6a26f6622944"
+    },
+    {
+      "path": "src/mocap_core/facial/editor/views.py",
+      "bytes": 9637,
+      "sha256": "a88ca675ad95c32309cfc8536488a2e51ce7f90c311a39149d3eca62e124be0a"
+    },
+    {
+      "path": "src/mocap_core/facial/edits.py",
+      "bytes": 8622,
+      "sha256": "7e8450e7e6d6504997c5bdef6cb93fb0f5bb48578049141ae710c4413ca275b9"
+    },
+    {
+      "path": "src/mocap_core/facial/media.py",
+      "bytes": 12829,
+      "sha256": "c2421817e4792e6395facee82a899edde8b0b58c427a3d4a8b4ab921fb7df0aa"
+    },
+    {
+      "path": "src/mocap_core/facial/native.py",
+      "bytes": 4858,
+      "sha256": "145f87d64e7f96b0d4c99a954e49b1bddfa2d5b842e05eb543fa13fb50dc126d"
+    },
+    {
+      "path": "src/mocap_core/facial/project.py",
+      "bytes": 6140,
+      "sha256": "60eaa67ec4ce8f14bca8dceb1764400401dff692ce58b385fa10f7744aae12e2"
+    },
+    {
+      "path": "src/mocap_core/facial/rig.py",
+      "bytes": 8915,
+      "sha256": "eabe383191a115a4c5dc658341a90a78fac63b02464517a2ca2f7e2444d9182d"
+    },
+    {
+      "path": "src/mocap_core/instrument/__init__.py",
+      "bytes": 80,
+      "sha256": "ae92fa80a7e30ccd438e081e929810c303966f883677205cd6955c382c5ef819"
+    },
+    {
+      "path": "src/mocap_core/instrument/annotations.py",
+      "bytes": 2181,
+      "sha256": "89887d5b18114eed596ce080d1eccf393c85baf87bcd47c3067ca06ec537619b"
+    },
+    {
+      "path": "src/mocap_core/instrument/contact.py",
+      "bytes": 18467,
+      "sha256": "a53c305e28d9ed57aa1d1d36178f930ac070a3dc544d5872fa3e104d3724dbfe"
+    },
+    {
+      "path": "src/mocap_core/instrument/engine.py",
+      "bytes": 15083,
+      "sha256": "5fab3f5426918456158e1c7c29ab56aab5e96df7009e2ee0d7f6b462585b9ee4"
+    },
+    {
+      "path": "src/mocap_core/instrument/fingering.py",
+      "bytes": 1502,
+      "sha256": "c72d41813da4f5188620aba63460a9019c4ac2b0cef1213dcda425036b28d84b"
+    },
+    {
+      "path": "src/mocap_core/instrument/geometry.py",
+      "bytes": 3872,
+      "sha256": "5f73c12c5138215f8bf2437a22d29b9f574b82abda713795172849b770f21834"
+    },
+    {
+      "path": "src/mocap_core/instrument/markers.py",
+      "bytes": 7269,
+      "sha256": "279261d533ff2fff636a4279eb8cb2b13c83f855700ccdc8c76bad235fee025d"
+    },
+    {
+      "path": "src/mocap_core/jobs.py",
+      "bytes": 5859,
+      "sha256": "17ec1efd67f6dbe94a31b3f00dc337e1139dea1b25dc775668a4711ccad9d66a"
+    },
+    {
+      "path": "src/mocap_core/paths.py",
+      "bytes": 3199,
+      "sha256": "d907732e0b85202bc98d3b557f1d6cba8d93235197934e23ab355b242975fb4f"
+    },
+    {
+      "path": "src/mocap_core/pipeline.py",
+      "bytes": 17403,
+      "sha256": "8133d1b0fefde5027891fa468b23f2725cd168f8a6c32abc7351ffe66115cdb6"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/__init__.py",
+      "bytes": 65,
+      "sha256": "268627f4f78a3a431590789b8f5da9281253973488b351f6209be9e0a5465c89"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/engine.py",
+      "bytes": 28030,
+      "sha256": "910a91c00b9e6df9b22529c2f703a453fd5fd136c49fdf3220e866e175add22f"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/filters.py",
+      "bytes": 2906,
+      "sha256": "cbcc810e707b25adca6763e75924f8dc96833d60fc1910f56b0bfaf04c8b206a"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/missing_data.py",
+      "bytes": 1910,
+      "sha256": "4cf5159bbb36961deecade49c0ff19b6d9f665fa8d3a7f6f9493689fe23a6961"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/monocular.py",
+      "bytes": 4705,
+      "sha256": "a2825fdea30fbe16d34364c50f78e30835af19adbdba9c54f34b4d1fa0682141"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/orientation.py",
+      "bytes": 4458,
+      "sha256": "e7aa1f2791d9c5b9cf7de0789c811892ea54e25f0fed418d9aa0877e6659617b"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/skeleton.py",
+      "bytes": 15719,
+      "sha256": "ebdac1d719b981a935d2e8a8bdc0ac313581885ed535aebc8fcef4f5c43b9b0b"
+    },
+    {
+      "path": "src/mocap_core/reconstruction/stereo.py",
+      "bytes": 6048,
+      "sha256": "9675e369c0db741140919eb146f4c0aecd8be1f2201890657de0d4d294afe571"
+    },
+    {
+      "path": "src/mocap_core/recovery.py",
+      "bytes": 6375,
+      "sha256": "90af9ee30cf53ba45e25d82e2b8b3ddcb274eabe402c3b768d2f211c39cd783a"
+    },
+    {
+      "path": "src/mocap_core/schema.py",
+      "bytes": 760,
+      "sha256": "7d8358e3b0258b46a3b84fae8649bfc3408ff6a95d4aad39f5eb24a38abcf2c3"
+    },
+    {
+      "path": "src/mocap_core/schemas/alignment.schema.json",
+      "bytes": 3735,
+      "sha256": "29997d9622bde244edf3510db5d3226172b9b25a47ac7ce67f24e7d9901b2614"
+    },
+    {
+      "path": "src/mocap_core/schemas/animation_project.schema.json",
+      "bytes": 15061,
+      "sha256": "ac36753285d9ce21a3e897d6f8e1cf8baffa913cab608d9589052d3a3d6bd6a9"
+    },
+    {
+      "path": "src/mocap_core/schemas/annotations.schema.json",
+      "bytes": 8998,
+      "sha256": "0f850d34278d95d4b98441b0ac1fe76ab57001125b3c08deccae505b94fa4059"
+    },
+    {
+      "path": "src/mocap_core/schemas/calibration.schema.json",
+      "bytes": 3510,
+      "sha256": "d562bb67d9838dddd268cdb2605f382eca946e17ab0f0c0c666fab0377396986"
+    },
+    {
+      "path": "src/mocap_core/schemas/capture_report.schema.json",
+      "bytes": 783,
+      "sha256": "6478661ce56787e9b707f3eff875abdb67f515e38ea7a0a8d531f568daabb917"
+    },
+    {
+      "path": "src/mocap_core/schemas/clip.schema.json",
+      "bytes": 2630,
+      "sha256": "b14d057420ee4f66380958f840081d03d3e7aaaec674a3f5d0aa1ddee2c7b31f"
+    },
+    {
+      "path": "src/mocap_core/schemas/instrument_profile.schema.json",
+      "bytes": 4033,
+      "sha256": "b1c5b7ee28dbd3407e92202d6ce5ab9f8f3a625db8bdbe603fe958c04dccfeb2"
+    },
+    {
+      "path": "src/mocap_core/schemas/job_event.schema.json",
+      "bytes": 2428,
+      "sha256": "43e4e3153fc75ab2c04cfbeec0d8eb008f26f15687ccad668e539899e13b6434"
+    },
+    {
+      "path": "src/mocap_core/schemas/landmark_metadata.schema.json",
+      "bytes": 1417,
+      "sha256": "52d4cf3bb731fbe06c33bd7ed8e14f11276b59e84fea5b1f93003add3f6eb959"
+    },
+    {
+      "path": "src/mocap_core/schemas/rig_profile.schema.json",
+      "bytes": 800,
+      "sha256": "37281602b3084326df56cda6dff7c9e18aba3407f5ffdee9218e7f8d022b40c8"
+    },
+    {
+      "path": "src/mocap_core/schemas/session.schema.json",
+      "bytes": 2384,
+      "sha256": "c5b3a629caab717b51cf09e5a2fff35eaebd274903f1003dc48381977fb7a555"
+    },
+    {
+      "path": "src/mocap_core/session.py",
+      "bytes": 4078,
+      "sha256": "52831dde34e0faba515fd040218fbb3bffe5bda0d04b0e9961757ba3ad2f9423"
+    },
+    {
+      "path": "src/mocap_core/tracking/__init__.py",
+      "bytes": 44,
+      "sha256": "cde0c70e079cbc3303ed14e4f54a86e814deccc709f9f665eba18a27c0c5a548"
+    },
+    {
+      "path": "src/mocap_core/tracking/adapters/__init__.py",
+      "bytes": 72,
+      "sha256": "2177a45f39b04bced1fbb056373d6922069621a7c2cd0e5a1938f31f14ab6289"
+    },
+    {
+      "path": "src/mocap_core/tracking/adapters/base.py",
+      "bytes": 855,
+      "sha256": "822d08e418f0667519b8eddf64fbfa32efd651b090b9615a4d2bc2f5b2364a23"
+    },
+    {
+      "path": "src/mocap_core/tracking/adapters/mediapipe_hands.py",
+      "bytes": 1999,
+      "sha256": "ddd6f088a3f6fbf03382cc2752dba3a58d7f63838d10fff74b05183b45040dcc"
+    },
+    {
+      "path": "src/mocap_core/tracking/adapters/mediapipe_pose.py",
+      "bytes": 1589,
+      "sha256": "4ef337e612bb63fc01f9fbbe00fb5d1980a011ec67196cd2f75a708505be055b"
+    },
+    {
+      "path": "src/mocap_core/tracking/association.py",
+      "bytes": 9118,
+      "sha256": "e98950133a2e938ef8c10d456a7150f1213375ce1477cd2a9573c4ec5508b610"
+    },
+    {
+      "path": "src/mocap_core/tracking/diagnostics.py",
+      "bytes": 5051,
+      "sha256": "ad037778232b3776c3eaf301e59c155ffa405233846cf82aa00f9751fa6cd88d"
+    },
+    {
+      "path": "src/mocap_core/tracking/engine.py",
+      "bytes": 18106,
+      "sha256": "e4c61a40f2ad5669394d7cde45cce7ab40d75b6eb4bc2e0178018c2c61c98a23"
+    },
+    {
+      "path": "src/mocap_core/tracking/landmark_store.py",
+      "bytes": 3343,
+      "sha256": "481a193c136a59017dd2bd90ef1102143d877df623e049fe51d92c8ffc26055c"
+    },
+    {
+      "path": "src/mocap_core/tracking/models.py",
+      "bytes": 8143,
+      "sha256": "a3fdc62f1fb669ce8c2cf94b021f39c3918345e8bf2dd4ec10f28149225fca9b"
+    },
+    {
+      "path": "src/mocap_core/tracking/wheel_models.json",
+      "bytes": 528,
+      "sha256": "edc4132a5c523399377e2e2b79f6d14a3fe67eae76ebd45336a31c59922ea137"
+    },
+    {
+      "path": "tests/animation_a_blender_checks.py",
+      "bytes": 2290,
+      "sha256": "c11028a440ec27a9a4ce32d01cf4ff9f438818223d8514ba26cda3cb5a2f643f"
+    },
+    {
+      "path": "tests/animation_a_checks.py",
+      "bytes": 12007,
+      "sha256": "f3988c4368b26dc6dbaccd7bc41fa2f223f05b7cf2b79d750709deb142168b2a"
+    },
+    {
+      "path": "tests/animation_b_checks.py",
+      "bytes": 8333,
+      "sha256": "dd90801188107c47c295e2407410f3e971f189469ae2ea05152d8d9d7a01c380"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 1063,
+      "sha256": "622b47fc3c740b9821c3c30a57da99488e5f86985972b17270d241635e3319f2"
+    },
+    {
+      "path": "tests/facial_fixture_blender.py",
+      "bytes": 2452,
+      "sha256": "2c6bca13bfb2d21dd0bea26244e8bd8d7b74e2203333bb8216da0168a273b852"
+    },
+    {
+      "path": "tests/facial_test_core.py",
+      "bytes": 16196,
+      "sha256": "14dcdbf06c922f05719bfe99b9f88fcff5752e88ee7071fa83c8c4812e99ad7c"
+    },
+    {
+      "path": "tests/facial_test_editor.py",
+      "bytes": 11650,
+      "sha256": "a8c8b2ca2a9e82ce10d2254a4c24852f3b28bf06b747cd0b274aa162e8d4a1c7"
+    },
+    {
+      "path": "tests/synthetic.py",
+      "bytes": 9418,
+      "sha256": "c9e56d04a1c8f1342a21c05ae149208bee21c0173ef9493e843cb424624eea2b"
+    },
+    {
+      "path": "tests/test_blender.py",
+      "bytes": 5519,
+      "sha256": "0b62c52c1cb3b94e6c4890f0be50b9073e92daf5861ffa436647c5acbb49fbda"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "bytes": 2524,
+      "sha256": "8c2d86054ccf46604070b7cc62621e3df1ceed356250beee7a4e3d77845e9dee"
+    },
+    {
+      "path": "tests/test_capture.py",
+      "bytes": 7735,
+      "sha256": "b040c3b1cc30c7bc589381cb352060d47f16a1fc2f3b240d569708f097bb668b"
+    },
+    {
+      "path": "tests/test_import_cli.py",
+      "bytes": 5115,
+      "sha256": "9453e73358e31325e09b242011692354b00410019693086e594f4c6fed5b960f"
+    },
+    {
+      "path": "tests/test_instrument.py",
+      "bytes": 11168,
+      "sha256": "18772c34e50fd36ee901076efa9ec227dd94eb1667d69cd84d1cd84de3fe9ac8"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bytes": 8254,
+      "sha256": "1fb057fd36afb48ae6cc25010a03faa3c2eda6f833271cfea5ecd9622fa6911b"
+    },
+    {
+      "path": "tests/test_reconstruction.py",
+      "bytes": 10792,
+      "sha256": "37420a5c2585346df012b749a5ab6f80054c9d84b084adfeea55884e7e15659f"
+    },
+    {
+      "path": "tests/test_retarget.py",
+      "bytes": 7698,
+      "sha256": "370d381872b7952ebdaa07edc8043ebbf9ce7d528febb47f181f2e7b6cd0730a"
+    },
+    {
+      "path": "tests/test_security.py",
+      "bytes": 1313,
+      "sha256": "2969aafde34dd3c9a7b8798cc843c6597c7f2e21e08a70093d7f134d9f06b955"
+    },
+    {
+      "path": "tests/test_sync.py",
+      "bytes": 2812,
+      "sha256": "e8cf508905f9b6db6aecb96b4d1ea330b4d110d520d625d9ee582ed37fb09b3f"
+    },
+    {
+      "path": "tests/test_tracking.py",
+      "bytes": 8106,
+      "sha256": "882d32d497284639a82c6c676bab9e70394ba28c46f609d0258292521265b390"
+    },
+    {
+      "path": "tests/test_tracking_real.py",
+      "bytes": 3392,
+      "sha256": "2fbdf31da77d6148c976f8eb45772b1547d26519192972602e3811d6666e3dc8"
+    },
+    {
+      "path": "tools/build_release.py",
+      "bytes": 3524,
+      "sha256": "bc28b28d44d177755eaa93630f81a7144830c96b6715cdb21ef22d94c25889fc"
+    },
+    {
+      "path": "tools/doctor.py",
+      "bytes": 85,
+      "sha256": "7a89add2ae3eee0307ef6f3bc431b1be03fda8167315324c8fb8797f2f275a1f"
+    },
+    {
+      "path": "tools/profile_session.py",
+      "bytes": 3644,
+      "sha256": "eaddd462f89895e2517ac652e5f8bf6f6ca30d951b5f87d5f067b217d36dfa3a"
+    },
+    {
+      "path": "tools/setup_windows.ps1",
+      "bytes": 2433,
+      "sha256": "7024dd5da64061f4eec486fa5cc89f3f6360c259d432f1882dc41e46c51a95a6"
+    },
+    {
+      "path": "tools/verify_install.py",
+      "bytes": 1134,
+      "sha256": "fe22bc10c858aa923414d5278a53f041b1053fbc08b0419437786b208131f498"
+    }
+  ]
+}

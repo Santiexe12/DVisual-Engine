@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "instrument_id": "acoustic_guitar",
+  "handedness": "right",
+  "scale_length_m": 0.65,
+  "nut_string_spacing_m": null,
+  "bridge_string_spacing_m": null,
+  "nut_local": [
+    0,
+    0,
+    0
+  ],
+  "bridge_local": [
+    0.65,
+    0,
+    0
+  ],
+  "string_count": 6,
+  "string_numbering": "6_bass_to_1_treble",
+  "string_tuning_midi_from_6_to_1": [
+    40,
+    45,
+    50,
+    55,
+    59,
+    64
+  ],
+  "surface_reference_local": null,
+  "marker_layout": [],
+  "measurement_status": "example_only",
+  "pluck_distance_from_bridge_m": 0.14,
+  "fret_margin_m": 0.008,
+  "default_pose": {
+    "parent": "hips",
+    "nut": [
+      0.42,
+      0.36,
+      0.3
+    ],
+    "bridge": [
+      -0.18,
+      0.14,
+      0.24
+    ],
+    "normal": [
+      0,
+      0.15,
+      1
+    ]
+  }
+}

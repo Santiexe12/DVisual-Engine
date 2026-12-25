@@ -1,0 +1,172 @@
+[
+ {
+  "id": "basic-skin",
+  "category": "skin",
+  "display_name": {
+   "es": "Piel básica",
+   "en": "Basic skin"
+  },
+  "defaults": {
+   "base_color": [
+    0.63,
+    0.38,
+    0.27
+   ],
+   "roughness": 0.55,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-hair",
+  "category": "hair",
+  "display_name": {
+   "es": "Cabello básico",
+   "en": "Basic hair"
+  },
+  "defaults": {
+   "base_color": [
+    0.09,
+    0.05,
+    0.03
+   ],
+   "roughness": 0.5,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-eyes",
+  "category": "eyes",
+  "display_name": {
+   "es": "Ojos básicos",
+   "en": "Basic eyes"
+  },
+  "defaults": {
+   "base_color": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "roughness": 0.08,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-cotton",
+  "category": "fabric",
+  "display_name": {
+   "es": "Algodón básico",
+   "en": "Basic cotton"
+  },
+  "defaults": {
+   "base_color": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "roughness": 0.85,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-denim",
+  "category": "denim",
+  "display_name": {
+   "es": "Mezclilla básica",
+   "en": "Basic denim"
+  },
+  "defaults": {
+   "base_color": [
+    0.05,
+    0.1,
+    0.24
+   ],
+   "roughness": 0.9,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-wool",
+  "category": "wool",
+  "display_name": {
+   "es": "Lana básica",
+   "en": "Basic wool"
+  },
+  "defaults": {
+   "base_color": [
+    0.5,
+    0.45,
+    0.38
+   ],
+   "roughness": 0.95,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-leather",
+  "category": "leather",
+  "display_name": {
+   "es": "Cuero básico",
+   "en": "Basic leather"
+  },
+  "defaults": {
+   "base_color": [
+    0.12,
+    0.06,
+    0.03
+   ],
+   "roughness": 0.5,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-metal",
+  "category": "metal",
+  "display_name": {
+   "es": "Metal básico",
+   "en": "Basic metal"
+  },
+  "defaults": {
+   "base_color": [
+    0.77,
+    0.78,
+    0.78
+   ],
+   "roughness": 0.3,
+   "metallic": 1
+  }
+ },
+ {
+  "id": "basic-rubber",
+  "category": "rubber",
+  "display_name": {
+   "es": "Goma básica",
+   "en": "Basic rubber"
+  },
+  "defaults": {
+   "base_color": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "roughness": 0.75,
+   "metallic": 0
+  }
+ },
+ {
+  "id": "basic-plastic",
+  "category": "plastic",
+  "display_name": {
+   "es": "Plástico básico",
+   "en": "Basic plastic"
+  },
+  "defaults": {
+   "base_color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "roughness": 0.35,
+   "metallic": 0
+  }
+ }
+]

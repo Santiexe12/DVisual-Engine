@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "job_event",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event": {
+      "enum": [
+        "job.queued",
+        "job.started",
+        "job.progress",
+        "job.warning",
+        "job.terminal"
+      ]
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "running",
+        "stopping",
+        "succeeded",
+        "failed",
+        "canceled",
+        "partial",
+        "blocked"
+      ]
+    },
+    "progress": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "completed": {
+              "type": "number"
+            },
+            "total": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "completed",
+            "total",
+            "unit"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "message_code": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ]
+    },
+    "elapsed_s": {
+      "type": "number"
+    },
+    "eta_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "details": {
+      "type": "object"
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "recoverable": {
+          "type": "boolean"
+        },
+        "context": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "stage",
+        "recoverable",
+        "context"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "event",
+    "job_id",
+    "session_id",
+    "stage",
+    "state",
+    "progress",
+    "message_code",
+    "message",
+    "level",
+    "elapsed_s",
+    "eta_s",
+    "details"
+  ],
+  "additionalProperties": false
+}

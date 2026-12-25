@@ -1,0 +1,237 @@
+{
+  "core": [
+    "PASS proyección, rayos, entradas degeneradas, preferencias 48",
+    "PASS profundidad, UV, recorte y mezcla, cuatro modos, FBO y fallo de compilación 0:2(1): error: syntax error, unexpected NEW_IDENTIFIER",
+    "PASS esqueleto, selección, profundidad, revisión y liberación de VBO"
+  ],
+  "gui": [
+    "PASS clic con escala, oclusión, ancla, calidad, cambio de escena, cierre, 60 peticiones → 1 dibujo",
+    "PASS fallback esqueleto por fallo inducido y datos faciales sin malla",
+    "PASS Motion · sesión, confianza, tiempos irregulares y dos retornos desde Animation"
+  ],
+  "scenes": [
+    "PASS Animation · contacto, pose, VBO sin recargas (8, 4) 28272",
+    "PASS Facial · panel real, morph, original, tiempo y geometría en caché"
+  ],
+  "optui": [
+    "PASS Optimization · comparación y recuentos en 900 × 590 360 223"
+  ],
+  "home": [
+    "PASS home navigation, filters, launch guard, project, settings, 840/1280, custom wallpaper and 125%, guide"
+  ],
+  "animation": [
+    "PASS animation 2 responsive command shelves and guide"
+  ],
+  "character": [
+    "PASS character 1 responsive command shelves and guide"
+  ],
+  "facial": [
+    "PASS facial 1 responsive command shelves and guide"
+  ],
+  "optimization": [
+    "PASS optimization 3 responsive command shelves and guide"
+  ],
+  "npc": [
+    "PASS npc 2 responsive command shelves and guide"
+  ],
+  "folder_optimizer": [
+    "PASS folder_optimizer 1 responsive command shelves and guide"
+  ],
+  "voice": [
+    "PASS voice 1 responsive command shelves and guide"
+  ],
+  "asset": [
+    "PASS asset 1 responsive command shelves and guide"
+  ],
+  "b_ui_016": [
+    "PASS B tabs, responsive publication worker and scoped diagnostic in real Qt event loop"
+  ],
+  "guide_lifecycle_0151": [
+    "PASS actual mainloop: all 10 guide lifecycles, home interaction, non-modal feedback, root closes only explicitly"
+  ],
+  "project_hub_016": [
+    "test_conflict (__main__.HubChecks.test_conflict) ... ok",
+    "test_interruption (__main__.HubChecks.test_interruption) ... ok",
+    "test_motion (__main__.HubChecks.test_motion) ... ok",
+    "test_relink_and_move (__main__.HubChecks.test_relink_and_move) ... ok",
+    "test_rig_native (__main__.HubChecks.test_rig_native) ... ok",
+    "test_voice_exact (__main__.HubChecks.test_voice_exact) ... ok",
+    "Ran 6 tests in 6.104s",
+    "OK"
+  ],
+  "recovery_publication_016": [
+    "test_cancel_stale_and_conflict (__main__.Checks.test_cancel_stale_and_conflict) ... ok",
+    "test_checkpoint_interruption (__main__.Checks.test_checkpoint_interruption) ... ok",
+    "test_native_voice_publish (__main__.Checks.test_native_voice_publish) ... ok",
+    "test_npc_neutral (__main__.Checks.test_npc_neutral) ... ok",
+    "Ran 4 tests in 0.111s",
+    "OK"
+  ],
+  "visual_features_nd3": [
+    "Qt5/Tk bridge mini-map, grid snap, NPC CSV mapping, combined filter, clone/undo: OK"
+  ],
+  "visual_nd3": [
+    "T14 raster calibrated, manual surface, real canvas clicks, node table reorder, undo/redo, search, duplicate, paint, save: OK",
+    "T14 warehouse simulation, population, timeline, resize, theme, zoom, panels, T15 export subset: OK"
+  ],
+  "animation_b_checks": {
+    "gl": "4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1",
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "resolution": [
+      640,
+      420
+    ],
+    "vertices": 520,
+    "triangles": 780,
+    "fps_software_loop": 243.91463277289077,
+    "draw_ms": 4.099795033334885,
+    "frame_pixels_differ": true,
+    "export_validation": {
+      "format": "glb",
+      "bones": 65,
+      "duration_s": 2.0,
+      "curves": 650,
+      "position_error_mm": {
+        "median": 0.0031,
+        "max": 0.0177
+      },
+      "moving_bones": 65
+    },
+    "preview_export_exact": true,
+    "asset_extractions": 2
+  },
+  "facial_test_editor": [
+    "GL FPS=691.29; renderer=llvmpipe (LLVM 19.1.7, 256 bits); delta=0.10000",
+    "DENSE preview 10816 vertices, 21218 triangles, 80.66 FPS EGL readback 480x320"
+  ],
+  "facial_glb": {
+    "ok": true,
+    "mesh_roundtrip_names": {
+      "FaceMesh": "FaceMesh.001"
+    },
+    "clip": "BodyRig",
+    "roundtrip_clip": "DVisual_Facial_Body",
+    "frames": 61,
+    "duration_s": 2.0,
+    "duration_error_s": 0.0,
+    "max_weight_error": 0.0,
+    "max_body_matrix_error": 1.1920928955078125e-07,
+    "sample_count": 5,
+    "deformation": {
+      "FaceMesh/eyeBlinkLeft": {
+        "max_vertex_delta": 0.07999998331069946,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.07999998331069946,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/eyeBlinkRight": {
+        "max_vertex_delta": 0.09000000357627869,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.09000000357627869,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/browInnerUp": {
+        "max_vertex_delta": 0.12999999523162842,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.12999999523162842,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/jawOpen": {
+        "max_vertex_delta": 0.10000002384185791,
+        "curve_amplitude": 1.0,
+        "max_weighted_delta": 0.10000002384185791,
+        "evaluated_vertex_delta": 0.10000002384185791,
+        "roundtrip_max_vertex_delta": 0.10000002384185791,
+        "roundtrip_evaluated_vertex_delta": 0.10000002384185791
+      },
+      "FaceMesh/mouthSmileLeft": {
+        "max_vertex_delta": 0.11000001430511475,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.11000001430511475,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/mouthSmileRight": {
+        "max_vertex_delta": 0.11999999731779099,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.11999999731779099,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_A": {
+        "max_vertex_delta": 0.13999998569488525,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.13999998569488525,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_E": {
+        "max_vertex_delta": 0.15000000596046448,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.15000000596046448,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_FV": {
+        "max_vertex_delta": 0.19999998807907104,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.19999998807907104,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_I": {
+        "max_vertex_delta": 0.15999996662139893,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.15999996662139893,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_MBP": {
+        "max_vertex_delta": 0.1899999976158142,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.1899999976158142,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_O": {
+        "max_vertex_delta": 0.17000000178813934,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.17000000178813934,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_S": {
+        "max_vertex_delta": 0.20999999344348907,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.20999999344348907,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      },
+      "FaceMesh/viseme_U": {
+        "max_vertex_delta": 0.18000000715255737,
+        "curve_amplitude": 0.0,
+        "max_weighted_delta": 0.0,
+        "evaluated_vertex_delta": 0.0,
+        "roundtrip_max_vertex_delta": 0.18000000715255737,
+        "roundtrip_evaluated_vertex_delta": 0.0
+      }
+    },
+    "format": ".glb",
+    "body_duration_s": 2.0
+  }
+}

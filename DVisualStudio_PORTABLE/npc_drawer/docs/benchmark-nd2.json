@@ -1,0 +1,147 @@
+{
+  "stage": "ND2",
+  "status": "executed",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 9,
+  "rss_measurement": "process RSS every 15ms",
+  "fixture": "synthetic 100m x 40m explicit grid, 1m cells, 20 lanes; max 16 new queries per tick; all agents complete, no virtualization",
+  "cases": [
+    {
+      "configured": 100,
+      "active_at_end": 100,
+      "virtualized": 0,
+      "inactive": 0,
+      "moved": 100,
+      "states": {
+        "MOVING": 100
+      },
+      "preparation_ms": 56.47,
+      "ticks": 100,
+      "simulated_seconds": 10.0,
+      "wall_seconds": 0.1153,
+      "ticks_per_second": 867.5,
+      "tick_p50_ms": 0.911,
+      "tick_p95_ms": 2.066,
+      "tick_max_ms": 6.176,
+      "path_metrics": {
+        "paths_ok": 114,
+        "distance_steps": 9608,
+        "arrivals": 14,
+        "route_nodes_arrived": 14
+      },
+      "navigation": {
+        "revision": 0,
+        "surfaces": 5,
+        "queries": 102,
+        "local_queries": 102,
+        "cache_hits": 12,
+        "cache_misses": 102,
+        "cache_entries": 102,
+        "cache_points": 408,
+        "local_cache_entries": 102,
+        "portal_count": 1,
+        "metric": true
+      },
+      "pending_paths": 0,
+      "queue_rejected": 0,
+      "timeline_stored": 356,
+      "timeline_total": 356,
+      "baseline_rss_mib": 31.66,
+      "peak_rss_mib": 34.37,
+      "extra_rss_mib": 2.71
+    },
+    {
+      "configured": 500,
+      "active_at_end": 500,
+      "virtualized": 0,
+      "inactive": 0,
+      "moved": 500,
+      "states": {
+        "MOVING": 495,
+        "PLANNING": 5
+      },
+      "preparation_ms": 100.548,
+      "ticks": 100,
+      "simulated_seconds": 10.0,
+      "wall_seconds": 0.6596,
+      "ticks_per_second": 151.6,
+      "tick_p50_ms": 6.062,
+      "tick_p95_ms": 9.752,
+      "tick_max_ms": 18.287,
+      "path_metrics": {
+        "paths_ok": 548,
+        "distance_steps": 41835,
+        "arrivals": 53,
+        "route_nodes_arrived": 53
+      },
+      "navigation": {
+        "revision": 0,
+        "surfaces": 5,
+        "queries": 510,
+        "local_queries": 510,
+        "cache_hits": 38,
+        "cache_misses": 510,
+        "cache_entries": 510,
+        "cache_points": 2040,
+        "local_cache_entries": 510,
+        "portal_count": 1,
+        "metric": true
+      },
+      "pending_paths": 5,
+      "queue_rejected": 0,
+      "timeline_stored": 1707,
+      "timeline_total": 1707,
+      "baseline_rss_mib": 34.38,
+      "peak_rss_mib": 38.61,
+      "extra_rss_mib": 4.23
+    },
+    {
+      "configured": 1000,
+      "active_at_end": 1000,
+      "virtualized": 0,
+      "inactive": 0,
+      "moved": 1000,
+      "states": {
+        "MOVING": 997,
+        "PLANNING": 3
+      },
+      "preparation_ms": 112.943,
+      "ticks": 100,
+      "simulated_seconds": 10.0,
+      "wall_seconds": 1.2615,
+      "ticks_per_second": 79.27,
+      "tick_p50_ms": 12.487,
+      "tick_p95_ms": 19.614,
+      "tick_max_ms": 32.708,
+      "path_metrics": {
+        "paths_ok": 1043,
+        "distance_steps": 68086,
+        "arrivals": 46,
+        "route_nodes_arrived": 46
+      },
+      "navigation": {
+        "revision": 0,
+        "surfaces": 5,
+        "queries": 1019,
+        "local_queries": 1019,
+        "cache_hits": 24,
+        "cache_misses": 1019,
+        "cache_entries": 512,
+        "cache_points": 2048,
+        "local_cache_entries": 1019,
+        "portal_count": 1,
+        "metric": true
+      },
+      "pending_paths": 3,
+      "queue_rejected": 0,
+      "timeline_stored": 3181,
+      "timeline_total": 3181,
+      "baseline_rss_mib": 38.61,
+      "peak_rss_mib": 44.48,
+      "extra_rss_mib": 5.88
+    }
+  ]
+}

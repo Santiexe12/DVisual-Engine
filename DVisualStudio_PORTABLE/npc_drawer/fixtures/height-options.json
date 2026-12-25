@@ -1,0 +1,1 @@
+{"format":"heightmap","cell_size":1,"height_range":[0,25],"sample_range":[0,25000],"no_data":65535,"width":5,"height":5,"dtype":"uint16","endian":"big"}

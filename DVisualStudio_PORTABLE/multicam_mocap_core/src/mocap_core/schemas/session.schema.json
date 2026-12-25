@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "session",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "core_version": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "live",
+        "import"
+      ]
+    },
+    "state": {
+      "enum": [
+        "created",
+        "recording",
+        "importing",
+        "ready",
+        "partial",
+        "failed",
+        "canceled"
+      ]
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "cameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "camera_id": {
+            "type": "string"
+          },
+          "device_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "failed",
+              "canceled"
+            ]
+          },
+          "video": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timestamps": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "nominal_fps": {
+            "type": "number"
+          },
+          "timestamp_source": {
+            "enum": [
+              "host_arrival",
+              "container_pts",
+              "decoder_position",
+              "nominal_fps_assumed",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "camera_id",
+          "device_id",
+          "status",
+          "video",
+          "timestamps",
+          "frames",
+          "width",
+          "height",
+          "nominal_fps",
+          "timestamp_source"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "core_version",
+    "kind",
+    "state",
+    "created_utc",
+    "cameras"
+  ],
+  "additionalProperties": false
+}

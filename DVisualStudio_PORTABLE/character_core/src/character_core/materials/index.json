@@ -1,0 +1,260 @@
+{
+ "schema_version": "1.0",
+ "checked": "2026-12-22",
+ "packs": [
+  {
+   "id": "ambientcg-fabric080",
+   "type": "material",
+   "display_name": {
+    "es": "Algodón a cuadros",
+    "en": "Plaid cotton"
+   },
+   "category": "fabric",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Fabric080",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.4,
+   "tile_size_estimated": true,
+   "tags": [
+    "fabric080",
+    "fabric"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Fabric080_1K-JPG.zip",
+   "bytes": 4902996,
+   "sha256": "da9abb243db64d405f9e8044fe999bce77df421ee060d89006092ca1711cf3c8"
+  },
+  {
+   "id": "ambientcg-fabric069",
+   "type": "material",
+   "display_name": {
+    "es": "Vaquero azul",
+    "en": "Blue denim"
+   },
+   "category": "denim",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Fabric069",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.25,
+   "tile_size_estimated": true,
+   "tags": [
+    "fabric069",
+    "denim"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Fabric069_1K-JPG.zip",
+   "bytes": 9678748,
+   "sha256": "9e7f3a61d6599bbaf7d8f4864ba55d0ff109a0329dfbadc150d4aa791761e34c"
+  },
+  {
+   "id": "ambientcg-fabric019",
+   "type": "material",
+   "display_name": {
+    "es": "Lana tejida blanca",
+    "en": "White wool weave"
+   },
+   "category": "wool",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Fabric019",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.2,
+   "tile_size_estimated": true,
+   "tags": [
+    "fabric019",
+    "wool"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Fabric019_1K-JPG.zip",
+   "bytes": 7577528,
+   "sha256": "a6a9310516750214fc4e3e9e05269035d76670223c45d7810f3d89ad67b46562"
+  },
+  {
+   "id": "ambientcg-leather030",
+   "type": "material",
+   "display_name": {
+    "es": "Cuero marrón",
+    "en": "Brown leather"
+   },
+   "category": "leather",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Leather030",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.45,
+   "tile_size_estimated": false,
+   "tags": [
+    "leather030",
+    "leather"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Leather030_1K-JPG.zip",
+   "bytes": 7526716,
+   "sha256": "0cdd772843bcaefb15fcec99b49c8d6436ab2f1535f39bf3a00ae65bc1e2aa06"
+  },
+  {
+   "id": "ambientcg-fabric030",
+   "type": "material",
+   "display_name": {
+    "es": "Tela gris",
+    "en": "Grey fabric"
+   },
+   "category": "fabric",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Fabric030",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.3,
+   "tile_size_estimated": true,
+   "tags": [
+    "fabric030",
+    "fabric"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Fabric030_1K-JPG.zip",
+   "bytes": 11064340,
+   "sha256": "82d4d00ccf901cf4707c5489005945ab8574933fc60437e26c6737f0436699e0"
+  },
+  {
+   "id": "ambientcg-fabric003",
+   "type": "material",
+   "display_name": {
+    "es": "Vaquero lavado",
+    "en": "Washed denim"
+   },
+   "category": "denim",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Fabric003",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.3,
+   "tile_size_estimated": true,
+   "tags": [
+    "fabric003",
+    "denim"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Fabric003_1K-JPG.zip",
+   "bytes": 5391891,
+   "sha256": "c6248fb842ab504fda6d09f17f79d131f2f655a89aefbe9854bda43e795114a0"
+  },
+  {
+   "id": "ambientcg-leather037",
+   "type": "material",
+   "display_name": {
+    "es": "Cuero liso castaño",
+    "en": "Smooth brown leather"
+   },
+   "category": "leather",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Leather037",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.3,
+   "tile_size_estimated": true,
+   "tags": [
+    "leather037",
+    "leather"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Leather037_1K-JPG.zip",
+   "bytes": 7323418,
+   "sha256": "7ec86a1e5e4a1a8ddf1db9bf999dd3f495eaa109b72406d7ff2eb65f1b6775fc"
+  },
+  {
+   "id": "ambientcg-leather026",
+   "type": "material",
+   "display_name": {
+    "es": "Cuero negro",
+    "en": "Black leather"
+   },
+   "category": "leather",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Leather026",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.3,
+   "tile_size_estimated": true,
+   "tags": [
+    "leather026",
+    "leather"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Leather026_1K-JPG.zip",
+   "bytes": 6841165,
+   "sha256": "6af2f446f9855c641da2a072f128d30965431ffae3306d22d75dbfff99c04646"
+  },
+  {
+   "id": "ambientcg-metal049a",
+   "type": "material",
+   "display_name": {
+    "es": "Metal plateado",
+    "en": "Silver metal"
+   },
+   "category": "metal",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Metal049A",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.5,
+   "tile_size_estimated": true,
+   "tags": [
+    "metal049a",
+    "metal"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Metal049A_1K-JPG.zip",
+   "bytes": 2744738,
+   "sha256": "4f6a79e535261ab55cc6feefed0037124885720ce7b781fc2efa3fa22792af42"
+  },
+  {
+   "id": "ambientcg-rubber004",
+   "type": "material",
+   "display_name": {
+    "es": "Goma negra",
+    "en": "Black rubber"
+   },
+   "category": "rubber",
+   "source_type": "scanned_pbr",
+   "license": "CC0-1.0",
+   "author": "ambientCG (Lennart Demes)",
+   "source_url": "https://ambientcg.com/view?id=Rubber004",
+   "uv_mode": "tileable",
+   "tile_size_m": 0.75,
+   "tile_size_estimated": false,
+   "tags": [
+    "rubber004",
+    "rubber"
+   ],
+   "resolution": 1024,
+   "url": "https://ambientcg.com/get?file=Rubber004_1K-JPG.zip",
+   "bytes": 8419107,
+   "sha256": "d8933e73c3b983892209bb143ca4bc13a48e4d55720ab12f6e6a303c96c84a31"
+  },
+  {
+   "id": "makehuman-system-assets",
+   "type": "wardrobe",
+   "display_name": {
+    "es": "Ropa, pelo, ojos y pieles de MakeHuman",
+    "en": "MakeHuman clothes, hair, eyes and skins"
+   },
+   "license": "CC0-1.0",
+   "author": "MakeHuman (Data Collection AB, Joel Palmius, Jonas Hauquier)",
+   "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+   "bytes": 280737770,
+   "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+  }
+ ]
+}

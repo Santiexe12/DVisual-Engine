@@ -1,0 +1,106 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "dvisual-character-core",
+  "documentNamespace": "urn:dvisual:character-core:sbom",
+  "creationInfo": {
+    "created": "2026-12-22T00:00:00Z",
+    "creators": [
+      "Tool: make_sbom.py"
+    ]
+  },
+  "comment": "Los recursos (texturas, ropa, ojos) y sus licencias figuran en assets_manifest.json.",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-character-core",
+      "name": "character-core",
+      "versionInfo": "0.5.0",
+      "licenseDeclared": "GPL-3.0-or-later",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-attrs",
+      "name": "attrs",
+      "versionInfo": "26.1.0",
+      "licenseDeclared": "MIT",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/attrs/26.1.0/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-jsonschema",
+      "name": "jsonschema",
+      "versionInfo": "4.26.0",
+      "licenseDeclared": "MIT",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/jsonschema/4.26.0/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-jsonschema-specifications",
+      "name": "jsonschema-specifications",
+      "versionInfo": "2025.9.1",
+      "licenseDeclared": "MIT",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/jsonschema-specifications/2025.9.1/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-numpy",
+      "name": "numpy",
+      "versionInfo": "2.4.6",
+      "licenseDeclared": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/numpy/2.4.6/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-referencing",
+      "name": "referencing",
+      "versionInfo": "0.37.0",
+      "licenseDeclared": "MIT",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/referencing/0.37.0/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-rpds-py",
+      "name": "rpds-py",
+      "versionInfo": "2026.9.1",
+      "licenseDeclared": "MIT",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/rpds-py/2026.9.1/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-typing-extensions",
+      "name": "typing_extensions",
+      "versionInfo": "4.16.0",
+      "licenseDeclared": "PSF-2.0",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://pypi.org/project/typing_extensions/4.16.0/",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-MPFB2",
+      "name": "MPFB2",
+      "versionInfo": "2.0.18",
+      "licenseDeclared": "GPL-3.0-or-later AND CC0-1.0",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip",
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-Blender--no-incluido-",
+      "name": "Blender (no incluido)",
+      "versionInfo": "4.5.18, 5.0.1",
+      "licenseDeclared": "GPL-3.0-or-later",
+      "licenseConcluded": "NOASSERTION",
+      "downloadLocation": "https://www.blender.org/",
+      "filesAnalyzed": false
+    }
+  ]
+}

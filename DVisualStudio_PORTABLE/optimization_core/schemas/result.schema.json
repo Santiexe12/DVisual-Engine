@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DVisual Optimization result",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "Result"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "state": {
+      "const": "ready"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "glb",
+            "gltf",
+            "fbx",
+            "obj",
+            "blend"
+          ]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "schema_version",
+        "name",
+        "format",
+        "source_hash",
+        "content_hash",
+        "record_hash",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object"
+    },
+    "source_contract": {
+      "type": "object"
+    },
+    "engine_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "blender_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lod": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "before": {
+            "type": "object"
+          },
+          "after": {
+            "type": "object"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "exports": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "budget": {
+            "type": "object"
+          },
+          "quality_valid": {
+            "type": "boolean"
+          },
+          "reduction_pct": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "lod",
+          "before",
+          "after",
+          "objects",
+          "exports",
+          "budget",
+          "quality_valid",
+          "reduction_pct"
+        ],
+        "additionalProperties": true
+      },
+      "maxItems": 4
+    },
+    "validation": {
+      "type": "object"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "elapsed_s": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "state",
+    "source",
+    "plan",
+    "source_contract",
+    "engine_version",
+    "engine_hash",
+    "blender_version",
+    "result_hash",
+    "levels",
+    "validation",
+    "files",
+    "elapsed_s"
+  ],
+  "additionalProperties": true
+}

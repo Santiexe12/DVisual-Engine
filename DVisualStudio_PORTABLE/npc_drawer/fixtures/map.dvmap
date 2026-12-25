@@ -1,0 +1,1 @@
+{"schema": "dvmap", "schema_version": 1, "coordinate_system": {"handedness": "left", "up": "Z"}, "units": "meter", "layers": [{"key": "nav", "name": "Nav", "role": "navigation", "vertices": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]], "polygons": [[0, 1, 2, 3]], "areas": [2], "level": "piso"}], "links": [{"name": "connection", "start": [0, 0, 0], "end": [1, 1, 0]}]}

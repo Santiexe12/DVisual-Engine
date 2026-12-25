@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DVisual Optimization report",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "AssetReport"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "glb",
+            "gltf",
+            "fbx",
+            "obj",
+            "blend"
+          ]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "schema_version",
+        "name",
+        "format",
+        "source_hash",
+        "content_hash",
+        "record_hash",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "engine_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "blender_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "report_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "meshes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vertices": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "triangles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "export_vertices_estimate": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "skin": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "morphs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "area_world": {
+            "type": "number",
+            "minimum": 0
+          },
+          "components": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "used_materials": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "shared_mesh_users": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "vertices",
+          "triangles",
+          "export_vertices_estimate",
+          "skin",
+          "morphs",
+          "area_world",
+          "components",
+          "used_materials",
+          "shared_mesh_users"
+        ],
+        "additionalProperties": true
+      },
+      "maxItems": 8192
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 8192
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rigs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "totals": {
+      "type": "object"
+    },
+    "memory": {
+      "type": "object"
+    },
+    "classification": {
+      "type": "object"
+    },
+    "unit": {
+      "type": "object"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "elapsed_s": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "source",
+    "engine_version",
+    "engine_hash",
+    "blender_version",
+    "report_hash",
+    "meshes",
+    "nodes",
+    "materials",
+    "images",
+    "rigs",
+    "clips",
+    "totals",
+    "memory",
+    "classification",
+    "unit",
+    "risks",
+    "elapsed_s"
+  ],
+  "additionalProperties": true
+}

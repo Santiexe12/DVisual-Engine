@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DVisual Optimization plan",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "Plan"
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "report_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile": {
+      "enum": [
+        "mobile_light",
+        "mobile_balanced",
+        "pc_balanced",
+        "pc_high",
+        "preserve"
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "enum": [
+            "auto",
+            "character",
+            "prop",
+            "vehicle",
+            "building",
+            "vegetation",
+            "scene"
+          ]
+        },
+        "geometry": {
+          "type": "boolean"
+        },
+        "textures": {
+          "type": "boolean"
+        },
+        "dedupe": {
+          "type": "boolean"
+        },
+        "protect_edges": {
+          "type": "boolean"
+        },
+        "protect_face_hands": {
+          "type": "boolean"
+        },
+        "clean_degenerate": {
+          "type": "boolean"
+        },
+        "pack_orm": {
+          "type": "boolean"
+        },
+        "atlas": {
+          "type": "boolean"
+        },
+        "allow_fbx_material_loss": {
+          "type": "boolean"
+        },
+        "triangles": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 4,
+          "maximum": 20000000
+        },
+        "max_texture": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 16,
+          "maximum": 8192
+        },
+        "max_influences": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 8
+        },
+        "materials": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.001,
+          "maximum": 1
+        },
+        "lods": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 0.99
+          },
+          "maxItems": 3
+        },
+        "protected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "importance": {
+          "type": "object"
+        },
+        "object_targets": {
+          "type": "object"
+        },
+        "drop_morphs_lod": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "maxItems": 3
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 5000
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "glb",
+              "fbx",
+              "obj",
+              "blend"
+            ]
+          },
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "category",
+        "geometry",
+        "textures",
+        "dedupe",
+        "protect_edges",
+        "protect_face_hands",
+        "clean_degenerate",
+        "pack_orm",
+        "atlas",
+        "allow_fbx_material_loss",
+        "triangles",
+        "max_texture",
+        "max_influences",
+        "materials",
+        "ratio",
+        "lods",
+        "protected",
+        "importance",
+        "object_targets",
+        "drop_morphs_lod",
+        "samples",
+        "seed",
+        "formats"
+      ],
+      "additionalProperties": true
+    },
+    "overrides": {
+      "type": "object"
+    },
+    "requested_triangles": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "before": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minimum": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "importance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "before",
+          "minimum",
+          "importance",
+          "reasons",
+          "targets"
+        ],
+        "additionalProperties": true
+      },
+      "maxItems": 8192
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "estimated_peak_bytes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "source_hash",
+    "report_hash",
+    "plan_hash",
+    "profile",
+    "settings",
+    "overrides",
+    "requested_triangles",
+    "objects",
+    "warnings",
+    "levels",
+    "estimated_peak_bytes"
+  ],
+  "additionalProperties": true
+}

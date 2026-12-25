@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dvisual-npc-drawer"
+version = "0.3.0"
+description = "DVisual NPC Drawer ND1+ND2: espacio, rutas y simulacion local"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2,<3", "Pillow>=10.4,<14"]
+
+[project.optional-dependencies]
+test = ["jsonschema>=4.23,<5"]
+
+[project.scripts]
+dvisual-npc = "npc_drawer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

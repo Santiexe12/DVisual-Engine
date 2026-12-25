@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "distributed_in_this_package": [
+    {
+      "id": "low-poly-c7b25ce9",
+      "kind": "eyes",
+      "path": "src/character_core/starter/low-poly-c7b25ce9/",
+      "license": "CC0-1.0",
+      "author": "Data Collection AB, Joel Palmius, Jonas Hauquier (MakeHuman)",
+      "source": "makehumancommunity/makehuman@a8bc2d54"
+    },
+    {
+      "id": "algodon-a-cuadros-4a9ce583",
+      "kind": "material",
+      "path": "src/character_core/materials/starter/algodon-a-cuadros-4a9ce583/",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Fabric080",
+      "type": "texturas reales"
+    },
+    {
+      "id": "cuero-marron-c72def75",
+      "kind": "material",
+      "path": "src/character_core/materials/starter/cuero-marron-c72def75/",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Leather030",
+      "type": "texturas reales"
+    },
+    {
+      "id": "lana-tejida-blanca-bfd038cc",
+      "kind": "material",
+      "path": "src/character_core/materials/starter/lana-tejida-blanca-bfd038cc/",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Fabric019",
+      "type": "texturas reales"
+    },
+    {
+      "id": "vaquero-azul-239e7658",
+      "kind": "material",
+      "path": "src/character_core/materials/starter/vaquero-azul-239e7658/",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source": "https://ambientcg.com/view?id=Fabric069",
+      "type": "texturas reales"
+    }
+  ],
+  "obtained_by_setup": [
+    {
+      "id": "mpfb_base_human",
+      "kind": "base_mesh",
+      "path": "data/3dobjs/base.obj",
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "license": "CC0-1.0",
+      "source": "MPFB2 v2.0.18",
+      "license_file": "LICENSES/CC0-1.0-mpfb-assets.md"
+    },
+    {
+      "id": "mpfb_targets",
+      "kind": "shape_targets",
+      "path": "data/targets/",
+      "license": "CC0-1.0",
+      "source": "MPFB2 v2.0.18",
+      "integrity": "incluido en tree_sha256 de upstream.lock.json"
+    }
+  ],
+  "test_data_only": [
+    {
+      "id": "better_socks_low",
+      "path": "tests/data/socks/",
+      "license": "CC0-1.0",
+      "author": "desconocido (cabecera del archivo)",
+      "source": "makehumancommunity/mpfb2@v2.0.18",
+      "note": "delete_verts artificial; no es prenda de catálogo"
+    }
+  ],
+  "required_but_not_included": [
+    {
+      "slots": [
+        "hair",
+        "upper",
+        "lower",
+        "full_body",
+        "footwear"
+      ],
+      "obtain": "character-core pack-install makehuman-system-assets",
+      "note": "el paquete oficial trae trajes completos; no prendas sueltas de torso o piernas"
+    }
+  ],
+  "parametric_materials": [
+    "basic-skin",
+    "basic-hair",
+    "basic-eyes",
+    "basic-cotton",
+    "basic-denim",
+    "basic-wool",
+    "basic-leather",
+    "basic-metal",
+    "basic-rubber",
+    "basic-plastic"
+  ],
+  "optional_downloads": [
+    {
+      "id": "ambientcg-fabric080",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Fabric080",
+      "bytes": 4902996,
+      "sha256": "da9abb243db64d405f9e8044fe999bce77df421ee060d89006092ca1711cf3c8"
+    },
+    {
+      "id": "ambientcg-fabric069",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Fabric069",
+      "bytes": 9678748,
+      "sha256": "9e7f3a61d6599bbaf7d8f4864ba55d0ff109a0329dfbadc150d4aa791761e34c"
+    },
+    {
+      "id": "ambientcg-fabric019",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Fabric019",
+      "bytes": 7577528,
+      "sha256": "a6a9310516750214fc4e3e9e05269035d76670223c45d7810f3d89ad67b46562"
+    },
+    {
+      "id": "ambientcg-leather030",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Leather030",
+      "bytes": 7526716,
+      "sha256": "0cdd772843bcaefb15fcec99b49c8d6436ab2f1535f39bf3a00ae65bc1e2aa06"
+    },
+    {
+      "id": "ambientcg-fabric030",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Fabric030",
+      "bytes": 11064340,
+      "sha256": "82d4d00ccf901cf4707c5489005945ab8574933fc60437e26c6737f0436699e0"
+    },
+    {
+      "id": "ambientcg-fabric003",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Fabric003",
+      "bytes": 5391891,
+      "sha256": "c6248fb842ab504fda6d09f17f79d131f2f655a89aefbe9854bda43e795114a0"
+    },
+    {
+      "id": "ambientcg-leather037",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Leather037",
+      "bytes": 7323418,
+      "sha256": "7ec86a1e5e4a1a8ddf1db9bf999dd3f495eaa109b72406d7ff2eb65f1b6775fc"
+    },
+    {
+      "id": "ambientcg-leather026",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Leather026",
+      "bytes": 6841165,
+      "sha256": "6af2f446f9855c641da2a072f128d30965431ffae3306d22d75dbfff99c04646"
+    },
+    {
+      "id": "ambientcg-metal049a",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Metal049A",
+      "bytes": 2744738,
+      "sha256": "4f6a79e535261ab55cc6feefed0037124885720ce7b781fc2efa3fa22792af42"
+    },
+    {
+      "id": "ambientcg-rubber004",
+      "license": "CC0-1.0",
+      "source_url": "https://ambientcg.com/view?id=Rubber004",
+      "bytes": 8419107,
+      "sha256": "d8933e73c3b983892209bb143ca4bc13a48e4d55720ab12f6e6a303c96c84a31"
+    },
+    {
+      "id": "makehuman-system-assets",
+      "license": "CC0-1.0",
+      "source_url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "bytes": 280737770,
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+    }
+  ]
+}

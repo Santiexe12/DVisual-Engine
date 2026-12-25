@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multicam_mocap_core"
+version = "0.5.0"
+description = "Núcleo de captura de movimiento multicámara (sin interfaz)"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=2,<3",
+  "opencv-contrib-python>=4.11,<5",
+  "jsonschema>=4.23,<5",
+  "cv2-enumerate-cameras>=1.4,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+tracking = ["mediapipe==0.10.32"]  # verificada sin cadenas de telemetría; no subir sin revisar
+
+[project.scripts]
+mocap-core = "mocap_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mocap_core = ["schemas/*.json", "tracking/*.json", "blender/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "events": [
+    {
+      "type": "chord_hold",
+      "start_s": 2.0,
+      "end_s": 4.4,
+      "chord": "C",
+      "finger_contacts": [
+        {
+          "hand": "left",
+          "finger": "ring",
+          "string": 5,
+          "fret": 3
+        },
+        {
+          "hand": "left",
+          "finger": "middle",
+          "string": 4,
+          "fret": 2
+        },
+        {
+          "hand": "left",
+          "finger": "index",
+          "string": 2,
+          "fret": 1
+        }
+      ],
+      "source": "manual"
+    },
+    {
+      "type": "pluck",
+      "time_s": 2.32,
+      "hand": "right",
+      "finger": "thumb",
+      "string": 5,
+      "source": "manual"
+    },
+    {
+      "type": "strum",
+      "time_s": 3.1,
+      "direction": "down",
+      "strings": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "source": "manual"
+    }
+  ]
+}

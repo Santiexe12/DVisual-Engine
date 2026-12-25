@@ -1,0 +1,1 @@
+{"dependencies":["profile_id","spawn_zone_ids"],"kind":"patrol","name":"patrol","parameters":{"roles":["guard"],"spawn_policy":"immediate","tags":["patrol"]},"schema":"dvpopulation-template","schema_version":1}

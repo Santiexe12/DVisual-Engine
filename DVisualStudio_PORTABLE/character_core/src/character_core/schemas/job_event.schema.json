@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "job_event",
+  "type": "object",
+  "required": ["schema_version", "job_id", "event", "stage", "progress", "message_key", "message", "revision"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "job_id": {"type": "string"},
+    "event": {"enum": ["queued", "running", "progress", "warning", "completed", "failed", "cancelled"]},
+    "stage": {"type": "string"},
+    "progress": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "message_key": {"type": "string"},
+    "message": {"type": "string"},
+    "revision": {"type": "integer"},
+    "artifacts": {"type": "array"},
+    "error": {"type": "object", "required": ["code", "message"]},
+    "code": {"type": "string"}
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "id": "algodon-a-cuadros-4a9ce583",
+  "display_name": {
+    "es": "Algodón a cuadros",
+    "en": "Plaid cotton"
+  },
+  "category": "fabric",
+  "source_type": "scanned_pbr",
+  "license": "CC0-1.0",
+  "author": "ambientCG (Lennart Demes)",
+  "source_url": "https://ambientcg.com/view?id=Fabric080",
+  "uv_mode": "tileable",
+  "tile_size_m": 0.4,
+  "tile_size_estimated": true,
+  "tags": [
+    "fabric080",
+    "fabric"
+  ],
+  "transforms": [
+    {
+      "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+      "source_files_sha256": {
+        "Fabric080_1K-JPG_Color.jpg": "8a76b4a0758c1bc8381f302370a9c7f4f120d440c20149a1c0a887bb789930bc",
+        "Fabric080_1K-JPG_NormalGL.jpg": "ecb4703c43f04752285eb4b208bc373347a4d58e832ef44b522d955bf5abbee8",
+        "Fabric080_1K-JPG_Roughness.jpg": "b4139c32ed4ed234dff44d7ef74b945691dcb8fabfb08973722b7ecc6301787c"
+      }
+    }
+  ],
+  "defaults": {},
+  "version": "4a9ce5838e54",
+  "maps": {
+    "base_color": {
+      "file": "Fabric080_512_Color.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "8559ceda89670ebf031d89e34838ab620570ba28cec5cbf02b409160a61806cd",
+      "color_space": "sRGB"
+    },
+    "normal": {
+      "file": "Fabric080_512_NormalGL.jpg",
+      "convention": "opengl_plus_y",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "7c419b67e19d69496a8d410a9f5745446ee91ba7f21b40712821e882864e2586",
+      "color_space": "Non-Color"
+    },
+    "roughness": {
+      "file": "Fabric080_512_Roughness.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "67eadeb87ace826fdb775419b9a68421d8e7c39b93edda59e3823818f8549832",
+      "color_space": "Non-Color"
+    }
+  },
+  "resolution": 512,
+  "redistributable": true
+}

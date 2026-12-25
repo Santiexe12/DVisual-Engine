@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "alignment",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "method": {
+      "enum": [
+        "timestamps",
+        "offset",
+        "markers",
+        "single_camera"
+      ]
+    },
+    "evidence": {
+      "enum": [
+        "shared_host_clock",
+        "manual_marker",
+        "user_offset",
+        "none",
+        "not_applicable"
+      ]
+    },
+    "triangulation_eligible": {
+      "type": "boolean"
+    },
+    "reference_camera": {
+      "type": "string"
+    },
+    "timeline": {
+      "enum": [
+        "reference",
+        "grid"
+      ]
+    },
+    "max_pair_skew_ms": {
+      "type": "number"
+    },
+    "target_fps": {
+      "type": "number"
+    },
+    "cameras": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "number"
+          },
+          "offset_ns": {
+            "type": "integer"
+          },
+          "drift_corrected": {
+            "type": "boolean"
+          },
+          "residual_max_ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "used_frames": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "effective_fps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gaps": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "scale",
+          "offset_ns",
+          "drift_corrected",
+          "residual_max_ms",
+          "frames",
+          "used_frames",
+          "duration_s",
+          "effective_fps",
+          "gaps"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "pairs": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_fraction": {
+          "type": "number"
+        },
+        "skew_ms": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "median": {
+                  "type": "number"
+                },
+                "p95": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "median",
+                "p95",
+                "max"
+              ],
+              "additionalProperties": true
+            }
+          ]
+        },
+        "matched_fraction": {
+          "type": "number"
+        },
+        "approximate": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total",
+        "valid",
+        "valid_fraction",
+        "skew_ms",
+        "matched_fraction",
+        "approximate"
+      ],
+      "additionalProperties": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fingerprint": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "method",
+    "evidence",
+    "triangulation_eligible",
+    "reference_camera",
+    "timeline",
+    "max_pair_skew_ms",
+    "target_fps",
+    "cameras",
+    "pairs",
+    "limitations",
+    "fingerprint"
+  ],
+  "additionalProperties": false
+}

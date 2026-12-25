@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "id": "lana-tejida-blanca-bfd038cc",
+  "display_name": {
+    "es": "Lana tejida blanca",
+    "en": "White wool weave"
+  },
+  "category": "wool",
+  "source_type": "scanned_pbr",
+  "license": "CC0-1.0",
+  "author": "ambientCG (Lennart Demes)",
+  "source_url": "https://ambientcg.com/view?id=Fabric019",
+  "uv_mode": "tileable",
+  "tile_size_m": 0.2,
+  "tile_size_estimated": true,
+  "tags": [
+    "fabric019",
+    "wool"
+  ],
+  "transforms": [
+    {
+      "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+      "source_files_sha256": {
+        "Fabric019_1K-JPG_Color.jpg": "aa6dfd091735228f85545906014ad0755c03e67ce2d53eea8523f620b6d22146",
+        "Fabric019_1K-JPG_NormalGL.jpg": "ae72fff5f8c645d1749604c1775b22e10d4b9a1b458cb51780dd92e00c5eaab3",
+        "Fabric019_1K-JPG_Roughness.jpg": "dd0240cdc492fb104bca2f7ec1386da9bf7b6d837b1ecfcca1f349381a7edc53"
+      }
+    }
+  ],
+  "defaults": {},
+  "version": "bfd038cc773a",
+  "maps": {
+    "base_color": {
+      "file": "Fabric019_512_Color.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "34d6db9572f041f9a931b0c5251e8e2f56436493c8bafabe73a2dc924f83d443",
+      "color_space": "sRGB"
+    },
+    "normal": {
+      "file": "Fabric019_512_NormalGL.jpg",
+      "convention": "opengl_plus_y",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "829840dae5ae1c4800452867884fe839a940594b8285fc7825d91df586e9bafa",
+      "color_space": "Non-Color"
+    },
+    "roughness": {
+      "file": "Fabric019_512_Roughness.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d3ea550c5c23464676d3cee42a38855789ee097c4d67d016e3df2a73fc3afc15",
+      "color_space": "Non-Color"
+    }
+  },
+  "resolution": 512,
+  "redistributable": true
+}

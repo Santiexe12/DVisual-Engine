@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "instrument_profile",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "instrument_id": {
+      "type": "string"
+    },
+    "handedness": {
+      "enum": [
+        "left",
+        "right"
+      ]
+    },
+    "scale_length_m": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.2
+    },
+    "nut_string_spacing_m": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ]
+    },
+    "bridge_string_spacing_m": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ]
+    },
+    "nut_local": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bridge_local": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "string_count": {
+      "const": 6
+    },
+    "string_numbering": {
+      "const": "6_bass_to_1_treble"
+    },
+    "string_tuning_midi_from_6_to_1": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "surface_reference_local": {},
+    "marker_layout": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dictionary": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "corners_local": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "dictionary",
+          "id",
+          "corners_local"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "measurement_status": {
+      "enum": [
+        "example_only",
+        "measured"
+      ]
+    },
+    "pluck_distance_from_bridge_m": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "fret_margin_m": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "control_points": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "default_pose": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "parent": {
+              "enum": [
+                "hips",
+                "chest"
+              ]
+            },
+            "nut": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "bridge": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "normal": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "parent",
+            "nut",
+            "bridge",
+            "normal"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "instrument_id",
+    "handedness",
+    "scale_length_m",
+    "nut_string_spacing_m",
+    "bridge_string_spacing_m",
+    "nut_local",
+    "bridge_local",
+    "string_count",
+    "string_numbering",
+    "marker_layout",
+    "measurement_status"
+  ],
+  "additionalProperties": false
+}

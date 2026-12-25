@@ -1,0 +1,16 @@
+{
+  "label": "antes",
+  "version": "4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "vertices": 21972,
+  "triangles": 7324,
+  "VBO_bytes": 790992,
+  "texture_bytes": 0,
+  "idle_cpu_ms": 25.495186000000004,
+  "idle_draws": 0,
+  "startup_ms": 63.27071999999134,
+  "p50_ms": 4.831442499948935,
+  "p95_ms": 7.127720799860526,
+  "samples": 40,
+  "peak_rss_KiB": 134780
+}

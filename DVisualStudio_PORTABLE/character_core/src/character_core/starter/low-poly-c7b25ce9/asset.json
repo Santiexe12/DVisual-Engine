@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "id": "low-poly-c7b25ce9",
+  "name": "Low-Poly",
+  "kind": "mhclo",
+  "slot": "eyes",
+  "category": "eyes",
+  "license": "CC0-1.0",
+  "author": null,
+  "source": "makehumancommunity/makehuman@a8bc2d54 makehuman/data/eyes",
+  "mhclo": "low-poly.mhclo",
+  "material": "brown.mhmat",
+  "mesh": "low-poly.obj",
+  "thumbnail": null,
+  "unit": null,
+  "version": "c7b25ce9bf79",
+  "base_mesh": "hm08",
+  "dependencies": [],
+  "size_bytes": 620012,
+  "files": {
+    "low-poly.mhclo": "68582e28e9176cba7cfcf35208f671b6201b8d1bc95c32decff61a3160ec34d8",
+    "low-poly.obj": "783fe1e6331162c876520b4c2bed7a8ca06354ca15497e8ebd68bb1b59f4d3de",
+    "brown.mhmat": "4abad93ce50541c08127721e77bce035640c9f16bed16cd0f5524b1cd5908465",
+    "brown_eye.png": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+  },
+  "redistributable": true
+}

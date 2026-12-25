@@ -1,0 +1,453 @@
+# D'Visual Studio — graphical installer, Windows PowerShell 5.1 / WinForms.
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+[Windows.Forms.Application]::EnableVisualStyles()
+$root=(Get-Location).Path
+$payload=Join-Path $root 'DVisualStudio_payload.zip'
+$expected='fd8d8c45f9c3637d8a308db168af84172c3171137e80dbc9a301a03a8f9e57ee'
+$parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
+$dest=Join-Path $parent 'Alpha_0.22.3'
+$logDir=Join-Path $parent 'logs'
+$log=Join-Path $logDir 'setup-0.22.3.log'
+
+# All filesystem work runs in a separate runspace. UI receives only progress events.
+$workerCode=@'
+param($payload,$expected,$parent,$dest,$log,$desktop,$menu,$events)
+$ErrorActionPreference='Stop'
+function Report([int]$n,[string]$s,[string]$detail=''){
+ $events.Enqueue([pscustomobject]@{Kind='progress';Value=$n;Text=$s;Detail=$detail})
+}
+function Record([string]$s){
+ try{Add-Content -LiteralPath $log -Encoding UTF8 -Value ("{0:yyyy-MM-dd HH:mm:ss} {1}" -f [DateTime]::Now,$s)}catch{}
+}
+function Error-Code($exception){
+ while($exception.InnerException){$exception=$exception.InnerException}
+ return ([int]$exception.HResult -band 65535)
+}
+function Move-InstallDirectory([string]$from,[string]$to){
+ for($attempt=1;$attempt -le 4;$attempt++){
+  try{[IO.Directory]::Move($from,$to);return}
+  catch{
+   $code=Error-Code $_.Exception
+   if($attempt -eq 4 -or $code -notin @(5,11,13,32,33)){throw}
+   Record ("Directorio ocupado; reintento {0}/3; codigo {1}: {2}" -f $attempt,$code,$from)
+   Start-Sleep -Milliseconds (500*$attempt)
+  }
+ }
+}
+function Test-Runtime([string]$folder,[bool]$showProgress){
+ $rootPath=[IO.Path]::GetFullPath($folder).TrimEnd([IO.Path]::DirectorySeparatorChar)+[IO.Path]::DirectorySeparatorChar
+ $list=Join-Path $folder 'RUNTIME_SHA256.txt'
+ $sha=[Security.Cryptography.SHA256]::Create()
+ $i=0
+ try{
+  foreach($line in [IO.File]::ReadLines($list)){
+   if($line -notmatch '^([a-f0-9]{64})  (runtime/.+)$'){throw 'Inventario de runtime inválido.'}
+   $fileHash=$Matches[1];$name=$Matches[2]
+   if($name.Contains(':') -or $name.Contains('\') -or ($name.Split('/') -contains '..')){throw 'Ruta inválida en el entorno privado.'}
+   $filePath=[IO.Path]::GetFullPath((Join-Path $folder $name))
+   if(!$filePath.StartsWith($rootPath,[StringComparison]::OrdinalIgnoreCase)){throw 'Ruta fuera del entorno privado.'}
+   $stream=[IO.File]::OpenRead($filePath)
+   try{$actual=[BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','').ToLowerInvariant()}finally{$stream.Dispose()}
+   if($actual -ne $fileHash){throw ('Componente dañado: '+$name)}
+   $i++
+   if($showProgress -and ($i%500 -eq 0)){Report 75 'Comprobando entorno privado' ("{0} componentes comprobados" -f $i)}
+  }
+  if($i -lt 100 -or !(Test-Path -LiteralPath (Join-Path $folder 'runtime/pythonw.exe')) -or !(Test-Path -LiteralPath (Join-Path $folder 'runtime/BUNDLE.json'))){throw 'Entorno privado incompleto.'}
+  return $i
+ }finally{$sha.Dispose()}
+}
+function Test-InstalledCopy([string]$folder,$entries,[string]$manifestHash){
+ try{
+  $item=Get-Item -LiteralPath $folder -ErrorAction Stop
+  if(!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){return $false}
+  if(!(Test-Path -LiteralPath (Join-Path $folder '.dvisual-desktop') -PathType Leaf)){return $false}
+  if((Get-FileHash -LiteralPath (Join-Path $folder 'SUITE_MANIFEST.json') -Algorithm SHA256).Hash -ne $manifestHash){return $false}
+  foreach($entry in $entries){
+   $file=Join-Path $folder $entry.Name
+   if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value){return $false}
+  }
+  $null=Test-Runtime $folder $false
+  return $true
+ }catch{return $false}
+}
+$stage=$null;$backup=$null;$lock=$null;$phase='inicio';$rollbackError=$null
+$originalDest=$dest;$sideBySide=$false;$reuse=$false
+$warningList=New-Object 'System.Collections.Generic.List[string]'
+try{
+ New-Item -ItemType Directory -Force -Path (Split-Path -Parent $log) | Out-Null
+ Record 'Inicio del instalador gráfico.'
+ $phase='bloqueo del instalador'
+ Record ('Fase: '+$phase)
+ $lock=[IO.File]::Open((Join-Path $parent 'setup.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+ $phase='verificación del paquete';Record ('Fase: '+$phase)
+ Report 4 'Verificando el paquete' 'Comprobando SHA-256 del ZIP.'
+ if(!(Test-Path -LiteralPath $payload -PathType Leaf)){throw 'Falta DVisualStudio_payload.zip. Extrae todos los archivos del ZIP.'}
+ if((Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){throw 'El paquete está dañado o no corresponde a esta versión.'}
+ if(Test-Path -LiteralPath $dest){
+  $item=Get-Item -LiteralPath $dest
+  if(!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'La ruta de instalación existente no es una carpeta normal. No se modificará.'}
+  if(!(Test-Path -LiteralPath (Join-Path $dest '.dvisual-desktop') -PathType Leaf)){throw 'La carpeta existente no pertenece al instalador. No se sobrescribirá.'}
+ }
+ $stage=Join-Path $parent ('stage-'+[guid]::NewGuid().ToString())
+ $phase='extracción temporal';Record ('Fase: '+$phase)
+ Report 14 'Extrayendo archivos' 'Preparando una carpeta temporal independiente.'
+ Add-Type -AssemblyName System.IO.Compression.FileSystem
+ [IO.Compression.ZipFile]::ExtractToDirectory($payload,$stage)
+ $runtimeArchive=Join-Path $stage 'runtime.zip'
+ if(!(Test-Path -LiteralPath $runtimeArchive -PathType Leaf)){throw 'Falta el entorno incluido.'}
+ Report 25 'Extrayendo entorno privado' 'Python, Qt y motores de cálculo incluidos.'
+ [IO.Compression.ZipFile]::ExtractToDirectory($runtimeArchive,$stage)
+ Remove-Item -LiteralPath $runtimeArchive -Force
+ $phase='validación de archivos';Record ('Fase: '+$phase)
+ Report 35 'Validando archivos' 'Comprobando el manifiesto de la aplicación.'
+ $manifest=Get-Content -LiteralPath (Join-Path $stage 'SUITE_MANIFEST.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+ $entries=@($manifest.PSObject.Properties)
+ if($entries.Count -lt 100){throw 'Manifiesto incompleto.'}
+ $separator=[IO.Path]::DirectorySeparatorChar
+ $prefix=[IO.Path]::GetFullPath($stage).TrimEnd($separator)+$separator
+ $i=0
+ foreach($entry in $entries){
+  $path=[IO.Path]::GetFullPath((Join-Path $stage $entry.Name))
+  if(!$path.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Ruta inválida en el manifiesto.'}
+  if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.Value){throw ('Archivo dañado: '+$entry.Name)}
+  $i++
+  if(($i % 24) -eq 0 -or $i -eq $entries.Count){Report (35+[int](30*$i/$entries.Count)) 'Validando archivos' ("{0} de {1} archivos comprobados" -f $i,$entries.Count)}
+ }
+ $phase='validación del entorno privado';Record ('Fase: '+$phase)
+ Report 70 'Verificando entorno privado' 'Comprobando las bibliotecas incluidas.'
+ $componentCount=Test-Runtime $stage $true
+ Record ("Runtime verificado: "+$componentCount+" archivos.")
+ Report 78 'Entorno privado verificado' ("{0} archivos comprobados" -f $componentCount)
+ $phase='prueba de arranque local';Record ('Fase: '+$phase)
+ if($env:OS -eq 'Windows_NT'){
+  Report 79 'Probando el arranque' 'Probando Python privado, Qt, Tk, multimedia e identidad de Windows. Puede tardar unos minutos.'
+  $probeReport=Join-Path (Split-Path -Parent $log) ('preflight-'+[guid]::NewGuid().ToString('N')+'.json')
+  $psi=New-Object Diagnostics.ProcessStartInfo
+  $psi.FileName=Join-Path $stage 'runtime/python.exe'
+  $psi.Arguments='-I -X utf8 -B "'+(Join-Path $stage 'release_check.py')+'" --mode startup --report "'+$probeReport+'"'
+  $psi.WorkingDirectory=$stage
+  $psi.UseShellExecute=$false
+  $psi.CreateNoWindow=$true
+  $psi.RedirectStandardOutput=$true
+  $psi.RedirectStandardError=$true
+  $psi.StandardOutputEncoding=[Text.Encoding]::UTF8
+  $psi.StandardErrorEncoding=[Text.Encoding]::UTF8
+  $proc=[Diagnostics.Process]::Start($psi)
+  try{
+   $output=$proc.StandardOutput.ReadToEndAsync()
+   $errors=$proc.StandardError.ReadToEndAsync()
+   if(!$proc.WaitForExit(300000)){
+    try{$proc.Kill();$proc.WaitForExit()}catch{}
+    throw ('La prueba de arranque superó el tiempo límite. Se conserva la instalación anterior. Registro: '+$probeReport)
+   }
+   if($proc.ExitCode -ne 0 -or !(Test-Path -LiteralPath $probeReport)){
+    Record ('Prueba de arranque fallida: '+$output.Result+' '+$errors.Result)
+    throw ('No se pudo iniciar un componente del entorno privado. Se conserva la instalación anterior. Registro: '+$probeReport)
+   }
+   $report=Get-Content -LiteralPath $probeReport -Raw -Encoding UTF8 | ConvertFrom-Json
+   if(!$report.success -or !$report.native_windows -or @($report.checks).Count -ne 6){throw ('Prueba de arranque incompleta: '+$probeReport)}
+   Record ('Prueba de arranque nativa correcta: '+$probeReport)
+  }finally{$proc.Dispose()}
+ }else{Record 'Prueba de arranque nativa no ejecutada: entorno de prueba no Windows.'}
+ $phase='preparación del reemplazo';Record ('Fase: '+$phase)
+ Report 80 "Instalando D’Visual Studio" 'Conservando los proyectos y la configuración del usuario.'
+ Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.22.3'
+ # A deterministic version directory allows a previously completed alternate
+ # installation to be reused even while the older directory is still locked.
+ $alternate=Join-Path $parent ((Split-Path -Leaf $originalDest)+'_'+$expected.Substring(0,12))
+ if((Test-Path -LiteralPath $alternate) -and (Test-InstalledCopy $alternate $entries (Get-FileHash -LiteralPath (Join-Path $stage 'SUITE_MANIFEST.json') -Algorithm SHA256).Hash)){
+  $dest=$alternate;$sideBySide=$true;$reuse=$true
+  Record ('Instalación alternativa ya verificada: '+$dest)
+ }
+ if(!$reuse -and (Test-Path -LiteralPath $dest)){
+  $phase='respaldo de instalación existente';Record ('Fase: '+$phase)
+  $candidate=Join-Path $parent ('respaldo-0.22.3-'+[guid]::NewGuid().ToString())
+  try{
+   Move-InstallDirectory $dest $candidate
+   $backup=$candidate
+   Record ("Respaldo: "+$backup)
+  }catch{
+   $code=Error-Code $_.Exception
+   if($code -notin @(5,11,13,32,33) -or !(Test-Path -LiteralPath $originalDest) -or (Test-Path -LiteralPath $candidate)){throw}
+   Record ("Instalación anterior ocupada; código {0}; {1}" -f $code,$_.Exception.Message)
+   $dest=$alternate
+   if(Test-Path -LiteralPath $dest){$dest=$alternate+'_'+[guid]::NewGuid().ToString('N').Substring(0,8)}
+   $sideBySide=$true
+   Report 83 'Instalando en otra carpeta' 'Se conserva la instalación que está en uso.'
+   Record ('Destino alternativo: '+$dest)
+  }
+ }
+ $phase='publicación de la instalación';Record ('Fase: '+$phase)
+ try{if(!$reuse){Move-InstallDirectory $stage $dest}}
+ catch{
+  $publishError=$_
+  if($backup){
+   if(Test-Path -LiteralPath $dest){$rollbackError='La ruta de destino está ocupada.';Record ('Restauración pendiente: '+$backup+'; '+$rollbackError)}
+   else{
+    try{Move-InstallDirectory $backup $dest;Record 'Instalación anterior restaurada.';$backup=$null}
+    catch{$rollbackError=$_.Exception.Message;Record ("Restauración pendiente: "+$backup+"; "+$rollbackError)}
+   }
+  }
+  throw $publishError
+ }
+ # Keep a pointer to the original installer for graphical repair, not another copy of the payload.
+ try{
+  $origin=Join-Path (Split-Path -Parent $payload) 'DVisualStudio_Setup.exe'
+  if(Test-Path -LiteralPath $origin){Set-Content -LiteralPath (Join-Path $dest '.install-source') -Value $origin -Encoding UTF8}
+ }catch{Record ('No se pudo guardar origen: '+$_.Exception.Message)}
+ $phase='accesos directos';Record ('Fase: '+$phase)
+ Report 92 'Creando accesos directos' 'Aplicando las opciones elegidas.'
+ try{
+  $folders=@()
+  if($desktop){$desktopPath=[Environment]::GetFolderPath('Desktop');if($desktopPath){$folders+=$desktopPath}else{$warningList.Add('No se encontró la carpeta Escritorio. Abre la aplicación desde la carpeta instalada.')}}
+  if($menu){$folders+=([Environment]::GetFolderPath('Programs'))}
+  foreach($folder in $folders){
+   if($folder){
+    $linkPath=Join-Path $folder 'DVisual Studio.lnk'
+    $identity=New-Object Diagnostics.ProcessStartInfo
+    $identity.FileName=Join-Path $dest 'runtime/python.exe'
+    $identity.Arguments='-I -X utf8 -B "'+(Join-Path $dest 'desktop/win_identity.py')+'" --shortcut "'+$linkPath+'" --root "'+$dest+'"'
+    $identity.WorkingDirectory=$dest
+    $identity.UseShellExecute=$false
+    $identity.CreateNoWindow=$true
+    $identity.RedirectStandardOutput=$true
+    $identity.RedirectStandardError=$true
+    $identity.StandardOutputEncoding=[Text.Encoding]::UTF8
+    $identity.StandardErrorEncoding=[Text.Encoding]::UTF8
+    $linkProc=[Diagnostics.Process]::Start($identity)
+    try{
+     $linkOut=$linkProc.StandardOutput.ReadToEndAsync()
+     $linkErr=$linkProc.StandardError.ReadToEndAsync()
+     if(!$linkProc.WaitForExit(30000)){try{$linkProc.Kill();$linkProc.WaitForExit()}catch{};throw 'Tiempo límite al crear acceso directo de DVisual.'}
+     if($linkProc.ExitCode -ne 0){throw ('Acceso directo: '+$linkErr.Result+' '+$linkOut.Result)}
+     Record ($linkOut.Result.Trim())
+    }finally{$linkProc.Dispose()}
+   }
+  }
+ }catch{$warningList.Add('No se pudieron crear todos los accesos directos. Puedes abrir DVisualStudio.exe desde la carpeta instalada.');Record $_.Exception.Message}
+ Report 100 'Instalación completada' 'Los archivos de la aplicación están listos.'
+ Record ('Instalación completada. Destino: '+$dest)
+ $events.Enqueue([pscustomobject]@{Kind='done';Destination=$dest;SideBySide=$sideBySide;Reused=$reuse;Backup=$backup;Warnings=($warningList -join ' ')})
+}catch{
+ $code=Error-Code $_.Exception
+ $original=$_.Exception.Message
+ Record ("ERROR fase={0}; codigo={1}; {2}" -f $phase,$code,$original)
+ $retryable=$false
+ $message=$original
+ if($phase -eq 'bloqueo del instalador' -and $code -in @(5,11,13,32,33)){
+  $message='No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Studio y reintenta.'
+  $retryable=$true
+ }elseif($code -in @(5,11,13,32,33)){
+  $message='Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Studio y sus estudios. Luego reintenta.'
+  $retryable=$true
+ }
+ if($rollbackError){
+  $message="Se conserva la instalación anterior en el respaldo. No se pudo devolver a su carpeta. Consulta el registro. Respaldo: $backup"
+  $retryable=$false
+ }
+ $events.Enqueue([pscustomobject]@{Kind='error';Text=$message;Backup=$backup;Phase=$phase;Code=$code;Retryable=$retryable})
+}finally{
+ if($stage -and (Test-Path -LiteralPath $stage)){try{Remove-Item -LiteralPath $stage -Recurse -Force}catch{Record ("Limpieza pendiente: "+$stage)}}
+ if($lock){$lock.Dispose()}
+}
+'@
+
+# Visual hierarchy: dark navy sidebar, light workspace, blue primary action.
+function Color([string]$hex){[Drawing.ColorTranslator]::FromHtml($hex)}
+$navy=Color '#101827';$navMuted=Color '#9EADC8';$blue=Color '#3269D6';$ink=Color '#152238';$muted=Color '#56667D';$light=Color '#F6F8FC';$line=Color '#DFE5EF';$white=[Drawing.Color]::White
+function Font-Ui([float]$size,[bool]$bold=$false){
+ $style=if($bold){[Drawing.FontStyle]::Bold}else{[Drawing.FontStyle]::Regular}
+ [Drawing.Font]::new('Segoe UI',$size,$style)
+}
+function Panel-Ui($parentUi,[int]$x,[int]$y,[int]$w,[int]$h,$bg){
+ $p=[Windows.Forms.Panel]::new();$p.Location=[Drawing.Point]::new($x,$y);$p.Size=[Drawing.Size]::new($w,$h);$p.BackColor=$bg;$parentUi.Controls.Add($p);$p
+}
+function Label-Ui($parentUi,[string]$text,[int]$x,[int]$y,[int]$w,[int]$h,[float]$size,$fg,[bool]$bold=$false){
+ $l=[Windows.Forms.Label]::new();$l.Text=$text;$l.Location=[Drawing.Point]::new($x,$y);$l.Size=[Drawing.Size]::new($w,$h);$l.Font=Font-Ui $size $bold;$l.ForeColor=$fg;$l.BackColor=[Drawing.Color]::Transparent;$l.UseMnemonic=$false;$parentUi.Controls.Add($l);$l
+}
+function Button-Ui($parentUi,[string]$text,[int]$x,[int]$y,[int]$w,[bool]$primary=$false){
+ $b=[Windows.Forms.Button]::new();$b.Text=$text;$b.Location=[Drawing.Point]::new($x,$y);$b.Size=[Drawing.Size]::new($w,42);$b.Font=Font-Ui 10 $true;$b.FlatStyle=[Windows.Forms.FlatStyle]::Flat;$b.UseVisualStyleBackColor=$false
+ if($primary){$b.BackColor=$blue;$b.ForeColor=$white;$b.FlatAppearance.BorderSize=0;$b.FlatAppearance.MouseOverBackColor=Color '#2859B9'}else{$b.BackColor=$white;$b.ForeColor=$ink;$b.FlatAppearance.BorderColor=$line;$b.FlatAppearance.MouseOverBackColor=$light}
+ $parentUi.Controls.Add($b);$b
+}
+function Check-Ui($parentUi,[string]$text,[int]$x,[int]$y,[bool]$checked){
+ $c=[Windows.Forms.CheckBox]::new();$c.Text=$text;$c.Location=[Drawing.Point]::new($x,$y);$c.Size=[Drawing.Size]::new(480,32);$c.Font=Font-Ui 10;$c.ForeColor=$ink;$c.Checked=$checked;$parentUi.Controls.Add($c);$c
+}
+$form=[Windows.Forms.Form]::new()
+$form.Text="D’Visual Studio | Instalación";$form.ClientSize=[Drawing.Size]::new(850,542);$form.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
+$form.FormBorderStyle=[Windows.Forms.FormBorderStyle]::FixedDialog;$form.MaximizeBox=$false;$form.MinimizeBox=$true;$form.BackColor=$white
+$form.Font=Font-Ui 10;$form.AutoScaleMode=[Windows.Forms.AutoScaleMode]::Dpi;$form.AutoScaleDimensions=[Drawing.SizeF]::new(96,96)
+$brandDir=Join-Path $root 'desktop_sources\branding'
+$icon=Join-Path $brandDir 'DVisual.ico'
+if(Test-Path -LiteralPath $icon){try{$form.Icon=[Drawing.Icon]::new($icon)}catch{}}
+$sidebar=Panel-Ui $form 0 0 236 542 $navy
+$logo=Join-Path $brandDir 'DVisual_Logo_128.png'
+if(Test-Path -LiteralPath $logo){
+ try{$pic=[Windows.Forms.PictureBox]::new();$pic.Location=[Drawing.Point]::new(26,28);$pic.Size=[Drawing.Size]::new(52,52);$pic.SizeMode=[Windows.Forms.PictureBoxSizeMode]::Zoom;$pic.Image=[Drawing.Image]::FromFile($logo);$sidebar.Controls.Add($pic)}catch{}
+}
+$null=Label-Ui $sidebar "D’VISUAL" 88 30 140 26 16 $white $true
+$null=Label-Ui $sidebar 'STUDIO' 90 57 140 22 10 $navMuted
+$null=Panel-Ui $sidebar 26 110 184 1 (Color '#29364B')
+$stepNames=@('Bienvenida','Configuración','Instalación','Finalización')
+$stepRows=@();$stepNums=@();$stepLabels=@()
+for($i=0;$i -lt 4;$i++){
+ $row=Panel-Ui $sidebar 18 (138+$i*57) 200 48 $navy
+ $num=Label-Ui $row ('0'+($i+1)) 11 12 33 27 10 $navMuted $true
+ $lab=Label-Ui $row $stepNames[$i] 46 10 150 30 11 $navMuted $true
+ $stepRows+=,$row;$stepNums+=,$num;$stepLabels+=,$lab
+}
+$null=Label-Ui $sidebar 'Alpha 0.22.3' 27 474 190 23 12 $white $true
+$null=Label-Ui $sidebar 'HUD · Windows x64' 27 500 196 24 9 $navMuted
+
+$content=Panel-Ui $form 236 0 614 468 $white
+$footer=Panel-Ui $form 236 468 614 74 $light
+$null=Panel-Ui $footer 0 0 614 1 $line
+$btnCancel=Button-Ui $footer 'Cancelar' 28 15 106
+$btnBack=Button-Ui $footer 'Volver' 338 15 106
+$btnNext=Button-Ui $footer 'Continuar' 456 15 130 $true
+$form.AcceptButton=$btnNext
+$pages=@()
+for($i=0;$i -lt 4;$i++){$p=Panel-Ui $content 0 0 614 468 $white;$p.Visible=$false;$pages+=,$p}
+# Welcome
+$p=$pages[0]
+$null=Label-Ui $p 'INSTALACIÓN' 30 26 550 22 9 $blue $true
+$null=Label-Ui $p "Bienvenido a D’Visual Studio" 28 54 566 49 23 $ink $true
+$null=Label-Ui $p 'Nueve estudios para crear personajes, movimiento, voz y recursos para videojuegos.' 30 109 550 50 11 $muted
+$card=Panel-Ui $p 30 174 554 164 $light
+$null=Label-Ui $card 'Tu espacio de creación' 18 13 514 30 13 $ink $true
+$null=Label-Ui $card 'Character · Motion · Animation · Facial' 18 49 514 26 10 $muted
+$null=Label-Ui $card 'Voice · NPC Drawer · Optimization · Asset · Folder Optimizer' 18 77 514 26 10 $muted
+$null=Label-Ui $card 'Tus proyectos y preferencias se conservan.' 18 116 514 30 10 (Color '#177653') $true
+$null=Label-Ui $p 'No requiere permisos de administrador. La primera apertura incluye una guía; puedes aprender a tu ritmo.' 30 372 550 58 10 $muted
+# Options
+$p=$pages[1]
+$null=Label-Ui $p 'Configuración de instalación' 29 32 560 45 22 $ink $true
+$null=Label-Ui $p 'Elige los accesos y cómo quieres iniciar la aplicación.' 30 85 550 32 10 $muted
+$null=Label-Ui $p 'Carpeta de instalación' 30 130 550 25 10 $ink $true
+$pathBox=[Windows.Forms.TextBox]::new();$pathBox.Location=[Drawing.Point]::new(30,160);$pathBox.Size=[Drawing.Size]::new(554,28);$pathBox.Font=Font-Ui 9;$pathBox.ReadOnly=$true;$pathBox.Text=$dest;$pathBox.BackColor=$light;$p.Controls.Add($pathBox)
+$existing=Test-Path -LiteralPath $dest
+$mode=if($existing){'Si la instalación está ocupada, se instalará en una carpeta nueva.'}else{'Instalación nueva: se mantienen las versiones anteriores.'}
+$null=Label-Ui $p $mode 30 196 554 30 10 $muted
+$optDesktop=Check-Ui $p 'Crear icono de DVisual Studio en el escritorio' 90 232 $true
+if(Test-Path -LiteralPath $logo){
+ try{$shortcutPreview=[Windows.Forms.PictureBox]::new();$shortcutPreview.Location=[Drawing.Point]::new(35,236);$shortcutPreview.Size=[Drawing.Size]::new(42,42);$shortcutPreview.SizeMode=[Windows.Forms.PictureBoxSizeMode]::Zoom;$shortcutPreview.Image=[Drawing.Image]::FromFile($logo);$p.Controls.Add($shortcutPreview)}catch{}
+}
+$null=Label-Ui $p 'Abre DVisual desde este icono, sin usar comandos.' 110 264 464 24 9 $muted
+$optMenu=Check-Ui $p 'Añadir al menú Inicio' 30 299 $true
+$null=Label-Ui $p 'Python, Qt y bibliotecas incluidos. No se necesitan descargas de dependencias ni comandos.' 30 345 554 60 10 $muted
+# Progress
+$p=$pages[2]
+$null=Label-Ui $p "Instalando D’Visual Studio" 29 32 560 45 22 $ink $true
+$null=Label-Ui $p 'Espera mientras se verifican y preparan los archivos.' 30 85 550 40 10 $muted
+$progressCard=Panel-Ui $p 30 148 554 159 $light
+$status=Label-Ui $progressCard 'Preparando la instalación...' 18 17 470 31 14 $ink $true
+$percent=Label-Ui $progressCard '0 %' 466 19 70 32 13 $blue $true
+$percent.TextAlign=[Drawing.ContentAlignment]::MiddleRight
+$track=Panel-Ui $progressCard 18 65 518 10 $line
+$fillBar=Panel-Ui $track 0 0 0 10 $blue
+$detail=Label-Ui $progressCard 'Verificando los requisitos del paquete.' 18 92 518 48 10 $muted
+$null=Label-Ui $p 'No cierres el instalador hasta que finalice. Si existe una instalación previa, se conservará un respaldo.' 30 337 550 64 10 $muted
+# Finish/error
+$p=$pages[3]
+$finishTag=Label-Ui $p 'INSTALACIÓN COMPLETA' 30 27 550 24 9 (Color '#177653') $true
+$finishTitle=Label-Ui $p 'Todo listo.' 29 56 560 55 25 $ink $true
+$finishText=Label-Ui $p "D’Visual Studio está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio." 30 118 550 82 11 $muted
+$finishCard=Panel-Ui $p 30 218 554 96 $light
+$null=Label-Ui $finishCard 'Carpeta instalada' 15 10 520 26 11 $ink $true
+$loc=Label-Ui $finishCard $dest 15 41 522 47 9 $muted
+$optLaunch=Check-Ui $p "Abrir D’Visual Studio al finalizar" 30 328 $true
+$btnFolder=Button-Ui $p 'Ver carpeta' 30 382 145
+$btnLog=Button-Ui $p 'Ver registro' 186 382 145
+
+$script:installedDest=$dest;$script:pageIndex=0;$script:busy=$false;$script:failed=$false;$script:retryable=$false;$script:worker=$null;$script:async=$null
+$events=[System.Collections.Concurrent.ConcurrentQueue[object]]::new()
+$timer=[Windows.Forms.Timer]::new();$timer.Interval=100
+function Show-Page([int]$idx){
+ $script:pageIndex=$idx
+ for($j=0;$j -lt 4;$j++){
+  $pages[$j].Visible=($j -eq $idx)
+  $stepRows[$j].BackColor=if($j -eq $idx){Color '#263956'}else{$navy}
+  $stepNums[$j].ForeColor=if($j -eq $idx){Color '#91B7FF'}else{$navMuted}
+  $stepLabels[$j].ForeColor=if($j -le $idx){$white}else{$navMuted}
+ }
+ $btnCancel.Enabled=(!$script:busy);$btnBack.Enabled=($idx -eq 1)
+ $btnNext.Enabled=(!$script:busy)
+ $btnNext.Text=if($idx -eq 3 -and $script:failed -and $script:retryable){'Reintentar'}elseif($idx -eq 0){'Continuar'}elseif($idx -eq 1){if($existing){'Reparar'}else{'Instalar'}}elseif($idx -eq 3){'Finalizar'}else{'Instalando...'}
+ $btnCancel.Visible=($idx -ne 3 -or ($script:failed -and $script:retryable))
+}
+function Start-Install {
+ $script:installedDest=$dest;$script:finalEvent=$null;$script:async=$null;$script:retryable=$false
+ $status.Text='Preparando la instalación...';$percent.Text='0 %';$fillBar.Width=0;$detail.Text='Verificando el paquete.'
+ $script:busy=$true;Show-Page 2
+ try{
+  $script:worker=[PowerShell]::Create()
+  $null=$script:worker.AddScript($workerCode).AddArgument($payload).AddArgument($expected).AddArgument($parent).AddArgument($dest).AddArgument($log).AddArgument($optDesktop.Checked).AddArgument($optMenu.Checked).AddArgument($events)
+  $script:async=$script:worker.BeginInvoke()
+  $timer.Start()
+ }catch{if($script:worker){$script:worker.Dispose();$script:worker=$null};Finish-Install $true $_.Exception.Message}
+}
+function Finish-Install([bool]$failure,[string]$message,[bool]$retryable=$false){
+ $script:busy=$false;$script:failed=$failure;$script:retryable=$retryable
+ if($failure){
+  $finishTag.Text='NO SE COMPLETÓ';$finishTag.ForeColor=Color '#B54748';$finishTitle.Text='No se pudo instalar';$finishText.Text=$message
+  $optLaunch.Visible=$false;$btnFolder.Enabled=(Test-Path -LiteralPath $dest);$loc.Text='Consulta el registro. Si fue necesario reparar, se conservó el respaldo.'
+ }else{
+  $finishTag.Text='INSTALACIÓN COMPLETA';$finishTag.ForeColor=Color '#177653';$finishTitle.Text='Todo listo.'
+  $optLaunch.Visible=$true;$btnFolder.Enabled=$true;$loc.Text=$script:installedDest
+  $finishText.Text=if($message){$message}else{'La suite se instaló correctamente. Tus proyectos y entornos existentes siguen disponibles.'}
+ }
+ Show-Page 3
+}
+$script:finalEvent=$null
+function Drain-Events {
+ $e=$null
+ while($events.TryDequeue([ref]$e)){
+  if($e.Kind -eq 'progress'){$status.Text=$e.Text;$percent.Text=("{0} %" -f $e.Value);$fillBar.Width=[int]($track.ClientSize.Width*$e.Value/100);$detail.Text=$e.Detail}
+  else{$script:finalEvent=$e}
+  $e=$null
+ }
+}
+$timer.Add_Tick({
+ Drain-Events
+ if($script:async -and $script:async.IsCompleted){
+  Drain-Events
+  $timer.Stop();$endError=$null
+  try{$null=$script:worker.EndInvoke($script:async)}catch{$endError=$_.Exception.Message}finally{$script:worker.Dispose();$script:worker=$null;$script:async=$null}
+  if($script:finalEvent -and $script:finalEvent.Kind -eq 'done'){
+   $script:installedDest=$script:finalEvent.Destination
+   $summary=$script:finalEvent.Warnings
+   if($script:finalEvent.SideBySide){
+    $summary='Actualización lista en una carpeta independiente. Cierra la instancia anterior antes de abrir la nueva. '+$summary
+    $optLaunch.Checked=$false
+   }
+   if(!$summary -and $script:finalEvent.Backup){$summary='La reparación terminó correctamente. Se conservó la instalación anterior como respaldo.'}
+   Finish-Install $false $summary
+  }
+  elseif($script:finalEvent -and $script:finalEvent.Kind -eq 'error'){Finish-Install $true $script:finalEvent.Text $script:finalEvent.Retryable}
+  else{Finish-Install $true ("No se recibió confirmación de la instalación. "+$endError)}
+ }
+})
+$btnBack.Add_Click({if(!$script:busy){Show-Page 0}})
+$btnCancel.Add_Click({if(!$script:busy){$form.Close()}})
+$btnFolder.Add_Click({if(Test-Path -LiteralPath $script:installedDest){Invoke-Item -LiteralPath $script:installedDest}})
+$btnLog.Add_Click({if(Test-Path -LiteralPath $log){Start-Process notepad.exe -ArgumentList ('"'+$log+'"')}else{[void][Windows.Forms.MessageBox]::Show($form,'No hay registro todavía.','DVisual Studio')}})
+$btnNext.Add_Click({
+ switch($script:pageIndex){
+  0{Show-Page 1}
+  1{Start-Install}
+  3{
+   if($script:failed -and $script:retryable){Start-Install;return}
+   if(!$script:failed -and $optLaunch.Checked){
+    $target='DVisualStudio.exe'
+    try{Start-Process -FilePath (Join-Path $script:installedDest $target) -WorkingDirectory $script:installedDest}catch{[void][Windows.Forms.MessageBox]::Show($form,$_.Exception.Message,'DVisual Studio')}
+   }
+   $form.Close()
+  }
+ }
+})
+$form.Add_FormClosing({param($sender,$e) if($script:busy){$e.Cancel=$true}})
+Show-Page 0
+[void]$form.ShowDialog()
+$timer.Dispose();$form.Dispose()

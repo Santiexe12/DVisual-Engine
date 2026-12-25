@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "id": "vaquero-azul-239e7658",
+  "display_name": {
+    "es": "Vaquero azul",
+    "en": "Blue denim"
+  },
+  "category": "denim",
+  "source_type": "scanned_pbr",
+  "license": "CC0-1.0",
+  "author": "ambientCG (Lennart Demes)",
+  "source_url": "https://ambientcg.com/view?id=Fabric069",
+  "uv_mode": "tileable",
+  "tile_size_m": 0.25,
+  "tile_size_estimated": true,
+  "tags": [
+    "fabric069",
+    "denim"
+  ],
+  "transforms": [
+    {
+      "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+      "source_files_sha256": {
+        "Fabric069_1K-JPG_Color.jpg": "41454a5a275153308fa5550c509f5bd57f6e63993567268ce4a494c9a6570487",
+        "Fabric069_1K-JPG_NormalGL.jpg": "7ac3eff8ac3f82f67e752469caa83f078b2d260293db89f273e4eee97ee1166b",
+        "Fabric069_1K-JPG_Roughness.jpg": "dfc958ae8e3c5e56c1b69786e5528cae038847a0c2bd7a192b86e5379405ff48"
+      }
+    }
+  ],
+  "defaults": {},
+  "version": "239e7658a515",
+  "maps": {
+    "base_color": {
+      "file": "Fabric069_512_Color.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "886d4c05ddf951b614e2fed6e90f0243d39fdc0fd1bdafb9f0961d188502273a",
+      "color_space": "sRGB"
+    },
+    "normal": {
+      "file": "Fabric069_512_NormalGL.jpg",
+      "convention": "opengl_plus_y",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "0c23e2789cd21b0ce2f292907bc4f5c07438bf45858dde4ba95160dc0ea20be2",
+      "color_space": "Non-Color"
+    },
+    "roughness": {
+      "file": "Fabric069_512_Roughness.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "5f2dac844717411ca90a9295df052fe3d467997bdbcbc6ca1bd7f103e78b49f5",
+      "color_space": "Non-Color"
+    }
+  },
+  "resolution": 512,
+  "redistributable": true
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "backend": {
+    "id": "mpfb_blender",
+    "mpfb": {
+      "name": "MPFB2",
+      "version": "2.0.18",
+      "tag": "v2.0.18",
+      "commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+      "repository": "https://github.com/makehumancommunity/mpfb2",
+      "archive_url": "https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip",
+      "archive_bytes_observed": 45601989,
+      "tree_path": "src/mpfb",
+      "tree_sha256": "96cd588c45e47c94a47ea7fbdd15f9fe4efdd5615953956cc7cfd8338c85df4c",
+      "tree_files": 2422,
+      "tree_bytes": 76173024,
+      "base_obj_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "license_code": "GPL-3.0-or-later",
+      "license_assets": "CC0-1.0",
+      "local_changes": "ninguno"
+    },
+    "blender": {
+      "minimum": "4.2.0",
+      "tested": [
+        "4.5.18",
+        "5.0.1"
+      ],
+      "license": "GPL-2.0-or-later (se instala aparte)"
+    }
+  },
+  "starter_assets": [
+    {
+      "id": "low-poly-c7b25ce9",
+      "repository": "https://github.com/makehumancommunity/makehuman",
+      "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "paths": [
+        "makehuman/data/eyes/low-poly",
+        "makehuman/data/eyes/materials"
+      ],
+      "license": "CC0-1.0",
+      "license_file": "LICENSES/CC0-1.0-mpfb-assets.md",
+      "local_changes": "archivos reunidos en una carpeta, contenido sin cambios",
+      "files": {
+        "brown.mhmat": "4abad93ce50541c08127721e77bce035640c9f16bed16cd0f5524b1cd5908465",
+        "brown_eye.png": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "low-poly.mhclo": "68582e28e9176cba7cfcf35208f671b6201b8d1bc95c32decff61a3160ec34d8",
+        "low-poly.obj": "783fe1e6331162c876520b4c2bed7a8ca06354ca15497e8ebd68bb1b59f4d3de"
+      }
+    }
+  ],
+  "test_data": [
+    {
+      "path": "tests/data/socks",
+      "source": "MPFB2 v2.0.18 test/testdata",
+      "license": "CC0-1.0",
+      "files": {
+        "better_socks_low.mhclo": "cac6adea6ae664c03c761b1f58971df6bcac1b6bdec2f55cd871ba3ee0ba95e0",
+        "better_socks_low.mhmat": "cac8faa04f0cd45454aa883d2c5921c385079a34ff8e4ba82da35f0fd70fc2fc",
+        "better_socks_low.obj": "6826617511117c42f751dc7507f7f4c2ef6717821fb67ce3a4161ccd68525017"
+      }
+    },
+    {
+      "path": "tests/data/models",
+      "source": "make.py desde MPFB2 y makehuman_system_assets",
+      "license": "CC0-1.0",
+      "files": {
+        "ambiguous.glb": "ef82a84b1566497f49f0e610042091efa51e08e8a5386cbc5338ba6d65758d11",
+        "fused.glb": "13f1c4b259a571c70f0a50eb34c2f577f2dd344b0c8836e1f6bc7f38fdd52756",
+        "named.glb": "603efbbc25fbe98a1c147d2943314eb4fec722801c13119eea018f6554b7ae91"
+      }
+    }
+  ],
+  "optional_downloads": "ver src/character_core/materials/index.json (URL, tamaño y SHA-256)",
+  "starter_materials": [
+    {
+      "id": "algodon-a-cuadros-4a9ce583",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source_url": "https://ambientcg.com/view?id=Fabric080",
+      "transforms": [
+        {
+          "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+          "source_files_sha256": {
+            "Fabric080_1K-JPG_Color.jpg": "8a76b4a0758c1bc8381f302370a9c7f4f120d440c20149a1c0a887bb789930bc",
+            "Fabric080_1K-JPG_NormalGL.jpg": "ecb4703c43f04752285eb4b208bc373347a4d58e832ef44b522d955bf5abbee8",
+            "Fabric080_1K-JPG_Roughness.jpg": "b4139c32ed4ed234dff44d7ef74b945691dcb8fabfb08973722b7ecc6301787c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuero-marron-c72def75",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source_url": "https://ambientcg.com/view?id=Leather030",
+      "transforms": [
+        {
+          "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+          "source_files_sha256": {
+            "Leather030_1K-JPG_Color.jpg": "f9c37a23f64152c404d0ca33e84e6537e5ad7db3af0022b20d5aef559b865e8e",
+            "Leather030_1K-JPG_NormalGL.jpg": "6c90ae49dd269d5fe87ce06e14bf0050e753de7225e6b18238d46b91a44fe8c8",
+            "Leather030_1K-JPG_Roughness.jpg": "c16587efdcab6c8288a26ba20577a17822bb90b78c3cd9cc663cb8dd04d8f0d1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lana-tejida-blanca-bfd038cc",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source_url": "https://ambientcg.com/view?id=Fabric019",
+      "transforms": [
+        {
+          "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+          "source_files_sha256": {
+            "Fabric019_1K-JPG_Color.jpg": "aa6dfd091735228f85545906014ad0755c03e67ce2d53eea8523f620b6d22146",
+            "Fabric019_1K-JPG_NormalGL.jpg": "ae72fff5f8c645d1749604c1775b22e10d4b9a1b458cb51780dd92e00c5eaab3",
+            "Fabric019_1K-JPG_Roughness.jpg": "dd0240cdc492fb104bca2f7ec1386da9bf7b6d837b1ecfcca1f349381a7edc53"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vaquero-azul-239e7658",
+      "license": "CC0-1.0",
+      "author": "ambientCG (Lennart Demes)",
+      "source_url": "https://ambientcg.com/view?id=Fabric069",
+      "transforms": [
+        {
+          "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+          "source_files_sha256": {
+            "Fabric069_1K-JPG_Color.jpg": "41454a5a275153308fa5550c509f5bd57f6e63993567268ce4a494c9a6570487",
+            "Fabric069_1K-JPG_NormalGL.jpg": "7ac3eff8ac3f82f67e752469caa83f078b2d260293db89f273e4eee97ee1166b",
+            "Fabric069_1K-JPG_Roughness.jpg": "dfc958ae8e3c5e56c1b69786e5528cae038847a0c2bd7a192b86e5379405ff48"
+          }
+        }
+      ]
+    }
+  ]
+}

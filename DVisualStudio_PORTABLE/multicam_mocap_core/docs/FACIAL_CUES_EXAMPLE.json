@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "transcript": "Ejemplo artificial de vocales y articulaciones; sustituir por el texto y tiempos reales.",
+  "cues": [
+    {"start":0.0,"end":0.2,"label":"REST","confidence":1.0,"origin":"example"},
+    {"start":0.2,"end":0.4,"label":"A","confidence":1.0,"origin":"example"},
+    {"start":0.4,"end":0.6,"label":"E","confidence":1.0,"origin":"example"},
+    {"start":0.6,"end":0.8,"label":"I","confidence":1.0,"origin":"example"},
+    {"start":0.8,"end":1.0,"label":"O","confidence":1.0,"origin":"example"},
+    {"start":1.0,"end":1.2,"label":"U","confidence":1.0,"origin":"example"},
+    {"start":1.2,"end":1.4,"label":"MBP","confidence":1.0,"origin":"example"},
+    {"start":1.4,"end":1.6,"label":"FV","confidence":1.0,"origin":"example"},
+    {"start":1.6,"end":1.8,"label":"S","confidence":1.0,"origin":"example"},
+    {"start":1.8,"end":2.0,"label":"REST","confidence":1.0,"origin":"example"}
+  ]
+}

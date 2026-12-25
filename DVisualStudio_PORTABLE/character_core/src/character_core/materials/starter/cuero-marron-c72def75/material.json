@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "id": "cuero-marron-c72def75",
+  "display_name": {
+    "es": "Cuero marrón",
+    "en": "Brown leather"
+  },
+  "category": "leather",
+  "source_type": "scanned_pbr",
+  "license": "CC0-1.0",
+  "author": "ambientCG (Lennart Demes)",
+  "source_url": "https://ambientcg.com/view?id=Leather030",
+  "uv_mode": "tileable",
+  "tile_size_m": 0.45,
+  "tile_size_estimated": false,
+  "tags": [
+    "leather030",
+    "leather"
+  ],
+  "transforms": [
+    {
+      "operation": "reducido de 1024 a 512 px, JPEG calidad 88; normales renormalizadas",
+      "source_files_sha256": {
+        "Leather030_1K-JPG_Color.jpg": "f9c37a23f64152c404d0ca33e84e6537e5ad7db3af0022b20d5aef559b865e8e",
+        "Leather030_1K-JPG_NormalGL.jpg": "6c90ae49dd269d5fe87ce06e14bf0050e753de7225e6b18238d46b91a44fe8c8",
+        "Leather030_1K-JPG_Roughness.jpg": "c16587efdcab6c8288a26ba20577a17822bb90b78c3cd9cc663cb8dd04d8f0d1"
+      }
+    }
+  ],
+  "defaults": {},
+  "version": "c72def759871",
+  "maps": {
+    "base_color": {
+      "file": "Leather030_512_Color.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "ceb154027301880a4df5f0c561692dfc99ce85b7af9aed0a8d832db309004b20",
+      "color_space": "sRGB"
+    },
+    "normal": {
+      "file": "Leather030_512_NormalGL.jpg",
+      "convention": "opengl_plus_y",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "78a7215512df4ec07d893c7fd42699ae98cc72d4731b400dd48a13ee70d86906",
+      "color_space": "Non-Color"
+    },
+    "roughness": {
+      "file": "Leather030_512_Roughness.jpg",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "73c98cba5101aeab04ee96e098b46c1b36ef81d82051e8e784a3beca5ce27adb",
+      "color_space": "Non-Color"
+    }
+  },
+  "resolution": 512,
+  "redistributable": true
+}

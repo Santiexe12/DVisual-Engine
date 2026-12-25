@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "calibration",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "calibration_id": {
+      "type": "string"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "unit": {
+      "const": "m"
+    },
+    "convention": {
+      "type": "string"
+    },
+    "reference_camera": {
+      "type": "string"
+    },
+    "vertical_ref": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ]
+    },
+    "cameras": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "K": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "D": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 14
+          },
+          "R_cam_from_ref": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "t_cam_from_ref": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "center_ref": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rms_px": {
+            "type": "number"
+          },
+          "setup": {
+            "type": "object",
+            "properties": {
+              "device_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "backend": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "mirrored": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "device_id",
+              "backend",
+              "width",
+              "height",
+              "mirrored"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "K",
+          "D",
+          "R_cam_from_ref",
+          "t_cam_from_ref",
+          "center_ref",
+          "rms_px",
+          "setup"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "calibration_id",
+    "created_utc",
+    "valid",
+    "revoked",
+    "unit",
+    "convention",
+    "reference_camera",
+    "vertical_ref",
+    "cameras"
+  ],
+  "additionalProperties": false
+}

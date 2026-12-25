@@ -1,0 +1,69 @@
+name: Error / Bug report
+description: Reporta un fallo reproducible sin datos privados.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Para vulnerabilidades usa el canal privado de SECURITY.md. No adjuntes proyectos privados, tokens, grabaciones ni rutas personales."
+  - type: input
+    id: version
+    attributes:
+      label: Versión exacta / Exact version
+      placeholder: "Alpha 0.22.3 RC"
+    validations:
+      required: true
+  - type: dropdown
+    id: studio
+    attributes:
+      label: Estudio / Studio
+      options:
+        - Instalador / Workspace
+        - Character
+        - Motion
+        - Animation
+        - Facial
+        - Optimization
+        - Asset
+        - Folder Optimizer
+        - NPC Drawer
+        - Voice
+        - EDIE / Other
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Sistema y recursos / System and hardware
+      description: Windows versión y arquitectura, RAM, GPU y dispositivo si aplica.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pasos reproducibles / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado / Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado real / Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia anonimizada / Sanitized evidence
+      description: Log mínimo, captura recortada o fixture sintético autorizado.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Privacidad
+      options:
+        - label: No he incluido secretos, datos personales ni material que no esté autorizado a compartir.
+          required: true

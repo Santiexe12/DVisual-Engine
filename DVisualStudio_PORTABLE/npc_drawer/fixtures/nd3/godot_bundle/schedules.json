@@ -1,0 +1,1 @@
+[{"entries":[{"action":"walk","condition":null,"days":[0,1,2,3,4,5,6],"end":200,"id":"b3dd90e9-0f6f-400c-a784-cd7c08690f46","late_tolerance":0,"priority":0,"recurrence":"weekly","resume":"resume","start":100,"target_id":"f32f6334-99d0-4aa0-b3cc-ea0b0cbd2e16","target_type":"route"}],"fallback":"idle","id":"fa25fb11-ef03-48ce-95b8-56c1add12545","name":"Horario"}]

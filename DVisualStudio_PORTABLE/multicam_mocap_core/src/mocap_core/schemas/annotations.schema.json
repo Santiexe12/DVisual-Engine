@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "annotations",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "chord_hold"
+              },
+              "start_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "chord": {
+                "type": "string"
+              },
+              "finger_contacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "hand": {
+                      "enum": [
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "finger": {
+                      "enum": [
+                        "thumb",
+                        "index",
+                        "middle",
+                        "ring",
+                        "pinky"
+                      ]
+                    },
+                    "string": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 6
+                    },
+                    "barre_strings": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 6
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "fret": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 24
+                    }
+                  },
+                  "required": [
+                    "hand",
+                    "finger",
+                    "fret"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "use_reference": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "start_s",
+              "end_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "pluck"
+              },
+              "time_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "hand": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "finger": {
+                "enum": [
+                  "thumb",
+                  "index",
+                  "middle",
+                  "ring",
+                  "pinky"
+                ]
+              },
+              "string": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "time_s",
+              "hand",
+              "finger",
+              "string"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "strum"
+              },
+              "time_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "duration_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2
+              },
+              "direction": {
+                "enum": [
+                  "down",
+                  "up"
+                ]
+              },
+              "strings": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "hand": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "finger": {
+                "enum": [
+                  "thumb",
+                  "index",
+                  "middle",
+                  "ring",
+                  "pinky"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "time_s",
+              "direction",
+              "strings"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "instrument_pose"
+              },
+              "time_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "parent": {
+                "enum": [
+                  "world",
+                  "hips",
+                  "chest"
+                ]
+              },
+              "attach": {
+                "enum": [
+                  "hips",
+                  "chest"
+                ]
+              },
+              "matrix_from": {
+                "type": "object",
+                "properties": {
+                  "nut": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "bridge": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "normal": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "nut",
+                  "bridge",
+                  "normal"
+                ],
+                "additionalProperties": false
+              },
+              "points": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "camera_id": {
+                      "type": "string"
+                    },
+                    "point": {
+                      "type": "string"
+                    },
+                    "px": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "camera_id",
+                    "point",
+                    "px"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "time_s"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "marker"
+              },
+              "time_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "start_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end_s": {
+                "type": "number",
+                "minimum": 0
+              },
+              "label": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "events"
+  ],
+  "additionalProperties": false
+}

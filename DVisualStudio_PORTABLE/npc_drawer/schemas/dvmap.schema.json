@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dvisual:dvmap:1",
+  "title": "Data-only source from trusted engine",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "dvmap"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "coordinate_system": {
+      "type": "object",
+      "properties": {
+        "up": {
+          "enum": [
+            "Y",
+            "Z"
+          ]
+        },
+        "handedness": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "up",
+        "handedness"
+      ]
+    },
+    "units": {
+      "enum": [
+        "meter",
+        "map_unit"
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "visual",
+              "collision",
+              "navigation"
+            ]
+          },
+          "vertices": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 3
+          },
+          "triangles": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 1
+          },
+          "polygons": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 3
+            },
+            "minItems": 1
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "level": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "vertices",
+          "role"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "triangles"
+            ]
+          },
+          {
+            "required": [
+              "polygons"
+            ]
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "end": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "name": {
+            "type": "string"
+          },
+          "bidirectional": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "coordinate_system",
+    "units",
+    "layers"
+  ]
+}
