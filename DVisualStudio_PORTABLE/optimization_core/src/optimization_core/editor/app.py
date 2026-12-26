@@ -641,7 +641,7 @@ class App:
             self.closing=True
 
 def main():
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

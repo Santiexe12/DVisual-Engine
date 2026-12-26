@@ -20,7 +20,7 @@ class App:
   self.w=w; self.core=core; self.q=queue.Queue(); self.session=None; self.job=None; self.busy=False; self.recording=False; self.devices={}; self.skeleton=None; self.play=False; self.angle=0; self.images={}; self.last=0
   self.animation_window=None
   self.sub=core.subscribe_events(lambda e:self.q.put(("event",e)))
-  w.title("D'Visual Studio | Motion"); LOOK.size(w,1120,760,850,650); w.configure(bg=BG)
+  w.title("D'Visual Engine | Motion"); LOOK.size(w,1120,760,850,650); w.configure(bg=BG)
   st=ttk.Style(w); st.theme_use("clam"); st.configure(".",background=PANEL,foreground=FG,fieldbackground="#252f40",font=LOOK.font(10)); st.configure("TFrame",background=BG); st.configure("TButton",padding=7); st.map("TButton",background=[("active","#344b66")]); st.configure("TLabel",background=BG); st.configure("TCheckbutton",background=BG); st.configure("TNotebook",background=BG); st.configure("TNotebook.Tab",padding=(15,8)); st.configure("Horizontal.TProgressbar",background=BLUE)
   LOOK.style(w)
   self.vars={k:tk.StringVar(value=v) for k,v in {"cam0":"","cam1":"","quality":"Ligero","posture":"De pie","format":"canonical","rig":"","profile":str(ROOT/"configs/retarget_mixamo.json"),"calibration":"","pattern":"","annotations":"","instrument":"","output":"","blender":"","offset":"","clip":"full_take","start":"0","end":"1"}.items()}
@@ -247,7 +247,7 @@ class App:
   self.review_view.close()
   self.w.destroy()
 def main():
- # Optional when this core is distributed independently of DVisual Studio.
+ # Optional when this core is distributed independently of DVisual Engine.
  from pathlib import Path as _LocalePath
  import sys as _locale_sys
  _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

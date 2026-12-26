@@ -337,7 +337,7 @@ if __name__=="__main__":
             if name=="npc":npc_log(traceback.format_exc())
             if os.name=="nt":
                 import ctypes
-                ctypes.windll.user32.MessageBoxW(None,"No se pudo abrir "+launcher.MODULES[name][1]+". Usa Diagnóstico y reparación. Consulta "+str(LOG/(name+"-editor.log")),"DVisual Studio",0x10)
+                ctypes.windll.user32.MessageBoxW(None,"No se pudo abrir "+launcher.MODULES[name][1]+". Usa Diagnóstico y reparación. Consulta "+str(LOG/(name+"-editor.log")),"DVisual Engine",0x10)
             raise
     else:
         launcher.ModuleLauncher=Controller
@@ -346,10 +346,10 @@ if __name__=="__main__":
             with (LOG/"ui-engine.log").open("a",encoding="utf-8") as f:f.write(traceback.format_exc()+"\n")
             if QT_ACTIVE and os.name=="nt":
                 import ctypes
-                answer=ctypes.windll.user32.MessageBoxW(None,"No se pudo iniciar Workspace Qt. ¿Abrir en modo clásico?\nRegistro: "+str(LOG/"ui-engine.log"),"DVisual Studio",0x14)
+                answer=ctypes.windll.user32.MessageBoxW(None,"No se pudo iniciar Workspace Qt. ¿Abrir en modo clásico?\nRegistro: "+str(LOG/"ui-engine.log"),"DVisual Engine",0x14)
                 if answer==6:subprocess.Popen([PYTHON,str(Path(__file__).resolve())],cwd=ROOT,env=dict(os.environ,DV_UI_ENGINE="classic"),creationflags=FLAGS)
             else:
                 if os.name=="nt":
                     import ctypes
-                    ctypes.windll.user32.MessageBoxW(None,"No se pudo iniciar DVisual Studio. Registro: "+str(LOG/"ui-engine.log"),"DVisual Studio",0x10)
+                    ctypes.windll.user32.MessageBoxW(None,"No se pudo iniciar DVisual Engine. Registro: "+str(LOG/"ui-engine.log"),"DVisual Engine",0x10)
                 raise

@@ -44,7 +44,7 @@ def entry(parent,var,label=None,width=15):
 class App:
     def __init__(self,root,state_dir=None,home=None):
         self.root=root;self.look=StudioLook("folder_optimizer",home);self.look.style(root);self.look.size(root,1366,768,990,570)
-        self.root.title("D’Visual Studio · Folder Optimizer | Alpha 0.10.1");self.root.protocol("WM_DELETE_WINDOW",self.close)
+        self.root.title("D’Visual Engine · Folder Optimizer | Alpha 0.10.1");self.root.protocol("WM_DELETE_WINDOW",self.close)
         self.worker=Worker();self.job=None;self.done=None;self.closing=False;self.deadline=0;self.generation=0;self.filter_job=None;self.refresh_pending=False;self.svc=None;self.index=None;self.snapshot=None;self.analysis=None;self.selection=Selection();self.offset=0;self.plan_win=None;self.plan_dialog=None;self.rules=[];self.history_rows={};self.run=None;self.ops=[];self.ext_offset=0;self.active_view=[];self.duplicate_only=False
         self.state_dir=state_dir
         self.root_var=tk.StringVar();self.status=tk.StringVar(value="Preparando diario local…");self.selected_var=tk.StringVar(value="Sin selección");self.page_var=tk.StringVar();self.stats=tk.StringVar(value="Selecciona una raíz y analiza sus metadatos.");self.ext_var=tk.StringVar();self.search=tk.StringVar();self.category=tk.StringVar(value="Todas");self.minimum=tk.StringVar();self.maximum=tk.StringVar();self.since=tk.StringVar();self.before=tk.StringVar();self.exclude=tk.StringVar();self.project_mode=tk.BooleanVar(value=False);self.action=tk.StringVar(value=next(iter(ACTIONS)));self.dest=tk.StringVar();self.collision=tk.StringVar(value="skip");self.structure=tk.BooleanVar(value=True);self.empty=tk.BooleanVar(value=False);self.use_rules=tk.BooleanVar(value=False)
@@ -520,7 +520,7 @@ class PlanDialog:
         self.win.destroy();self.app.execute_plan(self.p,self.gen,self.phrase.get() if self.irrev else None,self.closed.get(),confirmed=self.confirm.get())
 
 def main():
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

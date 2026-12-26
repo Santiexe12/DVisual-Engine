@@ -11,7 +11,7 @@ function Invoke-HiddenProbe([string]$exe,[string]$arguments){
  try{$output=$proc.StandardOutput.ReadToEnd();$proc.WaitForExit();return [pscustomobject]@{Code=$proc.ExitCode;Output=$output.Trim()}}finally{$proc.Dispose()}
 }
 
-function Notice($s){[void][Windows.Forms.MessageBox]::Show($s,'DVisual Studio')}
+function Notice($s){[void][Windows.Forms.MessageBox]::Show($s,'DVisual Engine')}
 try {
  $root=(Get-Location).Path
  $script=Join-Path $root 'desktop_manager.py'
@@ -26,7 +26,7 @@ try {
  $selected=$null
  foreach($p in $candidates){try{if($p -and (Test-Path -LiteralPath $p)){$probe=Invoke-HiddenProbe $p '-c "import sys,struct,tkinter;assert sys.version_info[:2]==(3,11) and sys.maxsize==2**63-1"';if($probe.Code -eq 0){$selected=$p;break}}}catch{}}
  if(!$selected){
-  $answer=[Windows.Forms.MessageBox]::Show('Se necesita Python 3.11 x64 con Tk. ¿Abrir la descarga oficial? Después de instalarlo vuelve a abrir DVisual.','DVisual Studio','YesNo')
+  $answer=[Windows.Forms.MessageBox]::Show('Se necesita Python 3.11 x64 con Tk. ¿Abrir la descarga oficial? Después de instalarlo vuelve a abrir DVisual.','DVisual Engine','YesNo')
   if($answer -eq 'Yes'){Start-Process 'https://www.python.org/downloads/windows/'}
   exit
  }

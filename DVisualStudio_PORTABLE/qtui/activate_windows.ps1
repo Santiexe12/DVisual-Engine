@@ -26,4 +26,4 @@ try {
  $gui=Join-Path (Split-Path -Parent $exe) 'pythonw.exe'
  if(!(Test-Path -LiteralPath $gui)){$gui=$exe}
  if($gui -like '*\pythonw.exe'){Start-Process -FilePath $gui -ArgumentList ('"'+$script+'"') -WorkingDirectory $root}else{Start-Process -FilePath $gui -ArgumentList ('"'+$script+'"') -WorkingDirectory $root -WindowStyle Hidden}
-}catch{[void][Windows.Forms.MessageBox]::Show($_.Exception.Message,'DVisual Studio Qt')}
+}catch{[void][Windows.Forms.MessageBox]::Show($_.Exception.Message,'DVisual Engine Qt')}

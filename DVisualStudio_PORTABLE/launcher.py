@@ -1,4 +1,4 @@
-"""D'Visual Studio Alpha 0.24 — workspace local de nueve módulos."""
+"""D'Visual Engine Alpha 0.25 — workspace local de nueve módulos."""
 import os
 import sys
 import subprocess
@@ -78,7 +78,7 @@ class ModuleLauncher:
 
 
 def main():
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)
@@ -100,7 +100,7 @@ def main():
         log.parent.mkdir(parents=True,exist_ok=True)
         with log.open("a",encoding="utf8") as f:f.write("".join(traceback.format_exception(typ,value,tb)))
         from tkinter import messagebox
-        messagebox.showerror("DVisual Studio",str(value)+"\nRegistro: "+str(log),parent=w)
+        messagebox.showerror("DVisual Engine",str(value)+"\nRegistro: "+str(log),parent=w)
     w.report_callback_exception=report
     controller=ModuleLauncher()
     Workspace(w, controller)

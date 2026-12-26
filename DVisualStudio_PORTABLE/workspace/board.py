@@ -170,7 +170,7 @@ class Board:
         large=cw>=530*self.app.store.state["layout"]["font_scale"]/100
         split=int(cw*.57) if large else cw
         pad=18;tw=split-pad*2
-        heading="Bienvenido a D’Visual Studio"
+        heading="Bienvenido a D’Visual Engine"
         desc="Crea personajes, animaciones, voces y recursos para tu próximo videojuego."
         htitle=self.text_height(heading,tw,22,True);hdesc=self.text_height(desc,tw,11)
         left_h=pad+htitle+7+hdesc+12+34+pad

@@ -2,7 +2,7 @@
 Esta distribución conserva el layout de la aplicación, para evitar romper imports, rutas del instalador y manifiestos. La carpeta interna DVisualStudio_PORTABLE y desktop_sources provienen de la versión completa autorizada. Los instaladores online se entregan aparte del repositorio de fuentes.
 
 ```
-DVisual-Studio/
+DVisual-Engine/
 ├── README.md / README.en.md / CHANGELOG.md
 ├── CONTRIBUTING.md / SECURITY.md / SUPPORT.md
 ├── THIRD_PARTY_NOTICES.md / ASSET_ATTRIBUTIONS.md

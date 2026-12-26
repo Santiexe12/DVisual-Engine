@@ -2,7 +2,7 @@
 import base64,struct,subprocess,sys,tempfile
 from pathlib import Path
 def align(n,a):return (n+a-1)//a*a
-def icon_resources(ico, rva, display_name="D’Visual Studio"):
+def icon_resources(ico, rva, display_name="D’Visual Engine"):
     """Build standard RT_ICON (3) and RT_GROUP_ICON (14) trees, lang neutral."""
     raw=Path(ico).read_bytes()
     reserved,typ,n=struct.unpack_from("<HHH",raw)
@@ -134,7 +134,7 @@ fail:
  .org 4096
 data_start:
 '''
-    asm+=wide("suffix",r"\WindowsPowerShell\v1.0\powershell.exe")+wide("params",params)+wide("err","No se pudo iniciar DVisual Studio. Consulta %LOCALAPPDATA%\\DVisualDesktop\\logs o abre el modo de diagnostico.")+wide("title","DVisual Studio")
+    asm+=wide("suffix",r"\WindowsPowerShell\v1.0\powershell.exe")+wide("params",params)+wide("err","No se pudo iniciar DVisual Engine. Consulta %LOCALAPPDATA%\\DVisualDesktop\\logs o abre el modo de diagnostico.")+wide("title","DVisual Engine")
     asm+=".balign 8\nimports:\n"
     for i,d in enumerate(funcs):
         asm+=f".long ilt{i}-start+4096,0,0,dll{i}-start+4096,iat{i}-start+4096\n"

@@ -9,10 +9,10 @@
 function Format-DVisualError([string]$text) {
  if(!(Get-DVisualEnglish)){return $text}
  switch -CaseSensitive ($text) {
-  'No se pudo crear el proceso de DVisual Studio.' {return 'Could not create the DVisual Studio process.'}
-  'Faltan componentes de DVisual Studio. Abre el instalador original y repara esta versión.' {return 'DVisual Studio components are missing. Open the original installer and repair this version.'}
+  'No se pudo crear el proceso de DVisual Engine.' {return 'Could not create the DVisual Engine process.'}
+  'Faltan componentes de DVisual Engine. Abre el instalador original y repara esta versión.' {return 'DVisual Engine components are missing. Open the original installer and repair this version.'}
  }
- if($text -match '^DVisual Studio terminó con error\. Código (-?\d+)\. Registro: (.+)$'){return "DVisual Studio exited with an error. Code $($Matches[1]). Log: $($Matches[2])"}
+ if($text -match '^DVisual Engine terminó con error\. Código (-?\d+)\. Registro: (.+)$'){return "DVisual Engine exited with an error. Code $($Matches[1]). Log: $($Matches[2])"}
  return $text
 }
 
@@ -40,7 +40,7 @@ function Invoke-DVisualLoggedProcess {
   $outFile=[IO.File]::Open($OutputLog,[IO.FileMode]::Create,[IO.FileAccess]::Write,[IO.FileShare]::Read)
   $errFile=[IO.File]::Open($ErrorLog,[IO.FileMode]::Create,[IO.FileAccess]::Write,[IO.FileShare]::Read)
   $proc=[Diagnostics.Process]::Start($psi)
-  if($null -eq $proc){throw 'No se pudo crear el proceso de DVisual Studio.'}
+  if($null -eq $proc){throw 'No se pudo crear el proceso de DVisual Engine.'}
   # Retain the original native handle for the entire process lifetime.
   $handle=$proc.Handle
   $outputTask=$proc.StandardOutput.BaseStream.CopyToAsync($outFile)
@@ -71,7 +71,7 @@ function Start-DVisualApplication {
  $runtime=Join-Path $root 'runtime'
  $gui=Join-Path $runtime 'pythonw.exe'
  $script=Join-Path $root 'desktop_manager.py'
- if(!(Test-Path -LiteralPath $gui -PathType Leaf) -or !(Test-Path -LiteralPath (Join-Path $runtime 'BUNDLE.json') -PathType Leaf) -or !(Test-Path -LiteralPath $script -PathType Leaf)){throw 'Faltan componentes de DVisual Studio. Abre el instalador original y repara esta versión.'}
+ if(!(Test-Path -LiteralPath $gui -PathType Leaf) -or !(Test-Path -LiteralPath (Join-Path $runtime 'BUNDLE.json') -PathType Leaf) -or !(Test-Path -LiteralPath $script -PathType Leaf)){throw 'Faltan componentes de DVisual Engine. Abre el instalador original y repara esta versión.'}
  foreach($key in @('PYTHONHOME','PYTHONPATH','PYTHONSTARTUP','PYTHONUSERBASE','PYTHONIOENCODING','TCL_LIBRARY','TK_LIBRARY','QT_PLUGIN_PATH','QT_QPA_PLATFORM_PLUGIN_PATH','QT_QPA_PLATFORM','QML2_IMPORT_PATH','QML_IMPORT_PATH','QT_STYLE_OVERRIDE')){Remove-Item -Path ('Env:'+ $key) -ErrorAction SilentlyContinue}
  $env:PYTHONNOUSERSITE='1';$env:PYTHONDONTWRITEBYTECODE='1';$env:PYTHONUTF8='1'
  $env:PATH=(Join-Path $runtime 'media\bin')+';'+$runtime+';'+$env:PATH
@@ -83,6 +83,6 @@ function Start-DVisualApplication {
  # Unknown is not a failure. In particular, never throw on $null -ne 0.
  # A confirmed nonzero exit still reports the error and links its log.
  if($result.StatusKnown -and $result.ExitCode -ne 0){
-  throw ('DVisual Studio terminó con error. Código '+$result.ExitCode+'. Registro: '+$errorLog)
+  throw ('DVisual Engine terminó con error. Código '+$result.ExitCode+'. Registro: '+$errorLog)
  }
 }

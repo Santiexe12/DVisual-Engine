@@ -39,7 +39,7 @@ class App:
         self.live_config=core.config.get('live',{})
         self.live_client=LiveClient(core,self.q.put)
         core.subscribe(lambda e:self.q.put(('event',e)))
-        w.title("D'Visual Studio — Character"); LOOK.size(w,1180,760,850,600); style(w); LOOK.style(w)
+        w.title("D'Visual Engine — Character"); LOOK.size(w,1180,760,850,600); style(w); LOOK.style(w)
         top=LOOK.masthead(w)
         self.status=tk.StringVar(value='Abre o crea un personaje'); ttk.Label(top,textvariable=self.status,foreground=MUTED).pack(side='right')
         bar=LOOK.commands(w)
@@ -470,7 +470,7 @@ class App:
         self.work('Cargando revisión',load,self.loaded)
     def loaded(self,data):
         info,ctrl,parts=data
-        self.project=info['path'];self.rev=info['revision'];self.w.title(f"D'Visual Studio — Character · {Path(self.project).name}")
+        self.project=info['path'];self.rev=info['revision'];self.w.title(f"D'Visual Engine — Character · {Path(self.project).name}")
         self.last_info=info
         self.external=not info['model_capabilities']['body_morphs']['available']
         self.draft=Draft(self.rev,info['controls'],info['height_target_m']);self.dragging=False
@@ -775,7 +775,7 @@ class App:
         except queue.Empty:pass
         self.w.after(25,self.tick)
 def main():
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

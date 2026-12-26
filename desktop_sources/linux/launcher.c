@@ -44,7 +44,7 @@ static void alert(const char *message) {
     if(!getenv("DISPLAY")&&!getenv("WAYLAND_DISPLAY"))return;
     pid_t p=fork();
     if(p==0){
-        execl("/usr/bin/zenity","zenity","--error","--title=DVisual Studio","--no-wrap","--text",message,(char*)0);
+        execl("/usr/bin/zenity","zenity","--error","--title=DVisual Engine","--no-wrap","--text",message,(char*)0);
         _exit(127);
     }
     if(p>0){int s;while(waitpid(p,&s,0)<0&&errno==EINTR){}}
@@ -52,17 +52,17 @@ static void alert(const char *message) {
 int main(int argc,char **argv) {
     char root[PATH_MAX],py[PATH_MAX],entry[PATH_MAX],data[PATH_MAX],logs[PATH_MAX],logfile[PATH_MAX],msg[PATH_MAX+200];
     ssize_t n=readlink("/proc/self/exe",root,sizeof root-1);
-    if(n<=0 || n>=(ssize_t)sizeof root-1){alert(DV("No se pudo localizar DVisual Studio.","Could not locate DVisual Studio."));return 1;}
+    if(n<=0 || n>=(ssize_t)sizeof root-1){alert(DV("No se pudo localizar DVisual Engine.","Could not locate DVisual Engine."));return 1;}
     root[n]=0;char *slash=strrchr(root,'/');if(!slash)return 1;*slash=0;
     const char *home=getenv("HOME"), *xdg=getenv("XDG_DATA_HOME");
     if(!home || home[0]!='/'){struct passwd *pw=getpwuid(getuid());home=pw?pw->pw_dir:NULL;}
     if(xdg&&xdg[0]=='/'){if(strlen(xdg)>=sizeof data)return 1;strcpy(data,xdg);}
     else if(!home || home[0]!='/' || join(data,sizeof data,home,".local/share")){alert(DV("No se pudo localizar la carpeta de datos del usuario.","Could not locate the user data folder."));return 1;}
     if(join(logs,sizeof logs,data,"DVisualDesktop/logs")||mkdirs(logs)||join(logfile,sizeof logfile,logs,"linux-launcher.log")){
-        alert(DV("No se puede crear la carpeta de registros de DVisual Studio.","Could not create the DVisual Studio logs folder."));return 1;}
+        alert(DV("No se puede crear la carpeta de registros de DVisual Engine.","Could not create the DVisual Engine logs folder."));return 1;}
     if(join(py,sizeof py,root,"runtime/bin/python3.11")||join(entry,sizeof entry,root,"desktop/linux_entry.py")){
         alert(DV("Ruta de instalación demasiado larga.","Installation path too long."));return 1;}
-    if(access(py,X_OK)||access(entry,R_OK)){alert(DV("Faltan archivos del entorno privado. Reinstala el paquete DVisual Studio con el gestor de aplicaciones.","Private environment files are missing. Reinstall the DVisual Studio package using the application manager."));return 1;}
+    if(access(py,X_OK)||access(entry,R_OK)){alert(DV("Faltan archivos del entorno privado. Reinstala el paquete DVisual Engine con el gestor de aplicaciones.","Private environment files are missing. Reinstall the DVisual Engine package using the application manager."));return 1;}
     const char *bad[]={"PYTHONHOME","PYTHONPATH","PYTHONSTARTUP","PYTHONUSERBASE","QT_PLUGIN_PATH","QT_QPA_PLATFORM_PLUGIN_PATH","TCL_LIBRARY","TK_LIBRARY",NULL};
     for(const char **k=bad;*k;k++)unsetenv(*k);
     setenv("LOCALAPPDATA",data,1);setenv("XDG_DATA_HOME",data,1);
@@ -75,7 +75,7 @@ int main(int argc,char **argv) {
         char old[PATH_MAX];if(join(old,sizeof old,logs,"linux-launcher.previous.log")==0)rename(logfile,old);
     }
     int fd=open(logfile,O_WRONLY|O_CREAT|O_APPEND|O_NOFOLLOW|O_CLOEXEC,0600);
-    if(fd<0){alert(DV("No se pudo abrir el registro de DVisual Studio.","Could not open the DVisual Studio log."));return 1;}
+    if(fd<0){alert(DV("No se pudo abrir el registro de DVisual Engine.","Could not open the DVisual Engine log."));return 1;}
     char **args=calloc((size_t)argc+5,sizeof(char*));if(!args){close(fd);return 1;}
     args[0]=py;args[1]="-I";args[2]="-B";args[3]=entry;
     for(int i=1;i<argc;i++)args[i+3]=argv[i];
@@ -87,9 +87,9 @@ int main(int argc,char **argv) {
         execv(py,args);perror(DV("No se pudo iniciar el intérprete privado","Could not start private interpreter"));_exit(127);
     }
     free(args);close(fd);
-    if(p<0){alert(DV("No se pudo crear el proceso DVisual Studio.","Could not create the DVisual Studio process."));return 1;}
+    if(p<0){alert(DV("No se pudo crear el proceso DVisual Engine.","Could not create the DVisual Engine process."));return 1;}
     int status;pid_t w;do{w=waitpid(p,&status,0);}while(w<0&&errno==EINTR);
     int code=w<0?1:WIFEXITED(status)?WEXITSTATUS(status):WIFSIGNALED(status)?128+WTERMSIG(status):1;
-    if(code&&!check){snprintf(msg,sizeof msg,DV("DVisual Studio terminó con un error (%d). Revisa el registro:\n%s\n\nUsa DVisual Studio (modo clásico) desde el menú de aplicaciones o reinstala el paquete.","DVisual Studio exited with an error (%d). Check the log:\n%s\n\nUse DVisual Studio (classic mode) from the application menu or reinstall the package."),code,logfile);alert(msg);}
+    if(code&&!check){snprintf(msg,sizeof msg,DV("DVisual Engine terminó con un error (%d). Revisa el registro:\n%s\n\nUsa DVisual Engine (modo clásico) desde el menú de aplicaciones o reinstala el paquete.","DVisual Engine exited with an error (%d). Check the log:\n%s\n\nUse DVisual Engine (classic mode) from the application menu or reinstall the package."),code,logfile);alert(msg);}
     return code;
 }

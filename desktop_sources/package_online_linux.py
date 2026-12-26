@@ -24,7 +24,7 @@ def main():
     shutil.copy2(ROOT/'LICENSE',doc/'copyright')
     deb=stage/'DEBIAN';deb.mkdir()
     kib=sum(p.stat().st_size for p in stage.rglob('*') if p.is_file())//1024
-    (deb/'control').write_text('Package: dvisual-studio\nVersion: 0.24~alpha2\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: DVisual Studio\nInstalled-Size: '+str(kib)+'\nDepends: '+(SRC/'depends.txt').read_text().strip()+', curl, ca-certificates, util-linux\nDescription: Modular game-development toolkit (Alpha, online preparation)\n Local creative tools; downloads verified upstream dependencies on first launch.\n')
+    (deb/'control').write_text('Package: dvisual-studio\nVersion: 0.25~alpha2\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: DVisual Engine\nInstalled-Size: '+str(kib)+'\nDepends: '+(SRC/'depends.txt').read_text().strip()+', curl, ca-certificates, util-linux\nDescription: Modular game-development toolkit (Alpha, online preparation)\n Local creative tools; downloads verified upstream dependencies on first launch.\n')
     (deb/'md5sums').write_text(''.join(f'{md5(p)}  {p.relative_to(stage).as_posix()}\n' for p in sorted(stage.rglob('*')) if p.is_file() and not p.is_relative_to(deb)))
     out.parent.mkdir(parents=True,exist_ok=True)
     subprocess.run(['dpkg-deb','--build','--root-owner-group','-Zxz','-z3','--threads-max=2',str(stage),str(out)],check=True)

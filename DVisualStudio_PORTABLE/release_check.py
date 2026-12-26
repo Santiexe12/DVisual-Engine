@@ -135,7 +135,7 @@ def probe(key, folder):
             hwnd = int(window.winId())
             bind_window(hwnd, ROOT, verify=True)
             verify_window(hwnd, ROOT)
-            shortcut = folder / "DVisual Studio prueba á.lnk"
+            shortcut = folder / "DVisual Engine prueba á.lnk"
             create_shortcut(shortcut, ROOT)
             verify_shortcut(shortcut, ROOT)
             print("AppUserModelID, propiedades HWND, recurso de nombre y acceso directo .lnk: correctos")

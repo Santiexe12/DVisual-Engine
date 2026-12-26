@@ -130,7 +130,7 @@ fail:
  .org 4096
 data_start:
 '''
-    asm+=wide("suffix",r"\WindowsPowerShell\v1.0\powershell.exe")+wide("params",params)+wide("err","No se pudo completar Setup. Abre INSTALAR_MODO_COMPATIBLE.bat en la carpeta extraida. Registro: %TEMP%\\DVisualStudio_Setup_startup.log")+wide("title","DVisual Studio")
+    asm+=wide("suffix",r"\WindowsPowerShell\v1.0\powershell.exe")+wide("params",params)+wide("err","No se pudo completar Setup. Abre INSTALAR_MODO_COMPATIBLE.bat en la carpeta extraida. Registro: %TEMP%\\DVisualStudio_Setup_startup.log")+wide("title","DVisual Engine")
     asm+=".balign 8\nimports:\n"
     for i,d in enumerate(funcs):
         asm+=f".long ilt{i}-start+4096,0,0,dll{i}-start+4096,iat{i}-start+4096\n"

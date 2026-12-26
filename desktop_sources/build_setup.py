@@ -26,7 +26,7 @@ $log=Join-Path ([IO.Path]::GetTempPath()) 'DVisualStudio_Setup_startup.log'
 function Log([string]$s){{try{{Add-Content -LiteralPath $log -Encoding UTF8 -Value ("{{0:yyyy-MM-dd HH:mm:ss}} {{1}}" -f [DateTime]::Now,$s)}}catch{{}}}}
 try{{
  Log 'Bootstrap started.'
- Write-Host 'DVisual Studio Setup - iniciando / starting...'
+ Write-Host 'DVisual Engine Setup - iniciando / starting...'
  $p=Join-Path (Get-Location).ProviderPath 'desktop_sources/launch_setup.ps1'
  $b=[IO.File]::ReadAllBytes($p)
  $s=[Security.Cryptography.SHA256]::Create()
@@ -46,7 +46,7 @@ try{{
  Log ('ERROR: '+$diagnostic)
  [Console]::Error.WriteLine($diagnostic)
  try{{Add-Type -AssemblyName System.Windows.Forms;[void][Windows.Forms.MessageBox]::Show($_.Exception.Message+"
-Registro / Log: "+$log,'DVisual Studio Setup')}}catch{{}}
+Registro / Log: "+$log,'DVisual Engine Setup')}}catch{{}}
  Write-Host ('Registro / Log: '+$log)
  exit 1
 }}"""
@@ -63,7 +63,7 @@ def bat(name, console):
     content = (
         '@echo off\r\nsetlocal\r\n'
         'pushd "%~dp0" || (echo No se puede acceder a la carpeta del ZIP / Cannot access ZIP folder.& pause & exit /b 1)\r\n'
-        'echo DVisual Studio Setup\r\n'
+        'echo DVisual Engine Setup\r\n'
         '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" ' + args + '\r\n'
         'set "DV_RESULT=%ERRORLEVEL%"\r\npopd\r\n'
         'if not "%DV_RESULT%"=="0" echo Error de instalacion / Setup error: %DV_RESULT%\r\n'
@@ -88,7 +88,7 @@ def main():
         for script in (launcher, q):
             subprocess.run([powershell, '-NoLogo', '-NoProfile', '-File', str(sources / 'validate_entry.ps1'),
                             '-Path', str(script)], check=True)
-        build(p, root / 'DVisualStudio_Setup.exe', root / 'DVisualStudio_PORTABLE/desktop/DVisual.ico')
+        build(p, root / 'DVisualEngine_Setup.exe', root / 'DVisualStudio_PORTABLE/desktop/DVisual.ico')
         # The distribution uses only the graphical installer.
 
 if __name__=='__main__':main()

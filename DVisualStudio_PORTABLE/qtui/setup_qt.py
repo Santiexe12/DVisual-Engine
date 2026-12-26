@@ -42,7 +42,7 @@ def main():
     offline=(ROOT/"wheelhouse").is_dir()
     prompt=("Se instalará Qt usando paquetes locales." if offline else "Se descargará Qt (decenas de MB). Requiere conexión a Internet.")+"\nSe usará un entorno exclusivo; no se modifican Blender, proyectos ni otros Python. ¿Continuar?"
     if not messagebox.askyesno("Activar interfaz Qt",prompt,parent=root):root.destroy();return 0
-    root.deiconify();root.title("D’Visual Studio — Preparación Qt");tk.Label(root,text="Preparando Qt. Espera a que termine…",padx=20,pady=20).pack();root.update()
+    root.deiconify();root.title("D’Visual Engine — Preparación Qt");tk.Label(root,text="Preparando Qt. Espera a que termine…",padx=20,pady=20).pack();root.update()
     import threading,queue
     result=queue.Queue()
     def work():
@@ -53,7 +53,7 @@ def main():
         except queue.Empty:root.after(120,poll);return
         if error:messagebox.showerror("Qt",error+"\nRegistro: "+str(LOG),parent=root)
         else:
-            if messagebox.askyesno("Qt","Interfaz Qt lista. ¿Abrir DVisual Studio ahora?",parent=root):
+            if messagebox.askyesno("Qt","Interfaz Qt lista. ¿Abrir DVisual Engine ahora?",parent=root):
                 try:
                     if os.name=="nt":os.startfile(str(ROOT/"DVisualStudio.exe"))
                     else:subprocess.Popen([str(PYTHON),str(ROOT/"desktop_manager.py")],cwd=ROOT,creationflags=FLAGS)

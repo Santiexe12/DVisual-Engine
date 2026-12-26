@@ -8,7 +8,7 @@ from tkinter import ttk, messagebox
 
 # Every card describes an existing control or a real prerequisite, not an automatic action.
 GUIDES = {
-    "home": ("Bienvenido a D’Visual Studio", (
+    "home": ("Bienvenido a D’Visual Engine", (
         ("Tu espacio creativo", "Nueve estudios para crear personajes, movimiento, voces, escenarios y preparar recursos para tus juegos.", "Cada estudio tiene sus propias herramientas. No necesitas conocerlos todos para comenzar."),
         ("Elige lo que quieres crear", "Character crea personajes; Motion captura movimiento; Animation edita clips; Facial trabaja el rostro; Voice genera diálogos.", "Si ya tienes modelos, puedes empezar directamente en Animation, Asset u Optimization."),
         ("Organiza tu mundo y tus archivos", "NPC Drawer permite diseñar rutas y horarios. Asset te ayuda a encontrar recursos. Optimization prepara modelos y Folder Optimizer organiza carpetas.", "Folder Optimizer siempre requiere revisar el plan antes de aplicar cambios."),

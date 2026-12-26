@@ -1,6 +1,12 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
+## 0.25 Alpha — D’Visual Engine (2026-12-26)
+- Nueva identidad pública: Workspace, títulos de estudios, selector bilingüe, instaladores y documentación. El icono original aprobado para la edición pública y los nombres individuales de los estudios se conservan.
+- Identificadores de sistema y rutas de datos estables; nuevo instalador Windows DVisualEngine_Setup.exe, nombre visible de acceso directo actualizado, paquete Debian compatible con el anterior.
+- Sin nuevos módulos, dependencias, cambios en formatos de proyectos ni modificación de licencias. La publicación debe ser un commit adicional sobre Alpha 0.24, sin reescribir historial.
+- [Guía de actualización](docs/REBRAND_025.md) y [verificación](docs/REBRAND_VERIFICATION_025.md); la instalación nativa continúa pendiente.
+
 ## 0.24 Alpha — internacionalización (2026-12-25)
 - Español e inglés seleccionables en Ajustes y persistentes por usuario, con búsqueda bilingüe.
 - Catálogo local compartido por Workspace, nueve estudios, guías y las veinte herramientas D’evil/EDIE; adaptadores de presentación Qt/Tk.

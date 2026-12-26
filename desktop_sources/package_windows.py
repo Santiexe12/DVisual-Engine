@@ -80,7 +80,7 @@ def main():
         destination.mkdir(parents=True)
         (destination/'desktop_sources').mkdir()
         for n in ('setup.ps1','launch_setup.ps1'):shutil.copy2(scripts/n,destination/'desktop_sources'/n)
-        for n in ('DVisualStudio_payload.zip','DVisualStudio_Setup.exe'):shutil.copy2(staging/n,destination/n)
+        for n in ('DVisualStudio_payload.zip','DVisualEngine_Setup.exe'):shutil.copy2(staging/n,destination/n)
         (destination/'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(destination).as_posix()}\n' for p in sorted(destination.rglob('*')) if p.is_file()),encoding='utf8')
     print('Private package built. Test on Windows before distribution:',destination)
 

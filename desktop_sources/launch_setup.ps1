@@ -28,7 +28,7 @@ $script:dvMessages['Reparar']='Repair'
 $script:dvMessages['Añadir']='Add'
 $script:dvMessages['No']='No'
 $script:dvMessages['Error']='Error'
-$script:dvMessages["Bienvenido a D’Visual Studio"]="Welcome to D’Visual Studio"
+$script:dvMessages["Bienvenido a D’Visual Engine"]="Welcome to D’Visual Engine"
 $script:dvMessages['Configuración']='Configuration'
 $script:dvMessages['Color']='Color'
 $script:dvMessages['Carpeta']='Folder'
@@ -43,7 +43,7 @@ $script:dvMessages['Zoom']='Zoom'
 $script:dvMessages['Destino']='Destination'
 $script:dvMessages['Inventario']='Inventory'
 $script:dvMessages['publicación']='publication'
-$script:dvMessages["D’Visual Studio | Instalación"]="D’Visual Studio | Setup"
+$script:dvMessages["D’Visual Engine | Instalación"]="D’Visual Engine | Setup"
 $script:dvMessages['INSTALACIÓN']='INSTALLATION'
 $script:dvMessages['Nueve estudios para crear personajes, movimiento, voz y recursos para videojuegos.']='Nine studios for creating game characters, motion, voices and assets.'
 $script:dvMessages['Tu espacio de creación']='Your creative workspace'
@@ -54,21 +54,21 @@ $script:dvMessages['Elige los accesos y cómo quieres iniciar la aplicación.']=
 $script:dvMessages['Carpeta de instalación']='Installation folder'
 $script:dvMessages['Si la instalación está ocupada, se instalará en una carpeta nueva.']='If the installation is in use, a new folder will be used.'
 $script:dvMessages['Instalación nueva: se mantienen las versiones anteriores.']='New installation: previous versions are retained.'
-$script:dvMessages['Crear icono de DVisual Studio en el escritorio']='Create a DVisual Studio desktop shortcut'
+$script:dvMessages['Crear icono de DVisual Engine en el escritorio']='Create a DVisual Engine desktop shortcut'
 $script:dvMessages['Abre DVisual desde este icono, sin usar comandos.']='Open DVisual from this icon, without commands.'
 $script:dvMessages['Añadir al menú Inicio']='Add to Start menu'
 $script:dvMessages['La primera instalación descarga ~460 MB de bibliotecas verificadas. Necesitas Internet y 3 GB libres. No necesitas Python ni comandos.']='First installation downloads ~460 MB of verified libraries. Internet and 3 GB free are required. No system Python or commands needed.'
 $script:dvMessages['Python, Qt y bibliotecas incluidos. No se necesitan descargas de dependencias ni comandos.']='Python, Qt and libraries included. No dependency downloads or commands required.'
-$script:dvMessages["Instalando D’Visual Studio"]="Installing D’Visual Studio"
+$script:dvMessages["Instalando D’Visual Engine"]="Installing D’Visual Engine"
 $script:dvMessages['Espera mientras se verifican y preparan los archivos.']='Wait while files are verified and prepared.'
 $script:dvMessages['Preparando la instalación...']='Preparing installation...'
 $script:dvMessages['Verificando los requisitos del paquete.']='Checking package requirements.'
 $script:dvMessages['No cierres el instalador hasta que finalice. Si existe una instalación previa, se conservará un respaldo.']='Do not close setup until it finishes. An existing installation will be backed up.'
 $script:dvMessages['INSTALACIÓN COMPLETA']='INSTALLATION COMPLETE'
 $script:dvMessages['Todo listo.']='All set.'
-$script:dvMessages["D’Visual Studio está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio."]="D’Visual Studio is installed. When opened, you will find the welcome screen and studio guides."
+$script:dvMessages["D’Visual Engine está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio."]="D’Visual Engine is installed. When opened, you will find the welcome screen and studio guides."
 $script:dvMessages['Carpeta instalada']='Installed folder'
-$script:dvMessages["Abrir D’Visual Studio al finalizar"]="Open D’Visual Studio when finished"
+$script:dvMessages["Abrir D’Visual Engine al finalizar"]="Open D’Visual Engine when finished"
 $script:dvMessages['Ver carpeta']='View folder'
 $script:dvMessages['Ver registro']='View log'
 $script:dvMessages['Instalar']='Install'
@@ -122,8 +122,8 @@ $script:dvMessages['No se pudo extraer Python privado.']='Could not extract priv
 $script:dvMessages['Tiempo límite al preparar bibliotecas.']='Library preparation timed out.'
 $script:dvMessages['No se pudieron preparar las bibliotecas. Comprueba la conexión y consulta el registro.']='Could not prepare libraries. Check your connection and log.'
 $script:dvMessages['Tiempo límite al crear acceso directo de DVisual.']='DVisual shortcut creation timed out.'
-$script:dvMessages['No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Studio y reintenta.']='Could not acquire setup lock. Close other DVisual Studio installers and retry.'
-$script:dvMessages['Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Studio y sus estudios. Luego reintenta.']='A file or folder is in use or inaccessible. Close DVisual Studio and its studios, then retry.'
+$script:dvMessages['No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Engine y reintenta.']='Could not acquire setup lock. Close other DVisual Engine installers and retry.'
+$script:dvMessages['Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Engine y sus estudios. Luego reintenta.']='A file or folder is in use or inaccessible. Close DVisual Engine and its studios, then retry.'
 $script:dvMessages['Registro:']='Log:'
 $script:dvMessages['Falta desktop_sources/setup.ps1. Extrae el ZIP completo.']='desktop_sources/setup.ps1 is missing. Extract the complete ZIP.'
 $script:dvMessages['El script de instalacion no coincide con esta version. Extrae nuevamente el ZIP completo.']='The setup script does not match this version. Extract the complete ZIP again.'
@@ -131,7 +131,7 @@ $script:dvMessages['No se encuentra el motor interno de instalacion.']='The inte
 $script:dvMessages['No se encuentra la huella del payload.']='The payload fingerprint was not found.'
 $script:dvMessages['No se encuentra LOCALAPPDATA.']='LOCALAPPDATA was not found.'
 $script:dvMessages['El motor termino sin confirmar la instalacion.']='The engine ended without confirming installation.'
-$script:dvMessages['DVisual Studio Alpha 0.24 - instalacion compatible']='DVisual Studio Alpha 0.24 - compatible installation'
+$script:dvMessages['DVisual Engine Alpha 0.25 - instalacion compatible']='DVisual Engine Alpha 0.25 - compatible installation'
 $script:dvMessages['Si la carpeta esta ocupada, se usara otra carpeta.']='If the folder is in use, another folder will be used.'
 $script:dvMessages['Se conservan versiones, proyectos y entornos anteriores.']='Previous versions, projects and environments are retained.'
 $script:dvMessages['Instalar o reparar? [S/N]']='Install or repair? [Y/N]'
@@ -178,7 +178,7 @@ try {
     $bytes=[IO.File]::ReadAllBytes($sourcePath)
     $sha=[Security.Cryptography.SHA256]::Create()
     try{$actual=[BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}
-    if($actual -ne 'c7ae53e00659891bd4ae07744702298493a4a1e94e871e342a5c965cb66b9038'){throw (DV-Text 'El script de instalacion no coincide con esta version. Extrae nuevamente el ZIP completo.')}
+    if($actual -ne 'cbdc4d18b8438bdd351cd06f4f262dd11bc6a87c11f7accd7dfeb5020883f63f'){throw (DV-Text 'El script de instalacion no coincide con esta version. Extrae nuevamente el ZIP completo.')}
     $code=[Text.Encoding]::UTF8.GetString($bytes)
     $setupBlock=[ScriptBlock]::Create($code)
     $match=[regex]::Match($code,'(?ms)^\$workerCode=@''\r?\n(.*?)\r?\n''@\s*$')
@@ -195,9 +195,9 @@ try {
         if($expected.Length -ne 64){throw (DV-Text 'No se encuentra la huella del payload.')}
         if(!$env:LOCALAPPDATA){throw (DV-Text 'No se encuentra LOCALAPPDATA.')}
         $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-        $dest=Join-Path $parent 'Alpha_0.24'
-        $log=Join-Path $parent 'logs/setup-0.24.log'
-        Write-Host (DV-Text 'DVisual Studio Alpha 0.24 - instalacion compatible')
+        $dest=Join-Path $parent 'Alpha_0.25'
+        $log=Join-Path $parent 'logs/setup-0.25.log'
+        Write-Host (DV-Text 'DVisual Engine Alpha 0.25 - instalacion compatible')
         Write-Host ((DV-Text "Destino previsto: ")+$dest)
         Write-Host (DV-Text 'Si la carpeta esta ocupada, se usara otra carpeta.')
         Write-Host (DV-Text 'Se conservan versiones, proyectos y entornos anteriores.')

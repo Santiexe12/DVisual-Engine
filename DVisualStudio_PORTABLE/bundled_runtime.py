@@ -49,7 +49,7 @@ def repair(parent):
             try:subprocess.Popen(['/usr/bin/dvisual-studio','--repair'],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
             except OSError as exc:messagebox.showerror('Reparación',str(exc),parent=parent)
             return
-        messagebox.showinfo('Reparar DVisual','Reinstala el paquete .deb de DVisual Studio desde el gestor de aplicaciones. Tus proyectos y modelos se conservan. Puedes seleccionar el paquete local ahora.',parent=parent)
+        messagebox.showinfo('Reparar DVisual','Reinstala el paquete .deb de DVisual Engine desde el gestor de aplicaciones. Tus proyectos y modelos se conservan. Puedes seleccionar el paquete local ahora.',parent=parent)
         chosen=filedialog.askopenfilename(parent=parent,filetypes=[('Paquete DVisual (*.deb)','*.deb')])
         if not chosen:return
         p=Path(chosen)
@@ -61,15 +61,15 @@ def repair(parent):
     p=None
     try:
         candidate=Path(INSTALL_SOURCE.read_text(encoding='utf-8-sig').strip())
-        if candidate.name=='DVisualStudio_Setup.exe' and candidate.is_file() and (candidate.parent/'DVisualStudio_payload.zip').is_file():
+        if candidate.name=='DVisualEngine_Setup.exe' and candidate.is_file() and (candidate.parent/'DVisualStudio_payload.zip').is_file():
             p=candidate
     except (ValueError,OSError):pass
     if p is None:
-        messagebox.showinfo('Reparar DVisual','Selecciona DVisualStudio_Setup.exe de esta versión, junto a su paquete original. Tus proyectos se conservan.',parent=parent)
-        chosen=filedialog.askopenfilename(parent=parent,filetypes=[('Instalador DVisual','DVisualStudio_Setup.exe')])
+        messagebox.showinfo('Reparar DVisual','Selecciona DVisualEngine_Setup.exe de esta versión, junto a su paquete original. Tus proyectos se conservan.',parent=parent)
+        chosen=filedialog.askopenfilename(parent=parent,filetypes=[('Instalador DVisual','DVisualEngine_Setup.exe')])
         if not chosen:return
         p=Path(chosen)
-    if p.name!='DVisualStudio_Setup.exe' or not (p.parent/'DVisualStudio_payload.zip').is_file():
+    if p.name!='DVisualEngine_Setup.exe' or not (p.parent/'DVisualStudio_payload.zip').is_file():
         messagebox.showerror('Reparación','Falta el paquete original junto al instalador.',parent=parent)
         return
     try:

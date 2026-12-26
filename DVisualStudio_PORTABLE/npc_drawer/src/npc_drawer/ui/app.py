@@ -59,7 +59,7 @@ class Worker:
 class Editor:
     def __init__(self,root,home=None):
         self.root=root;self.look=StudioLook("npc",home);self.look.style(root);self.c=self.look.c
-        self.look.size(root,1366,768,900,540);root.title("D’Visual Studio — NPC Drawer")
+        self.look.size(root,1366,768,900,540);root.title("D’Visual Engine — NPC Drawer")
         self.s=None;self.sid=None;self.selected=set();self.active_route=None;self.node_ids=set();self.active_kind="routes";self.problems=[];self.reports=[];self.search_job=None;self.render_job=None;self.sim=None;self.play=False;self.sim_pending=False;self.sim_report=None
         self.cache=TileCache(64*1024**2);self.photo=None;self.mini_photo=None;self.mini_meta=None;self.mini_key=None;self.base_item=None;self.scale=1.;self.ox=0.;self.oy=0.;self.render_serial=0;self.rendered=None;self.gesture=None;self.points=[];self.portal_start=None;self.route_idx=[];self.overlay_items=[];self.zone_geoms={};self.page=0;self.node_page=0;self.schedule_page=0;self.filters={};self.sort_mode="name";self.fitted=False;self.last_size=None
         self.status=tk.StringVar(value="Importa un mapa o abre un proyecto .dvworld.");self.coords=tk.StringVar(value="—");self.tool=tk.StringVar(value=TOOLS[0]);self.query=tk.StringVar();self.tab=tk.StringVar(value="Rutas");self.surface=tk.StringVar();self.snap=tk.BooleanVar(value=True);self.snap_mode=tk.StringVar(value="Superficie");self.grid=tk.BooleanVar(value=True);self.heat=tk.BooleanVar(value=False);self.speed=tk.StringVar(value="1");self.seed=tk.StringVar(value="0");self.clock=tk.StringVar(value="0");self.mode=tk.StringVar(value="Borrador")
@@ -985,7 +985,7 @@ class Editor:
         self.worker.close();self.preview_worker.close();self.root.after_cancel(self.autosave_id);self.root.destroy()
 
 def main(argv=None):
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

@@ -17,7 +17,7 @@ def mb(n):return f'{n/1_000_000:,.1f} MB'
 
 class App:
     def __init__(self,root):
-        self.root=root;self.look=StudioLook('voice');self.look.style(root);self.look.size(root,1240,720,900,580);root.title("D’Visual Studio — Voice")
+        self.root=root;self.look=StudioLook('voice');self.look.style(root);self.look.size(root,1240,720,900,580);root.title("D’Visual Engine — Voice")
         self.project=Project();self.service=VoiceService();self.player=Player();self.q=queue.Queue(maxsize=160);self.wave_jobs=queue.Queue(maxsize=1);self.stop=threading.Event();self.busy=False;self.wave=[];self.audio_path=None;self.current=None;self.dirty=False;self.editor_dirty=False;self.closing=False;self.preview_path=None
         self.operation_started=None
         self.spinning=False
@@ -490,7 +490,7 @@ class App:
         self.closing=True;self.player.stop();self.service.close();self.project.close();self.root.destroy()
 
 def main():
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

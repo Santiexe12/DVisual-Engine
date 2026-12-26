@@ -11,7 +11,7 @@ TITLES={'deep_ocean':'Deep Ocean','graphite':'Graphite','nebula':'Nebula','light
 class Editor:
     def __init__(self,app):
         self.app=app;self.store=app.store;self.draft=copy.deepcopy(self.store.state['layout']);self.theme=self.store.state['theme'];self.styles={};self.selected=STUDIOS[0];self.drag=None;self.photos=[]
-        self.win=tk.Toplevel(app.root);self.win.title('DVisual Studio · Personalizar interfaz');self.win.geometry('950x690');self.win.minsize(760,550);self.win.transient(app.root);self.win.protocol('WM_DELETE_WINDOW',self.cancel)
+        self.win=tk.Toplevel(app.root);self.win.title('DVisual Engine · Personalizar interfaz');self.win.geometry('950x690');self.win.minsize(760,550);self.win.transient(app.root);self.win.protocol('WM_DELETE_WINDOW',self.cancel)
         self.build()
     def build(self):
         w=self.win;c=THEMES[self.theme];w.configure(bg=c['bg']);self.c=c

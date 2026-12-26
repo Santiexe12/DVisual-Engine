@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-title DVisual Studio - Facial F2
+title DVisual Engine - Facial F2
 cd /d "%~dp0"
 set "VENV=%LOCALAPPDATA%\mocap-core\venv"
 set "PY=%VENV%\Scripts\python.exe"

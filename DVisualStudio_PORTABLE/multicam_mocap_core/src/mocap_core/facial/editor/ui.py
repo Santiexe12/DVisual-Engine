@@ -22,7 +22,7 @@ class App:
     def __init__(self,root,blender=""):
         self.root=root;self.session=Session(blender);self.jobs=Jobs();self.snap=None;self.video=None;self.player=AudioPlayer()
         self.t=0.;self.playing=False;self.clock=0.;self.closing=False;self.monitor_image=None;self.video_requested=None
-        self.root.title("DVisual Studio — Facial | Alpha 0.5 · F2");LOOK.size(root,1320,850,1000,700);root.configure(bg=BG)
+        self.root.title("DVisual Engine — Facial | Alpha 0.5 · F2");LOOK.size(root,1320,850,1000,700);root.configure(bg=BG)
         style=ttk.Style(root);style.theme_use("clam")
         style.configure(".",background=PANEL,foreground=TEXT,fieldbackground=BG,font=LOOK.font(10))
         style.configure("TFrame",background=PANEL);style.configure("TLabel",background=PANEL,foreground=TEXT)
@@ -405,7 +405,7 @@ class App:
         self.viewport.close();self.session.close();self.root.destroy()
 
 def main(argv=None):
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

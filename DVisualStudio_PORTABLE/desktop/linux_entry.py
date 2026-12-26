@@ -12,7 +12,7 @@ def main():
     assert sys.platform.startswith("linux")
     from bundled_runtime import active,python
     if not active() or Path(sys.executable).resolve()!=python().resolve():
-        raise RuntimeError("Entorno privado Linux no encontrado. Reinstala DVisual Studio.")
+        raise RuntimeError("Entorno privado Linux no encontrado. Reinstala DVisual Engine.")
     if sys.argv[1:2]==["--check"]:
         sys.argv=[str(ROOT/"release_check.py"),*sys.argv[2:]]
         runpy.run_path(sys.argv[0],run_name="__main__")

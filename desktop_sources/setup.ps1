@@ -1,4 +1,4 @@
-# D'Visual Studio — graphical installer, Windows PowerShell 5.1 / WinForms.
+# D'Visual Engine — graphical installer, Windows PowerShell 5.1 / WinForms.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -7,9 +7,9 @@ $root=(Get-Location).Path
 $payload=Join-Path $root 'DVisualStudio_payload.zip'
 $expected='fd8d8c45f9c3637d8a308db168af84172c3171137e80dbc9a301a03a8f9e57ee'
 $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-$dest=Join-Path $parent 'Alpha_0.24'
+$dest=Join-Path $parent 'Alpha_0.25'
 $logDir=Join-Path $parent 'logs'
-$log=Join-Path $logDir 'setup-0.24.log'
+$log=Join-Path $logDir 'setup-0.25.log'
 
 # All filesystem work runs in a separate runspace. UI receives only progress events.
 $workerCode=@'
@@ -152,8 +152,8 @@ try{
   }finally{$proc.Dispose()}
  }else{Record 'Prueba de arranque nativa no ejecutada: entorno de prueba no Windows.'}
  $phase='preparación del reemplazo';Record ('Fase: '+$phase)
- Report 80 "Instalando D’Visual Studio" 'Conservando los proyectos y la configuración del usuario.'
- Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.24'
+ Report 80 "Instalando D’Visual Engine" 'Conservando los proyectos y la configuración del usuario.'
+ Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.25'
  # A deterministic version directory allows a previously completed alternate
  # installation to be reused even while the older directory is still locked.
  $alternate=Join-Path $parent ((Split-Path -Leaf $originalDest)+'_'+$expected.Substring(0,12))
@@ -163,7 +163,7 @@ try{
  }
  if(!$reuse -and (Test-Path -LiteralPath $dest)){
   $phase='respaldo de instalación existente';Record ('Fase: '+$phase)
-  $candidate=Join-Path $parent ('respaldo-0.24-'+[guid]::NewGuid().ToString())
+  $candidate=Join-Path $parent ('respaldo-0.25-'+[guid]::NewGuid().ToString())
   try{
    Move-InstallDirectory $dest $candidate
    $backup=$candidate
@@ -194,7 +194,7 @@ try{
  }
  # Keep a pointer to the original installer for graphical repair, not another copy of the payload.
  try{
-  $origin=Join-Path (Split-Path -Parent $payload) 'DVisualStudio_Setup.exe'
+  $origin=Join-Path (Split-Path -Parent $payload) 'DVisualEngine_Setup.exe'
   if(Test-Path -LiteralPath $origin){Set-Content -LiteralPath (Join-Path $dest '.install-source') -Value $origin -Encoding UTF8}
  }catch{Record ('No se pudo guardar origen: '+$_.Exception.Message)}
  $phase='accesos directos';Record ('Fase: '+$phase)
@@ -205,7 +205,7 @@ try{
   if($menu){$folders+=([Environment]::GetFolderPath('Programs'))}
   foreach($folder in $folders){
    if($folder){
-    $linkPath=Join-Path $folder 'DVisual Studio.lnk'
+    $linkPath=Join-Path $folder "D’Visual Engine.lnk"
     $identity=New-Object Diagnostics.ProcessStartInfo
     $identity.FileName=Join-Path $dest 'runtime/python.exe'
     $identity.Arguments='-I -X utf8 -B "'+(Join-Path $dest 'desktop/win_identity.py')+'" --shortcut "'+$linkPath+'" --root "'+$dest+'"'
@@ -237,10 +237,10 @@ try{
  $retryable=$false
  $message=$original
  if($phase -eq 'bloqueo del instalador' -and $code -in @(5,11,13,32,33)){
-  $message='No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Studio y reintenta.'
+  $message='No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Engine y reintenta.'
   $retryable=$true
  }elseif($code -in @(5,11,13,32,33)){
-  $message='Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Studio y sus estudios. Luego reintenta.'
+  $message='Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Engine y sus estudios. Luego reintenta.'
   $retryable=$true
  }
  if($rollbackError){
@@ -278,7 +278,7 @@ $script:dvMessages['Reparar']='Repair'
 $script:dvMessages['Añadir']='Add'
 $script:dvMessages['No']='No'
 $script:dvMessages['Error']='Error'
-$script:dvMessages["Bienvenido a D’Visual Studio"]="Welcome to D’Visual Studio"
+$script:dvMessages["Bienvenido a D’Visual Engine"]="Welcome to D’Visual Engine"
 $script:dvMessages['Configuración']='Configuration'
 $script:dvMessages['Color']='Color'
 $script:dvMessages['Carpeta']='Folder'
@@ -293,7 +293,7 @@ $script:dvMessages['Zoom']='Zoom'
 $script:dvMessages['Destino']='Destination'
 $script:dvMessages['Inventario']='Inventory'
 $script:dvMessages['publicación']='publication'
-$script:dvMessages["D’Visual Studio | Instalación"]="D’Visual Studio | Setup"
+$script:dvMessages["D’Visual Engine | Instalación"]="D’Visual Engine | Setup"
 $script:dvMessages['INSTALACIÓN']='INSTALLATION'
 $script:dvMessages['Nueve estudios para crear personajes, movimiento, voz y recursos para videojuegos.']='Nine studios for creating game characters, motion, voices and assets.'
 $script:dvMessages['Tu espacio de creación']='Your creative workspace'
@@ -304,21 +304,21 @@ $script:dvMessages['Elige los accesos y cómo quieres iniciar la aplicación.']=
 $script:dvMessages['Carpeta de instalación']='Installation folder'
 $script:dvMessages['Si la instalación está ocupada, se instalará en una carpeta nueva.']='If the installation is in use, a new folder will be used.'
 $script:dvMessages['Instalación nueva: se mantienen las versiones anteriores.']='New installation: previous versions are retained.'
-$script:dvMessages['Crear icono de DVisual Studio en el escritorio']='Create a DVisual Studio desktop shortcut'
+$script:dvMessages['Crear icono de DVisual Engine en el escritorio']='Create a DVisual Engine desktop shortcut'
 $script:dvMessages['Abre DVisual desde este icono, sin usar comandos.']='Open DVisual from this icon, without commands.'
 $script:dvMessages['Añadir al menú Inicio']='Add to Start menu'
 $script:dvMessages['La primera instalación descarga ~460 MB de bibliotecas verificadas. Necesitas Internet y 3 GB libres. No necesitas Python ni comandos.']='First installation downloads ~460 MB of verified libraries. Internet and 3 GB free are required. No system Python or commands needed.'
 $script:dvMessages['Python, Qt y bibliotecas incluidos. No se necesitan descargas de dependencias ni comandos.']='Python, Qt and libraries included. No dependency downloads or commands required.'
-$script:dvMessages["Instalando D’Visual Studio"]="Installing D’Visual Studio"
+$script:dvMessages["Instalando D’Visual Engine"]="Installing D’Visual Engine"
 $script:dvMessages['Espera mientras se verifican y preparan los archivos.']='Wait while files are verified and prepared.'
 $script:dvMessages['Preparando la instalación...']='Preparing installation...'
 $script:dvMessages['Verificando los requisitos del paquete.']='Checking package requirements.'
 $script:dvMessages['No cierres el instalador hasta que finalice. Si existe una instalación previa, se conservará un respaldo.']='Do not close setup until it finishes. An existing installation will be backed up.'
 $script:dvMessages['INSTALACIÓN COMPLETA']='INSTALLATION COMPLETE'
 $script:dvMessages['Todo listo.']='All set.'
-$script:dvMessages["D’Visual Studio está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio."]="D’Visual Studio is installed. When opened, you will find the welcome screen and studio guides."
+$script:dvMessages["D’Visual Engine está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio."]="D’Visual Engine is installed. When opened, you will find the welcome screen and studio guides."
 $script:dvMessages['Carpeta instalada']='Installed folder'
-$script:dvMessages["Abrir D’Visual Studio al finalizar"]="Open D’Visual Studio when finished"
+$script:dvMessages["Abrir D’Visual Engine al finalizar"]="Open D’Visual Engine when finished"
 $script:dvMessages['Ver carpeta']='View folder'
 $script:dvMessages['Ver registro']='View log'
 $script:dvMessages['Instalar']='Install'
@@ -372,8 +372,8 @@ $script:dvMessages['No se pudo extraer Python privado.']='Could not extract priv
 $script:dvMessages['Tiempo límite al preparar bibliotecas.']='Library preparation timed out.'
 $script:dvMessages['No se pudieron preparar las bibliotecas. Comprueba la conexión y consulta el registro.']='Could not prepare libraries. Check your connection and log.'
 $script:dvMessages['Tiempo límite al crear acceso directo de DVisual.']='DVisual shortcut creation timed out.'
-$script:dvMessages['No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Studio y reintenta.']='Could not acquire setup lock. Close other DVisual Studio installers and retry.'
-$script:dvMessages['Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Studio y sus estudios. Luego reintenta.']='A file or folder is in use or inaccessible. Close DVisual Studio and its studios, then retry.'
+$script:dvMessages['No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Engine y reintenta.']='Could not acquire setup lock. Close other DVisual Engine installers and retry.'
+$script:dvMessages['Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Engine y sus estudios. Luego reintenta.']='A file or folder is in use or inaccessible. Close DVisual Engine and its studios, then retry.'
 $script:dvMessages['Registro:']='Log:'
 $script:dvMessages['Comprobando las bibliotecas incluidas.']='Checking included libraries.'
 $script:dvMessages['La reparación terminó correctamente. Se conservó la instalación anterior como respaldo.']='Repair completed successfully. The previous installation was retained as a backup.'
@@ -415,7 +415,7 @@ function Save-DVLanguage([string]$value){
 
 # Choose language before creating the four-page wizard. Cancel does not prepare files.
 $languageForm=[Windows.Forms.Form]::new()
-$languageForm.Text='DVisual Studio — Idioma / Language'
+$languageForm.Text='DVisual Engine — Idioma / Language'
 $languageForm.ClientSize=[Drawing.Size]::new(340,150)
 $languageForm.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
 $languageForm.FormBorderStyle=[Windows.Forms.FormBorderStyle]::FixedDialog
@@ -457,7 +457,7 @@ function Check-Ui($parentUi,[string]$text,[int]$x,[int]$y,[bool]$checked){
  $c=[Windows.Forms.CheckBox]::new();$c.Text=(DV-Text $text);$c.Location=[Drawing.Point]::new($x,$y);$c.Size=[Drawing.Size]::new(480,32);$c.Font=Font-Ui 10;$c.ForeColor=$ink;$c.Checked=$checked;$parentUi.Controls.Add($c);$c
 }
 $form=[Windows.Forms.Form]::new()
-$form.Text=(DV-Text "D’Visual Studio | Instalación");$form.ClientSize=[Drawing.Size]::new(850,542);$form.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
+$form.Text=(DV-Text "D’Visual Engine | Instalación");$form.ClientSize=[Drawing.Size]::new(850,542);$form.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
 $form.FormBorderStyle=[Windows.Forms.FormBorderStyle]::FixedDialog;$form.MaximizeBox=$false;$form.MinimizeBox=$true;$form.BackColor=$white
 $form.Font=Font-Ui 10;$form.AutoScaleMode=[Windows.Forms.AutoScaleMode]::Dpi;$form.AutoScaleDimensions=[Drawing.SizeF]::new(96,96)
 $brandDir=Join-Path $root 'desktop_sources\branding'
@@ -469,7 +469,7 @@ if(Test-Path -LiteralPath $logo){
  try{$pic=[Windows.Forms.PictureBox]::new();$pic.Location=[Drawing.Point]::new(26,28);$pic.Size=[Drawing.Size]::new(52,52);$pic.SizeMode=[Windows.Forms.PictureBoxSizeMode]::Zoom;$pic.Image=[Drawing.Image]::FromFile($logo);$sidebar.Controls.Add($pic)}catch{}
 }
 $null=Label-Ui $sidebar "D’VISUAL" 88 30 140 26 16 $white $true
-$null=Label-Ui $sidebar 'STUDIO' 90 57 140 22 10 $navMuted
+$null=Label-Ui $sidebar 'ENGINE' 90 57 140 22 10 $navMuted
 $null=Panel-Ui $sidebar 26 110 184 1 (Color '#29364B')
 $stepNames=@('Bienvenida','Configuración','Instalación','Finalización')
 $stepRows=@();$stepNums=@();$stepLabels=@()
@@ -479,7 +479,7 @@ for($i=0;$i -lt 4;$i++){
  $lab=Label-Ui $row $stepNames[$i] 46 10 150 30 11 $navMuted $true
  $stepRows+=,$row;$stepNums+=,$num;$stepLabels+=,$lab
 }
-$null=Label-Ui $sidebar 'Alpha 0.24' 27 474 190 23 12 $white $true
+$null=Label-Ui $sidebar 'Alpha 0.25' 27 474 190 23 12 $white $true
 $null=Label-Ui $sidebar 'HUD · Windows x64' 27 500 196 24 9 $navMuted
 
 $content=Panel-Ui $form 236 0 614 468 $white
@@ -494,7 +494,7 @@ for($i=0;$i -lt 4;$i++){$p=Panel-Ui $content 0 0 614 468 $white;$p.Visible=$fals
 # Welcome
 $p=$pages[0]
 $null=Label-Ui $p 'INSTALACIÓN' 30 26 550 22 9 $blue $true
-$null=Label-Ui $p "Bienvenido a D’Visual Studio" 28 54 566 49 23 $ink $true
+$null=Label-Ui $p "Bienvenido a D’Visual Engine" 28 54 566 49 23 $ink $true
 $null=Label-Ui $p 'Nueve estudios para crear personajes, movimiento, voz y recursos para videojuegos.' 30 109 550 50 11 $muted
 $card=Panel-Ui $p 30 174 554 164 $light
 $null=Label-Ui $card 'Tu espacio de creación' 18 13 514 30 13 $ink $true
@@ -511,7 +511,7 @@ $pathBox=[Windows.Forms.TextBox]::new();$pathBox.Location=[Drawing.Point]::new(3
 $existing=Test-Path -LiteralPath $dest
 $mode=if($existing){'Si la instalación está ocupada, se instalará en una carpeta nueva.'}else{'Instalación nueva: se mantienen las versiones anteriores.'}
 $null=Label-Ui $p $mode 30 196 554 30 10 $muted
-$optDesktop=Check-Ui $p 'Crear icono de DVisual Studio en el escritorio' 90 232 $true
+$optDesktop=Check-Ui $p 'Crear icono de DVisual Engine en el escritorio' 90 232 $true
 if(Test-Path -LiteralPath $logo){
  try{$shortcutPreview=[Windows.Forms.PictureBox]::new();$shortcutPreview.Location=[Drawing.Point]::new(35,236);$shortcutPreview.Size=[Drawing.Size]::new(42,42);$shortcutPreview.SizeMode=[Windows.Forms.PictureBoxSizeMode]::Zoom;$shortcutPreview.Image=[Drawing.Image]::FromFile($logo);$p.Controls.Add($shortcutPreview)}catch{}
 }
@@ -520,7 +520,7 @@ $optMenu=Check-Ui $p 'Añadir al menú Inicio' 30 299 $true
 $null=Label-Ui $p 'Python, Qt y bibliotecas incluidos. No se necesitan descargas de dependencias ni comandos.' 30 345 554 60 10 $muted
 # Progress
 $p=$pages[2]
-$null=Label-Ui $p "Instalando D’Visual Studio" 29 32 560 45 22 $ink $true
+$null=Label-Ui $p "Instalando D’Visual Engine" 29 32 560 45 22 $ink $true
 $null=Label-Ui $p 'Espera mientras se verifican y preparan los archivos.' 30 85 550 40 10 $muted
 $progressCard=Panel-Ui $p 30 148 554 159 $light
 $status=Label-Ui $progressCard 'Preparando la instalación...' 18 17 470 31 14 $ink $true
@@ -534,11 +534,11 @@ $null=Label-Ui $p 'No cierres el instalador hasta que finalice. Si existe una in
 $p=$pages[3]
 $finishTag=Label-Ui $p 'INSTALACIÓN COMPLETA' 30 27 550 24 9 (Color '#177653') $true
 $finishTitle=Label-Ui $p 'Todo listo.' 29 56 560 55 25 $ink $true
-$finishText=Label-Ui $p "D’Visual Studio está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio." 30 118 550 82 11 $muted
+$finishText=Label-Ui $p "D’Visual Engine está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio." 30 118 550 82 11 $muted
 $finishCard=Panel-Ui $p 30 218 554 96 $light
 $null=Label-Ui $finishCard 'Carpeta instalada' 15 10 520 26 11 $ink $true
 $loc=Label-Ui $finishCard $dest 15 41 522 47 9 $muted
-$optLaunch=Check-Ui $p "Abrir D’Visual Studio al finalizar" 30 328 $true
+$optLaunch=Check-Ui $p "Abrir D’Visual Engine al finalizar" 30 328 $true
 $btnFolder=Button-Ui $p 'Ver carpeta' 30 382 145
 $btnLog=Button-Ui $p 'Ver registro' 186 382 145
 
@@ -615,7 +615,7 @@ $timer.Add_Tick({
 $btnBack.Add_Click({if(!$script:busy){Show-Page 0}})
 $btnCancel.Add_Click({if(!$script:busy){$form.Close()}})
 $btnFolder.Add_Click({if(Test-Path -LiteralPath $script:installedDest){Invoke-Item -LiteralPath $script:installedDest}})
-$btnLog.Add_Click({if(Test-Path -LiteralPath $log){Start-Process notepad.exe -ArgumentList ('"'+$log+'"')}else{[void][Windows.Forms.MessageBox]::Show($form,(DV-Text 'No hay registro todavía.'),'DVisual Studio')}})
+$btnLog.Add_Click({if(Test-Path -LiteralPath $log){Start-Process notepad.exe -ArgumentList ('"'+$log+'"')}else{[void][Windows.Forms.MessageBox]::Show($form,(DV-Text 'No hay registro todavía.'),'DVisual Engine')}})
 $btnNext.Add_Click({
  switch($script:pageIndex){
   0{Show-Page 1}
@@ -624,7 +624,7 @@ $btnNext.Add_Click({
    if($script:failed -and $script:retryable){Start-Install;return}
    if(!$script:failed -and $optLaunch.Checked){
     $target='DVisualStudio.exe'
-    try{Start-Process -FilePath (Join-Path $script:installedDest $target) -WorkingDirectory $script:installedDest}catch{[void][Windows.Forms.MessageBox]::Show($form,(DV-Text $_.Exception.Message),'DVisual Studio')}
+    try{Start-Process -FilePath (Join-Path $script:installedDest $target) -WorkingDirectory $script:installedDest}catch{[void][Windows.Forms.MessageBox]::Show($form,(DV-Text $_.Exception.Message),'DVisual Engine')}
    }
    $form.Close()
   }

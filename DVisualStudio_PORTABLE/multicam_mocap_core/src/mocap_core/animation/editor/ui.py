@@ -143,7 +143,7 @@ class Editor:
         self.state=None;self.pending_callback=None;self.closing=False;self.closed=False;self.blender=""
         self.edit_buttons=[];self.project_buttons=[];self.clip_buttons=[];self._fill_library=False;self._suppress_select=False
         self.job_title="";self.force_fit=False
-        self.w.title("D’Visual Studio · Animation");LOOK.size(self.w,1340,820,1160,700)
+        self.w.title("D’Visual Engine · Animation");LOOK.size(self.w,1340,820,1160,700)
         style_window(window);LOOK.style(window)
         self.v={k:tk.StringVar(master=window,value=v) for k,v in {
             "project":"Sin proyecto","status":"Crea o abre un proyecto de animación.","time":"00:00.000  ·  0 f",
@@ -810,7 +810,7 @@ class Editor:
 
 
 def main(argv=None):
-    # Optional when this core is distributed independently of DVisual Studio.
+    # Optional when this core is distributed independently of DVisual Engine.
     from pathlib import Path as _LocalePath
     import sys as _locale_sys
     _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)

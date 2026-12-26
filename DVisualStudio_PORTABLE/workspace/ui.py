@@ -35,7 +35,7 @@ class Workspace:
         self.root=root;self.controller=controller;self.store=store or Store(HOME/"workspace.json")
         self.music=Music(self.store.assets);self.music.configure(self.store.state["layout"]["music"]);self.resume_music=False;self.editor=None;self.board=None;self.redraw_job=None;self.redraw_reset=False;self.closing=False
         self.page="home";self.category="all";self.settings_win=None;self.query=tk.StringVar();self.buttons=[];self.nav={};self.columns=2;self.last_active=object()
-        self.root.title("D’Visual Studio — Workspace | Alpha 0.24 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title("D’Visual Engine — Workspace | Alpha 0.25 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.root.geometry(f"{min(1320,max(840,root.winfo_screenwidth()-60))}x{min(850,max(590,root.winfo_screenheight()-100))}")
         self.root.minsize(820,590)
         self.root.protocol("WM_DELETE_WINDOW",self.close)
@@ -122,7 +122,7 @@ class Workspace:
         if self.logo:tk.Label(brand,image=self.logo,bg=c["sidebar"],bd=0).pack(side="left",padx=(0,8))
         name=tk.Frame(brand,bg=c["sidebar"]);name.pack(side="left")
         self.label(name,"D’VISUAL",14,bold=True,bg=c["sidebar"]).pack(anchor="w")
-        self.label(name,"Studio",10,color=c["muted"],bg=c["sidebar"]).pack(anchor="w")
+        self.label(name,"Engine",10,color=c["muted"],bg=c["sidebar"]).pack(anchor="w")
         self.nav={}
         for key,title in [("home","Inicio"),("studios","Estudios"),("projects","Proyectos")]:
             b=self.button(side,title,lambda k=key:self.navigate(k),anchor="w",bg=c["sidebar"]);b.configure(pady=4,padx=10);b.pack(fill="x",padx=8,pady=1);self.nav[key]=b
@@ -136,7 +136,7 @@ class Workspace:
         tk.Frame(bottom,bg=c["border"],height=1).pack(fill="x",pady=(0,5))
         self.status=self.label(bottom,"",9,color=c["green"],bg=c["sidebar"],anchor="w",wraplength=side_width-26,justify="left");self.status.pack(fill="x",padx=5,pady=(2,4))
         self.diag=self.button(bottom,"Diagnóstico",self.diagnostics,bg=c["sidebar"],anchor="w");self.diag.configure(pady=4,padx=7);self.diag.pack(fill="x")
-        self.label(bottom,"Alpha 0.24 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
+        self.label(bottom,"Alpha 0.25 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
         tk.Frame(side,bg=c["border"],height=1).pack(fill="x",padx=12,pady=(8,6))
         self.label(side,"ACCESO A ESTUDIOS",8,color=c["muted"],bold=True,bg=c["sidebar"]).pack(anchor="w",padx=13,pady=(0,3))
         studio_area=tk.Frame(side,bg=c["sidebar"]);studio_area.pack(fill="both",expand=True)
@@ -283,7 +283,7 @@ class Workspace:
             from qtui.bridge import refresh_locale
             refresh_locale()
         window.destroy();self.settings_win=None
-        self.root.title("D’Visual Studio — Workspace | Alpha 0.24 · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title("D’Visual Engine — Workspace | Alpha 0.25 · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.render_shell()
         self.open_settings()
 

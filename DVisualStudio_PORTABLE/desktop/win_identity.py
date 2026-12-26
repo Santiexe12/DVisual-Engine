@@ -13,7 +13,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_ID = "DVisualStudio.Desktop"
-APP_NAME = "D’Visual Studio"
+APP_NAME = "D’Visual Engine"
 DISPLAY_STRING_ID = 101
 HRESULT = c.c_int32
 DWORD = c.c_uint32

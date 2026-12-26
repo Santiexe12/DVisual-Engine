@@ -7,5 +7,5 @@ try {
 } catch {
   $message=$_.Exception.Message
  if(Get-Command Format-DVisualError -ErrorAction SilentlyContinue){$message=Format-DVisualError $message}
- [void][Windows.Forms.MessageBox]::Show($message,'DVisual Studio')
+ [void][Windows.Forms.MessageBox]::Show($message,'DVisual Engine')
 }

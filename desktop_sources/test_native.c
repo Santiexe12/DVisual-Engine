@@ -50,7 +50,7 @@ static API int closehandle(void *handle){
     assert((uintptr_t)handle==0x101||(uintptr_t)handle==0x102);closed++;return 1;
 }
 static API int msg(void*a,str content,str title,uint32_t flags){
-    assert(!a&&length(content)&&same(title,u"DVisual Studio")&&flags==16);
+    assert(!a&&length(content)&&same(title,u"DVisual Engine")&&flags==16);
     message++;return 1;
 }
 static API void finish(int code){exit_code=code;longjmp(done,1);}
@@ -82,8 +82,8 @@ int main(int argc,char **argv){
             uint64_t *ilt=(uint64_t*)(image+u32(descriptor)),*iat=(uint64_t*)(image+u32(descriptor+16));
             for(;*ilt;ilt++,iat++)*iat=(uintptr_t)resolve((char*)image+*ilt+2);
         }
-        exe=scenario==6?u"C:\\DVisualStudio_Setup.exe":u"C:\\Users\\José\\DVisual Studio\\DVisualStudio_Setup.exe";
-        cwd=scenario==6?u"C:\\":u"C:\\Users\\José\\DVisual Studio\\";
+        exe=scenario==6?u"C:\\DVisualEngine_Setup.exe":u"C:\\Users\\José\\DVisual Engine\\DVisualEngine_Setup.exe";
+        cwd=scenario==6?u"C:\\":u"C:\\Users\\José\\DVisual Engine\\";
         calls=message=closed=0;
         if(!setjmp(done)){
             void (API *entry)(void)=(void*)(image+u32(opt+16));entry();abort();

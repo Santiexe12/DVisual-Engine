@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Alpha 0.24 focused checks. Run once with --qt on a host with packaged Qt."""
+"""Alpha 0.25 focused checks. Run once with --qt on a host with packaged Qt."""
 from __future__ import annotations
 import hashlib
 import json
@@ -113,7 +113,7 @@ class Internationalization(unittest.TestCase):
             self.assertIn("Get-FileHash",text)
         linux=(source/"linux/online_start.sh").read_text()
         self.assertIn("DV_LANGUAGE",linux);self.assertIn("sha256sum --quiet -c APP_SHA256.txt",linux)
-        self.assertIn("0.24-$hash",linux)
+        self.assertIn("0.25-$hash",linux)
 
 @unittest.skipUnless(QT,"Requires Qt (--qt); test uses offscreen Qt")
 class QtLanguage(unittest.TestCase):
@@ -141,6 +141,8 @@ class QtLanguage(unittest.TestCase):
                 self.assertEqual(combo.q.currentText(),"All")
                 combo.destroy()
                 app=Workspace(root,Controller(),Store(Path(directory)/"workspace.json"))
+                self.assertIn("D’Visual Engine",root.q.windowTitle())
+                self.assertIn("0.25",root.q.windowTitle())
                 # Existing user: finish/close tutorial before changing locale.
                 for child in root.winfo_children():
                     if isinstance(child,tk.Toplevel):child.destroy()
@@ -149,7 +151,11 @@ class QtLanguage(unittest.TestCase):
                 app.change_language("es",app.settings_win)
                 self.assertEqual(app.settings_win.q.windowTitle(),"Ajustes de DVisual")
                 self.assertEqual(loc.preference_path().read_text().strip(),"es")
-                self.assertIn("0.24",root.q.windowTitle())
+                self.assertIn("D’Visual Engine",root.q.windowTitle())
+                self.assertIn("0.25",root.q.windowTitle())
+                self.assertEqual(bridge.app().applicationDisplayName(),"D’Visual Engine")
+                if sys.platform.startswith("linux"):
+                    self.assertEqual(bridge.app().applicationName(),"io.dvisual.Studio")
             finally:
                 root.destroy()
                 bridge.app().processEvents()

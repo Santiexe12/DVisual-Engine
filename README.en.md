@@ -1,7 +1,9 @@
-# D’Visual Studio
+# D’Visual Engine
 A modular local desktop toolkit for independent game developers.
 
-Alpha 0.24 · GPL-3.0-or-later · Windows x64 / Linux x64 · [Español](README.md)
+Alpha 0.25 · GPL-3.0-or-later · Windows x64 / Linux x64 · [Español](README.md)
+
+Formerly D’Visual Studio, now D’Visual Engine since Alpha 0.25. This is a toolkit, not a game runtime engine. [Upgrade and history](docs/REBRAND_025.md).
 
 Nine integrated studios: Character, Motion, Animation, Facial, Optimization, Asset, Folder Optimizer, NPC Drawer and Voice. Includes auxiliary D’evil/EDIE utilities, without Zombodia game assets.
 

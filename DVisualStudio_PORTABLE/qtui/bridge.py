@@ -36,8 +36,8 @@ def app():
             from desktop.win_identity import safe_process_identity
             safe_process_identity()
         APP=W.QApplication.instance() or W.QApplication(sys.argv[:1])
-        APP.setApplicationName("io.dvisual.Studio" if sys.platform.startswith("linux") else "D’Visual Studio")
-        APP.setApplicationDisplayName("D’Visual Studio")
+        APP.setApplicationName("io.dvisual.Studio" if sys.platform.startswith("linux") else "D’Visual Engine")
+        APP.setApplicationDisplayName("D’Visual Engine")
         if sys.platform.startswith("linux"):
             APP.setDesktopFileName("io.dvisual.Studio")
         logo=Path(__file__).resolve().parents[1]/"desktop/DVisual.ico"
