@@ -1,10 +1,11 @@
 # Desarrollo y verificación
-Esta distribución local contiene código y el instalador. Usa los recursos locales íntegros y autorizados. Mantén una rama privada hasta resolver licencias.
+Un solo árbol DVisualStudio_PORTABLE para Windows y Linux. Mantener contratos de estudio, aislamiento de motores y formatos. El árbol propio se publica bajo GPL-3.0-or-later; componentes de terceros mantienen sus licencias. No añadir activos privados o bibliotecas empaquetadas sin revisión.
 
-- Usar la arquitectura Windows x64 y runtime fijado en BUNDLE 0.22.3. Para desarrollo usar entorno aislado, no cambiar Python global ni mezclar paquetes históricos con los fijados para standalone.
-- Revisa `desktop_sources/README_SETUP.md`, `build_setup.py`, `make_exe.py`, `setup.ps1`, scripts de validación y `DVisualStudio_PORTABLE/release_check.py` del árbol real. Ejecutar la secuencia de build descrita por esas fuentes, no asumir que el kit trae compilador/archivos requeridos. Registrar toolchain, comandos, versiones y fuentes exactas.
-- Mantener fixtures autorizados, no subir datasets privados. Pruebas por núcleo, GUI/Qt/Tk, estudio, contratos de proyecto, recuperación y exportaciones. Para pruebas con cámaras, Blender/Godot y Windows real registrar lo omitido y causa.
-- Mantener seguridad de staging: no modificar proyectos reales, directorios de instalación anteriores ni registro/anclajes sin consentimiento. Probar cambios en perfiles aislados.
-- Revisar regresiones de los nueve estudios y licencias cuando se cambien locks. Documentar los resultados en un informe de release; no atribuir pruebas históricas al candidato nuevo.
+## Build de los instaladores en línea (desarrolladores)
+- Windows x64: Python 3.11+ de desarrollo, GNU as/objcopy/nm en Linux x64 y PowerShell para comprobar sintaxis. `python desktop_sources/package_online_windows.py SALIDA.zip`. Compila los lanzadores propios y verifica las capas de script, crea payload y cadena de SHA-256. No necesita un runtime Windows para construir; sí Windows real para ensayar la instalación.
+- Linux x64: Python 3.11+, GCC y dpkg-deb. `python desktop_sources/package_online_linux.py STAGING SALIDA.deb` (rutas nuevas). No incluye Python ni bibliotecas de terceros. El launcher ELF se compila desde desktop_sources/linux/launcher.c y el instalador gráfico obtiene el runtime de los proveedores.
+- Núcleo común de preparación: DVisualStudio_PORTABLE/desktop/runtime_prepare.py; locks de plataforma desktop/online-windows.json y online-linux.json. Probar descargas, hashes, reintentos, fallo/rollback, arranque y los estudios. No editar hashes para aceptar versiones no verificadas. Los proveedores pueden retirar una build; ese caso debe fallar de forma segura y requiere nuevo lock/release.
+- Los antiguos package_windows.py y package_linux.py se conservan para mantenimiento/entornos privados. Requieren inputs históricos y no son el mecanismo de distribución pública; no se les ha autorizado redistribuir el runtime offline. No usar la versión de source sin los manifiestos originales para reconstruir un offline.
 
-Para volver a empaquetar sin descargar el runtime, utiliza desktop_sources/package_windows.py con el payload existente y una ruta de salida nueva. Requiere Python de desarrollo y PowerShell. No reconstruye el runtime ni los lanzadores de la aplicación; deben existir sus versiones locales verificadas. No certifica un build reproducible desde fuentes de las dependencias.
+## Pruebas
+El diagnóstico integrado (release_check.py) ejecuta subprocesos aislados y guarda informes JSON. Los fixtures deben ser sintéticos o atribuidos. Pruebas físicas y motores externos se registran como omitidos cuando no están disponibles. No usar Python global ni comandos en el flujo del usuario final.

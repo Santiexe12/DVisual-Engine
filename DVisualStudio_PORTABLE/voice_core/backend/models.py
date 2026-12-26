@@ -17,7 +17,9 @@ def runtime():
         return RUNTIME
     return home()/'envs'/'voice'
 def python_path():
-    if bundled():return runtime()/'python.exe'
+    if bundled():
+        from bundled_runtime import python
+        return python()
     return runtime()/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
 def model(mid):
     if mid not in CATALOG:raise VoiceError('MODEL_INVALID','Modelo no incluido en catálogo')

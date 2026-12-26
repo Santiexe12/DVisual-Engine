@@ -26,7 +26,7 @@ function Invoke-Worker([string]$payload,[string]$parent,[string]$dest,[string]$e
    }finally{$ps.Dispose()}
 }
 $parent=Join-Path $TestRoot 'DVisualDesktop'
-$dest=Join-Path $parent 'Alpha_0.22.3'
+$dest=Join-Path $parent 'Alpha_0.23'
 $first=Invoke-Worker $PayloadPath $parent $dest $expected
 if ($first[-1].Kind -ne 'done' -or $first[-1].Warnings){throw ($first | ConvertTo-Json -Depth 4)}
 if (!(Test-Path -LiteralPath (Join-Path $dest '.dvisual-desktop') -PathType Leaf)){throw 'Install marker missing'}

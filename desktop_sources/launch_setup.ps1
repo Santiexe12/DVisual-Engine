@@ -26,9 +26,9 @@ try {
         if($expected.Length -ne 64){throw 'No se encuentra la huella del payload.'}
         if(!$env:LOCALAPPDATA){throw 'No se encuentra LOCALAPPDATA.'}
         $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-        $dest=Join-Path $parent 'Alpha_0.22.3'
-        $log=Join-Path $parent 'logs/setup-0.22.3.log'
-        Write-Host "DVisual Studio Alpha 0.22.3 - instalacion compatible"
+        $dest=Join-Path $parent 'Alpha_0.23'
+        $log=Join-Path $parent 'logs/setup-0.23.log'
+        Write-Host "DVisual Studio Alpha 0.23 - instalacion compatible"
         Write-Host "Destino previsto: $dest"
         Write-Host "Si la carpeta esta ocupada, se usara otra carpeta."
         Write-Host 'Se conservan versiones, proyectos y entornos anteriores.'

@@ -1,0 +1,288 @@
+[
+  {
+    "package": "flatbuffers",
+    "version": "25.12.19",
+    "status": "No PyPI sdist observed",
+    "source": {
+      "Documentation": "https://google.github.io/flatbuffers/",
+      "Homepage": "https://google.github.io/flatbuffers/",
+      "Source": "https://github.com/google/flatbuffers"
+    }
+  },
+  {
+    "package": "pygame-ce",
+    "version": "2.5.3",
+    "status": "sdist SHA-256 verified; notice extractions recorded; native corresponding source still needs match",
+    "url": "https://files.pythonhosted.org/packages/aa/4b/c08d748c8b082cee786e09b65a126d391c39b28dc75e3cea036b4b47b9dd/pygame_ce-2.5.3.tar.gz",
+    "filename": "pygame_ce-2.5.3.tar.gz",
+    "sha256": "dc04f0bf1a270a84eb371556298a9902b9c4ab08137c9dd10ef03fa4e7fcbfed",
+    "bytes": 6987675,
+    "notices": [
+      {
+        "source_member": "pygame_ce-2.5.3/docs/LGPL.txt",
+        "file": "pygame-ce-2.5.3/LGPL.txt",
+        "sha256": "a190dc9c8043755d90f8b0a75fa66b9e42d4af4c980bf5ddc633f0124db3cee7"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.FLAC.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.FLAC.txt",
+        "sha256": "349b7bdbf2de10e1303fc3e8aa81f944fd2832fe40270e1b805e20b1b131187c"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.fluidsynth.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.fluidsynth.txt",
+        "sha256": "9b872a8a070b8ad329c4bd380fb1bf0000f564c75023ec8e1e6803f15364b9e9"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.freetype.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.freetype.txt",
+        "sha256": "650737ec7589c35600de73b0db88dafb314f7e32e7e3cf38d0c87ceb1a7ed31b"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.jpeg.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.jpeg.txt",
+        "sha256": "2899a194cc43af0cfbeff33cdecfad20de8bbf784155b0cd0217d27c37609a28"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.modplug.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.modplug.txt",
+        "sha256": "b64d05522976d26e870bfbbf701e5a89cc5e2ab8fbde677e24f07ddaf0dac7c1"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.mpg123.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.mpg123.txt",
+        "sha256": "892cd7e1c0b23374c8a82c244f64c30297c1feada0143cfdd9f6a25f445b0dd6"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.numpy.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.numpy.txt",
+        "sha256": "faaa516b85dbf609b0296918d61924e3145c9d2b8d91ea5be93e7ba073a78aa1"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.ogg-vorbis.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.ogg-vorbis.txt",
+        "sha256": "776b6f6ab87afa263d534ad4061b6180149de0fed90e2e18e1592992922327ce"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.opus.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.opus.txt",
+        "sha256": "fde149f902d124a8c02a218527c440ee2fab6884323f180061b1405fb06af60e"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.opusfile.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.opusfile.txt",
+        "sha256": "54e125c8250361407b34322e0f328f6bdf7fd30cd4f2941a321e47b41f9c159d"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.png.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.png.txt",
+        "sha256": "0ad3bfee8be10e5519949e7af492e36bc349376b75fbeb412229a5967e3e9434"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.portmidi.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.portmidi.txt",
+        "sha256": "eb5d0724b2ae76a94ae804c44b3d6cfaaca822b7d42907aefa9256cb93db6fe0"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.sdl2.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.sdl2.txt",
+        "sha256": "ae4df3759a726538607b84c00ab8f8a5567d9f38ad5397486eb9b5c5f626caef"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.sdl2_image.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.sdl2_image.txt",
+        "sha256": "45079362e2230154205413a6940544ca94e3479ccf76205c71c4f542a6815d25"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.sdl2_mixer.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.sdl2_mixer.txt",
+        "sha256": "113727180e7956cb9718b03b41da85b63ea54743a33047071a623bf672895a10"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.sdl_gfx.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.sdl_gfx.txt",
+        "sha256": "63744690fa28ecf2a9dedacafb08d1209031e7eff1820430d952264f678a1bcf"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.sse2neon-h.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.sse2neon-h.txt",
+        "sha256": "ada11c843d252c0b70837629ac7a54a525ecb7d8c0932ebccf863c55dbd32cb1"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.tiff.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.tiff.txt",
+        "sha256": "8eeab3915f97f6f7b62a8008bf77e7ac3bfbb034b04d93cd63aafa10b2dd6614"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.webp.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.webp.txt",
+        "sha256": "17c029a902ad45a199dfe8e3a1c39305ab28d302b0703360c4a27351a4673dcb"
+      },
+      {
+        "source_member": "pygame_ce-2.5.3/docs/licenses/LICENSE.zlib.txt",
+        "file": "pygame-ce-2.5.3/LICENSE.zlib.txt",
+        "sha256": "31010e0bc26df3001c7bb3c1b7a7094a8972bf6d37a5d0c59d3d3c98fbfaf463"
+      }
+    ]
+  },
+  {
+    "package": "sentencepiece",
+    "version": "0.2.3",
+    "status": "sdist SHA-256 verified; notice extractions recorded; native corresponding source still needs match",
+    "url": "https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz",
+    "filename": "sentencepiece-0.2.3.tar.gz",
+    "sha256": "21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd",
+    "bytes": 3751846,
+    "notices": [
+      {
+        "source_member": "sentencepiece-0.2.3/sentencepiece/LICENSE",
+        "file": "sentencepiece-0.2.3/sentencepiece__LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  {
+    "package": "tokenizers",
+    "version": "0.23.2",
+    "status": "sdist SHA-256 verified; notice extractions recorded; native corresponding source still needs match",
+    "url": "https://files.pythonhosted.org/packages/18/1e/bc6587c5ab643b2e17776cace9070a2ae73549c86bffac9934a600bf3c31/tokenizers-0.23.2.tar.gz",
+    "filename": "tokenizers-0.23.2.tar.gz",
+    "sha256": "7f0f085686b9de0d0079e6f874ae053600db64c5d13049e0bbc0119926d25aac",
+    "bytes": 385745,
+    "notices": [
+      {
+        "source_member": "tokenizers-0.23.2/tokenizers/LICENSE",
+        "file": "tokenizers-0.23.2/tokenizers__LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ]
+  },
+  {
+    "package": "certifi",
+    "version": "2026.11.20",
+    "status": "sdist SHA-256 verified; notice extractions recorded; native corresponding source still needs match",
+    "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+    "filename": "certifi-2026.11.20.tar.gz",
+    "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+    "bytes": 128901,
+    "notices": [
+      {
+        "source_member": "certifi-2026.11.20/LICENSE",
+        "file": "certifi-2026.11.20/LICENSE",
+        "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+      }
+    ]
+  },
+  {
+    "package": "tqdm",
+    "version": "4.70.2",
+    "status": "sdist SHA-256 verified; notice extractions recorded; native corresponding source still needs match",
+    "url": "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz",
+    "filename": "tqdm-4.70.2.tar.gz",
+    "sha256": "ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c",
+    "bytes": 167685,
+    "notices": [
+      {
+        "source_member": "tqdm-4.70.2/LICENCE",
+        "file": "tqdm-4.70.2/LICENCE",
+        "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+      }
+    ]
+  },
+  {
+    "package": "pyside6-essentials",
+    "version": "6.8.3",
+    "status": "No PyPI sdist observed",
+    "source": {
+      "Changelog": "https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs",
+      "Documentation": "https://doc.qt.io/qtforpython",
+      "Homepage": "https://pyside.org",
+      "Repository": "https://code.qt.io/cgit/pyside/pyside-setup.git/",
+      "Tracker": "https://bugreports.qt.io/projects/PYSIDE"
+    }
+  },
+  {
+    "package": "flatbuffers",
+    "version": "25.12.19",
+    "status": "version-tag license retrieved; not native source",
+    "url": "https://raw.githubusercontent.com/google/flatbuffers/v25.12.19/LICENSE",
+    "notices": [
+      {
+        "file": "flatbuffers-25.12.19/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  {
+    "package": "pyside-6.8.3",
+    "url": "https://raw.githubusercontent.com/pyside/pyside-setup/v6.8.3/LICENSES/LGPL-3.0-only.txt",
+    "version": "6.8.3",
+    "status": "License text from exact version tag, source-build identity pending",
+    "notices": [
+      {
+        "file": "pyside-6.8.3/LGPL-3.0-only.txt",
+        "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+      }
+    ]
+  },
+  {
+    "package": "pyside-6.8.3",
+    "url": "https://raw.githubusercontent.com/pyside/pyside-setup/v6.8.3/LICENSES/GPL-3.0-only.txt",
+    "version": "6.8.3",
+    "status": "License text from exact version tag, source-build identity pending",
+    "notices": [
+      {
+        "file": "pyside-6.8.3/GPL-3.0-only.txt",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      }
+    ]
+  },
+  {
+    "package": "pyside-6.8.3",
+    "url": "https://raw.githubusercontent.com/pyside/pyside-setup/v6.8.3/LICENSES/GPL-2.0-only.txt",
+    "version": "6.8.3",
+    "status": "License text from exact version tag, source-build identity pending",
+    "notices": [
+      {
+        "file": "pyside-6.8.3/GPL-2.0-only.txt",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+      }
+    ]
+  },
+  {
+    "package": "qtbase-6.8.3",
+    "url": "https://raw.githubusercontent.com/qt/qtbase/v6.8.3/LICENSES/LGPL-3.0-only.txt",
+    "version": "6.8.3",
+    "status": "License text from exact version tag, source-build identity pending",
+    "notices": [
+      {
+        "file": "qtbase-6.8.3/LGPL-3.0-only.txt",
+        "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+      }
+    ]
+  },
+  {
+    "package": "qtbase-6.8.3",
+    "url": "https://raw.githubusercontent.com/qt/qtbase/v6.8.3/LICENSES/GPL-3.0-only.txt",
+    "version": "6.8.3",
+    "status": "License text from exact version tag, source-build identity pending",
+    "notices": [
+      {
+        "file": "qtbase-6.8.3/GPL-3.0-only.txt",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      }
+    ]
+  },
+  {
+    "package": "qtbase-6.8.3",
+    "url": "https://raw.githubusercontent.com/qt/qtbase/v6.8.3/LICENSES/GPL-2.0-only.txt",
+    "version": "6.8.3",
+    "status": "License text from exact version tag, source-build identity pending",
+    "notices": [
+      {
+        "file": "qtbase-6.8.3/GPL-2.0-only.txt",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+      }
+    ]
+  }
+]

@@ -53,4 +53,4 @@ Para Qt nativo omite `--tk` y utiliza un escritorio real. Para medir la base, ej
 
 ## Evidencias
 
-[Antes](evidencia/antes.png) y [después](evidencia/despues.png) usan la misma instantánea, ángulo y resolución. [Modos](evidencia/modos.png) muestra material, aristas, sólido y normales. [Oclusión](evidencia/profundidad.png) compara profundidad y rayos X. [Pose](evidencia/pose.png) muestra el rig de ensayo y el objeto de contacto. [Facial](evidencia/morph.png) compara el mismo instante. [Original](evidencia/Original.png) y [LOD1](evidencia/LOD1.png) muestran la reducción real. Las escenas de ensayo no se cargan al iniciar los estudios.
+Las capturas históricas se retiraron de esta copia de revisión; las escenas de prueba y scripts se conservan.

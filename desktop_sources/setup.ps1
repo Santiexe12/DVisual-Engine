@@ -7,9 +7,9 @@ $root=(Get-Location).Path
 $payload=Join-Path $root 'DVisualStudio_payload.zip'
 $expected='fd8d8c45f9c3637d8a308db168af84172c3171137e80dbc9a301a03a8f9e57ee'
 $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-$dest=Join-Path $parent 'Alpha_0.22.3'
+$dest=Join-Path $parent 'Alpha_0.23'
 $logDir=Join-Path $parent 'logs'
-$log=Join-Path $logDir 'setup-0.22.3.log'
+$log=Join-Path $logDir 'setup-0.23.log'
 
 # All filesystem work runs in a separate runspace. UI receives only progress events.
 $workerCode=@'
@@ -153,7 +153,7 @@ try{
  }else{Record 'Prueba de arranque nativa no ejecutada: entorno de prueba no Windows.'}
  $phase='preparación del reemplazo';Record ('Fase: '+$phase)
  Report 80 "Instalando D’Visual Studio" 'Conservando los proyectos y la configuración del usuario.'
- Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.22.3'
+ Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.23'
  # A deterministic version directory allows a previously completed alternate
  # installation to be reused even while the older directory is still locked.
  $alternate=Join-Path $parent ((Split-Path -Leaf $originalDest)+'_'+$expected.Substring(0,12))
@@ -163,7 +163,7 @@ try{
  }
  if(!$reuse -and (Test-Path -LiteralPath $dest)){
   $phase='respaldo de instalación existente';Record ('Fase: '+$phase)
-  $candidate=Join-Path $parent ('respaldo-0.22.3-'+[guid]::NewGuid().ToString())
+  $candidate=Join-Path $parent ('respaldo-0.23-'+[guid]::NewGuid().ToString())
   try{
    Move-InstallDirectory $dest $candidate
    $backup=$candidate
@@ -298,7 +298,7 @@ for($i=0;$i -lt 4;$i++){
  $lab=Label-Ui $row $stepNames[$i] 46 10 150 30 11 $navMuted $true
  $stepRows+=,$row;$stepNums+=,$num;$stepLabels+=,$lab
 }
-$null=Label-Ui $sidebar 'Alpha 0.22.3' 27 474 190 23 12 $white $true
+$null=Label-Ui $sidebar 'Alpha 0.23' 27 474 190 23 12 $white $true
 $null=Label-Ui $sidebar 'HUD · Windows x64' 27 500 196 24 9 $navMuted
 
 $content=Panel-Ui $form 236 0 614 468 $white

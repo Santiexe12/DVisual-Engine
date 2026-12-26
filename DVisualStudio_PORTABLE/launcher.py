@@ -1,4 +1,4 @@
-"""D'Visual Studio Alpha 0.22.3 — workspace local de nueve módulos."""
+"""D'Visual Studio Alpha 0.23 — workspace local de nueve módulos."""
 import os
 import sys
 import subprocess
@@ -64,7 +64,8 @@ class ModuleLauncher:
         active = self.active()
         if active is not None:
             return False
-        if os.name == "nt" or handoff or native:
+        from bundled_runtime import active
+        if os.name == "nt" or active() or handoff or native:
             argv,cwd,env=[sys.executable,str(ROOT/"desktop_manager.py"),"--module",module],ROOT,dict(os.environ)
         else:argv,cwd,env=launch_spec(module)
         if handoff:env["DV_HANDOFF_ID"]=handoff
@@ -91,7 +92,10 @@ def main():
         from tkinter import messagebox
         messagebox.showerror("DVisual Studio",str(value)+"\nRegistro: "+str(log),parent=w)
     w.report_callback_exception=report
-    Workspace(w, ModuleLauncher())
+    controller=ModuleLauncher()
+    Workspace(w, controller)
+    if sys.platform.startswith("linux") and os.environ.pop("DV_OPEN_DIAGNOSTIC","")=="1" and hasattr(controller,"tools"):
+        w.after_idle(lambda:controller.tools(w))
     if classic_windows:
         safe_bind_tk(w)
         w.deiconify()

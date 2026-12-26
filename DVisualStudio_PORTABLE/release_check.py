@@ -40,6 +40,8 @@ def environment(sandbox):
         env["PATH"] = os.pathsep.join(str(p) for p in
             (root / "media/bin", root, root / "DLLs", root / "Lib/site-packages/PySide6",
              system / "System32", system))
+    if sys.platform.startswith("linux") and (ROOT/"runtime/BUNDLE.json").is_file():
+        env["PATH"]=os.pathsep.join((str(ROOT/"runtime/media/bin"),str(ROOT/"runtime/bin"),env.get("PATH","")))
     env.update(LOCALAPPDATA=str(sandbox), APPDATA=str(sandbox), HOME=str(sandbox),
                USERPROFILE=str(sandbox), XDG_CACHE_HOME=str(sandbox),
                HF_HOME=str(sandbox / "hf"), HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
@@ -54,6 +56,9 @@ def probe(key, folder):
             assert Path(sys.base_prefix).resolve() == (ROOT / "runtime").resolve(), sys.base_prefix
             assert sys.version_info[:2] == (3, 11)
             assert struct.calcsize("P") == 8 and sys.flags.isolated
+        elif sys.platform.startswith("linux") and (ROOT/"runtime/BUNDLE.json").is_file():
+            assert Path(sys.base_prefix).resolve() == (ROOT/"runtime").resolve(),sys.base_prefix
+            assert sys.version_info[:2]==(3,11) and struct.calcsize("P")==8 and sys.flags.isolated
         print(sys.version.split()[0], struct.calcsize("P") * 8, "bits", sys.platform)
     elif key == "qt":
         from PySide6 import __version__
@@ -93,7 +98,7 @@ def probe(key, folder):
         print(np.__version__, Image.__version__)
     elif key == "media":
         def tool(name):
-            p = ROOT / "runtime/media/bin" / (name + ".exe") if os.name == "nt" else shutil.which(name)
+            p = ROOT / "runtime/media/bin" / (name + ".exe") if os.name == "nt" else ROOT/"runtime/media/bin"/name if (ROOT/"runtime/BUNDLE.json").is_file() else shutil.which(name)
             assert p and Path(p).is_file(), name
             return str(p)
         source, target = folder / "prueba.wav", folder / "prueba.flac"
@@ -108,6 +113,16 @@ def probe(key, folder):
         assert st["codec_name"] == "flac" and st["sample_rate"] == "8000" and abs(float(st["duration"])-1) < .01
         print("WAV → FLAC, 8 kHz, 1 s")
     elif key == "shell":
+        if sys.platform.startswith("linux"):
+            desktop=ROOT/"desktop/io.dvisual.Studio.desktop"
+            assert os.access(ROOT/"DVisualStudio",os.X_OK) and desktop.is_file()
+            text=desktop.read_text(encoding="utf8")
+            assert all(line in text.splitlines() for line in ("Exec=/usr/bin/dvisual-studio","Terminal=false","Icon=io.dvisual.Studio","Type=Application"))
+            from PySide6.QtWidgets import QApplication
+            app=QApplication([]);app.setDesktopFileName("io.dvisual.Studio")
+            assert app.desktopFileName()=="io.dvisual.Studio"
+            print("Lanzador ELF, archivo .desktop y desktopFileName Qt verificados")
+            return
         from desktop.win_identity import (APP_ID, set_process_identity, process_identity,
             bind_window, verify_window, verify_display_resource, create_shortcut, verify_shortcut)
         from PySide6.QtWidgets import QApplication, QWidget
@@ -144,7 +159,8 @@ def run(mode="startup", progress=lambda *_: None, cancel=lambda: False):
     if mode == "full":
         checks += ["tracking", "torch", "fluid", *STUDIOS]
     rows = []
-    exe = ROOT / "runtime/python.exe" if os.name == "nt" else Path(sys.executable)
+    linux_bundle=sys.platform.startswith("linux") and (ROOT/"runtime/BUNDLE.json").is_file()
+    exe = ROOT / "runtime/python.exe" if os.name == "nt" else ROOT/"runtime/bin/python3.11" if linux_bundle else Path(sys.executable)
     with tempfile.TemporaryDirectory(prefix="dv-check-") as tmp:
         folder = Path(tmp)
         env = environment(folder)
@@ -154,15 +170,16 @@ def run(mode="startup", progress=lambda *_: None, cancel=lambda: False):
             started = time.monotonic()
             label = LABELS.get(key, "Estudio: " + key)
             if key == "interpreter" and os.name != "nt":
-                label = "Intérprete local de pruebas (no Windows)"
+                label = "Intérprete privado Linux x64" if linux_bundle else "Intérprete local de pruebas (no Windows)"
+            if key=="shell" and linux_bundle:label="Linux: lanzador e identidad de escritorio"
             status, detail = "PASS", ""
-            if key == "shell" and os.name != "nt":
+            if key == "shell" and os.name != "nt" and not linux_bundle:
                 status, detail = "SKIP", "Requiere Windows nativo y su Shell COM."
             elif key == "tk" and os.name != "nt" and not os.environ.get("DISPLAY"):
                 status, detail = "SKIP", "No hay pantalla Tk nativa en este entorno."
             else:
                 args = [str(exe), "-I", "-X", "utf8", "-B"]
-                if os.name != "nt":
+                if os.name != "nt" and not linux_bundle:
                     # Developer/test environments can use an explicit dependency path.
                     args = [str(exe), "-X", "utf8", "-B"]
                     env["PYTHONPATH"] = os.environ.get("PYTHONPATH", "")
@@ -202,7 +219,7 @@ def run(mode="startup", progress=lambda *_: None, cancel=lambda: False):
     return dict(schema=1, platform=sys.platform, native_windows=os.name=="nt",
                 mode=mode, checks=rows, success=all(r["status"]=="PASS" for r in rows),
                 not_covered=["Cámaras, micrófono y audio físico", "GPU/driver y consumo en PC de 4 GB",
-                             "Blender, Godot y modelos de IA externos", "Anclaje visual y menú contextual de Explorer"])
+                             "Blender, Godot y modelos de IA externos", "Anclaje visual y menú contextual de Explorer" if os.name=="nt" else "Integración visual en escritorios Cinnamon/GNOME"])
 
 def save(report, path):
     path = Path(path)

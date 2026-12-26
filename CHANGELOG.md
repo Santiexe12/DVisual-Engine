@@ -1,6 +1,19 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
+## 0.23 Alpha — edición open source (2026-12-25)
+- Procedencia y hashes de los assets CC0, temas procedurales y datos sintéticos NPC.
+- Excluye materiales históricos sin autorización y usa un icono provisional. Media Studio conserva el uso de archivos propios sin requerir pistas de demostración históricas.
+- Inventarios Windows/Linux, textos y referencias exactas de terceros. Licencia GPL-3.0-or-later autorizada para código propio y alcance documentado; avisos de terceros conservados.
+- Instaladores online pequeños: dependencias fijadas por URL, tamaño y SHA-256, preparadas en runtime privado, sin redistribuir bibliotecas.
+- D’evil/EDIE se conserva, sin recursos Zombodia. No se publica el runtime histórico offline.
+ 
+## 0.23 Alpha — 2026-12-25
+- Paquete Debian amd64 para Mint 22.x y Ubuntu 24.04 LTS con runtime privado nativo, launcher ELF, icono e identidad de escritorio.
+- Preparación de voz, FFmpeg/FFprobe, diagnóstico, ejecución de estudios y modo clásico compatibles con Linux.
+- Un código fuente; los empaquetados de Windows y Linux se construyen por separado. Se conserva el runtime Windows y la instalación anterior.
+- Pruebas y límites documentados en docs/VERIFICATION.md.
+
 ## 0.22.3 RC — 2026-12-25
 - Identidad estable DVisualStudio.Desktop para ventanas y accesos directos; recursos PE de icono/nombre y comando de relanzamiento.
 - Captura asíncrona de stdout/stderr y decisión de cierre basada en código confirmado; los cierres normales no producen aviso falso.

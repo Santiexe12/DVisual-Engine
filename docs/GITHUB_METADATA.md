@@ -1,16 +1,16 @@
-# Metadatos propuestos para GitHub Desktop
+# Metadatos para GitHub
 | Campo | Valor |
 |---|---|
 | Name | DVisual-Studio |
-| Local path | Carpeta padre dedicada, p. ej. C:\Users\USER\Downloads\proyectos (comprobar ruta real; jamás dentro de Zombodiac) |
-| Description | Modular game development toolkit for 3D characters, motion capture, animation, asset management, optimization, NPC planning and local AI voice synthesis. |
-| Account | Cuenta/organización real del titular; pendiente |
-| Initialize with a README | No; usar el README de esta distribución |
-| Git ignore | None si usarás el .gitignore preparado; Python si deseas iniciar con plantilla y luego comparar/reemplazar |
-| License | None hasta la decisión explícita |
-| Visibility | Private hasta cerrar bloqueantes |
-| Website | Dejar sin asignar |
-| Topics sugeridos | game-development, game-tools, motion-capture, animation, 3d, asset-management, python, pyside6, windows, text-to-speech |
-| Tag propuesto | v0.22.3-rc.1 (si esta etiqueta corresponde al build definitivo; comprobar ausencia de colisión) |
+| Description | Open-source modular desktop toolkit for independent game developers: 3D characters, animation, motion capture, NPC planning, asset management and local voice synthesis. |
+| Account | Cuenta real del titular |
+| Initialize README | No; ya está incluido |
+| Git ignore | None; ya está incluido .gitignore |
+| License | None en el asistente si ya existe LICENSE; el proyecto usa GPL-3.0-or-later, no sustituir el archivo |
+| Visibility | Public para este árbol saneado; no hacer público el historial antiguo sin revisar sus commits |
+| Topics | game-development, game-tools, motion-capture, animation, 3d, asset-management, python, pyside6, windows, linux, text-to-speech |
+| Tag | v0.23-alpha-open (si no existe; de existir, usar etiqueta nueva) |
+| Release title | D’Visual Studio — First Open Source Alpha |
+| Pre-release | Sí |
 
-No afirmar open source en la descripción hasta que se autorice una licencia global y alcance efectivo. No inventar organización, URL, fecha de release ni contactos. La portada posterior podrá colocar enlace a Releases, no a un ZIP privado.
+Subir solo el directorio DVisual-Studio al repositorio. No forzar archivos ignorados. No subir runtimes privados. La release y sus notas deben distinguir paquetes verificados, candidatos de prueba y funciones todavía no verificadas físicamente.

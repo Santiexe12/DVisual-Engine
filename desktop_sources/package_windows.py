@@ -58,6 +58,9 @@ def main():
         for p in sorted((ROOT/'LICENSES').rglob('*')):
             if p.is_file(): files[p.relative_to(ROOT).as_posix()] = p
         for name in ('ASSET_ATTRIBUTIONS.md','THIRD_PARTY_NOTICES.md'): files[name] = ROOT/name
+        # Preserve an explicitly authorized suite license when provided; no automatic grant.
+        for name in ('LICENSE','LICENSE_SCOPE.md'):
+            if (ROOT/name).is_file(): files[name] = ROOT/name
         staging = stage/'distribution'
         staging.mkdir()
         shutil.copytree(SRC, staging/'desktop_sources',ignore=shutil.ignore_patterns('__pycache__'))

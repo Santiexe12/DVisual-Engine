@@ -1,0 +1,24 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=D’Visual Studio
+GenericName=Game development toolkit
+Comment=Create and organize assets for video games
+Comment[es]=Crea y organiza recursos para videojuegos
+Exec=/usr/bin/dvisual-studio
+Icon=io.dvisual.Studio
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.dvisual.Studio
+Categories=Graphics;3DGraphics;
+Actions=Diagnostic;Classic;
+
+[Desktop Action Diagnostic]
+Name=Diagnostics and repair
+Name[es]=Diagnóstico y reparación
+Exec=/usr/bin/dvisual-studio --diagnostic
+
+[Desktop Action Classic]
+Name=Classic recovery mode
+Name[es]=Modo clásico de recuperación
+Exec=/usr/bin/dvisual-studio --classic

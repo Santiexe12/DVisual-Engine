@@ -32,7 +32,8 @@ def inspect(scope,manager,deep=False,cancel=None,progress=lambda *_:None):
         data=read(root/"SUITE_MANIFEST.json");require(isinstance(data,dict),"INVALID_SCHEMA","Manifest de instalación inválido")
         for key,val in data.items():relative(key);require(type(val) is str and HASH.fullmatch(val),"INVALID_SCHEMA","Hash manifest inválido")
         if not deep:return [result("suite","READY","MANIFEST_READABLE","Inventario de instalación legible.","Verificar integridad para comprobar bytes.",{"entries":len(data)},scope="install")]
-        if active():data.update(entries())
+        linux_bundle=active() and sys.platform.startswith("linux")
+        if active() and not linux_bundle:data.update(entries())
         missing=[];altered=[]
         for i,(name,h) in enumerate(data.items(),1):
             require(not cancel or not cancel(),"CANCELLED","Diagnóstico cancelado")
@@ -40,6 +41,9 @@ def inspect(scope,manager,deep=False,cancel=None,progress=lambda *_:None):
             if not p.is_file():missing.append(name)
             elif fingerprint(p,cancel)["sha256"]!=h:altered.append(name)
             progress(i,len(data))
+        if linux_bundle:
+            from bundled_runtime import verify
+            altered.extend(verify(cancel))
         return [result("suite.integrity","BLOCKED" if missing or altered else "READY","FILES_CHANGED" if missing or altered else "VERIFIED","Archivos ausentes o alterados." if missing or altered else "Integridad verificada.","Extrae de nuevo el ZIP íntegro." if missing or altered else "Ninguna acción.",{"entries":len(data),"missing":len(missing),"altered":len(altered)},", ".join(missing+altered)[:1500],scope="install")]
     if scope=="python":
         info={"version":sys.version.split()[0],"bits":struct.calcsize("P")*8,"engine":"Qt" if manager.QT_ACTIVE else "Clásico"}

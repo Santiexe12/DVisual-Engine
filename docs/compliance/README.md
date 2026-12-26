@@ -8,3 +8,17 @@ Esta carpeta representa **Alpha 0.22.3 RC original**, no el futuro release modif
 - CORRESPONDING_SOURCE.md / SOURCES.md: plan de fuentes y fuentes primarias consultadas.
 
 El SBOM no certifica exhaustividad de componentes internos de DLL, licencias, seguridad ni vulnerabilidades. Se generó a partir del kit textual y deberá regenerarse/validarse con el candidato completo; en particular Qt 6.8.3, OpenCV, SDL, PyTorch, runtime nativo y sus componentes incorporados.
+
+## Alpha 0.23
+El lock de Linux x86_64 está en desktop_sources/linux/runtime-lock.json y el inventario de archivos y avisos de paquetes se incluye en el .deb. Windows conserva el runtime de 0.22.3. El SBOM anterior sigue siendo histórico y no sustituye un SBOM de Linux ni una revisión de publicación.
+
+## Inventarios de revisión Alpha 0.23
+- RUNTIME_PACKAGES_023.csv: 174 metadatos observados entre ambas plataformas (incl. 24 anidados); RUNTIME_LICENSE_FILES_023.csv: rutas/huellas de avisos relacionados (no inventario universal de copyright).
+- WINDOWS_RUNTIME_LOCK.json y FFMPEG_LINUX_BUILD.txt: referencias exactas al runtime base y build Linux; lock Linux en desktop_sources/linux.
+- upstream-notices/PROVENANCE.json: URL y hashes de sdist y archivos de licencia recuperados; no afirmar fuente correspondiente completa de ruedas compiladas sin pruebas.
+- ASSETS_VERIFIED_023.csv: hashes comprobados y evidencia de procedencia.
+- El detalle privado de exclusiones no se publica; se describe su alcance en ASSET_ATTRIBUTIONS.md.
+- El SBOM SPDX viejo sigue siendo histórico 0.22.3; los CSV nuevos no son un SBOM SPDX exhaustivo.
+
+## Edición pública
+Las dependencias no están incluidas en el código ni los instaladores online. Los locks de instalación online se encuentran en DVisualStudio_PORTABLE/desktop/online-linux.json y online-windows.json: URL exacta, versión, tamaño y SHA-256. Los inventarios previos describen la base privada; FFmpeg online usa la etiqueta fechada autobuild-2026-12-25-12-42. Los avisos siguen disponibles como referencia y los archivos originales del runtime local se conservan al instalar.

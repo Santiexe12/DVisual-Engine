@@ -1,4 +1,4 @@
-"""Windows desktop adapter, without BAT, pip installs only in private venvs."""
+"""Desktop adapter shared by Windows and Linux; packaged runtimes are immutable."""
 from __future__ import annotations
 import hashlib,json,os,subprocess,sys,threading,queue,traceback,datetime
 from pathlib import Path
@@ -45,7 +45,10 @@ SPECS={
 "optimization":("optimization_core",None,"import numpy,jsonschema;import optimization_core.editor.app","light"),
 }
 def env_for(folder):
-    return dict(os.environ,PYTHONPATH=os.pathsep.join(dict.fromkeys((str(ROOT),str(ROOT if folder=="." else ROOT/folder/"src")))),PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",PYTHONUTF8="1")
+    base=bundle.env() if bundle.active() and sys.platform.startswith("linux") else dict(os.environ)
+    # Offscreen is a developer/test override, not a mode selected for the desktop.
+    if sys.platform.startswith("linux") and "QT_QPA_PLATFORM" in os.environ:base["QT_QPA_PLATFORM"]=os.environ["QT_QPA_PLATFORM"]
+    return dict(base,PYTHONPATH=os.pathsep.join(dict.fromkeys((str(ROOT),str(ROOT if folder=="." else ROOT/folder/"src")))),PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",PYTHONUTF8="1")
 def interpreter(path):
     return path/"Scripts"/"python.exe" if os.name=="nt" else path/"bin"/"python"
 def candidates(name):

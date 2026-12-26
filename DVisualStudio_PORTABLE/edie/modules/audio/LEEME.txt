@@ -1,0 +1,43 @@
+ZOMBODIAC — ESTUDIO DE AUDIO V2
+===============================
+
+1. Extrae TODO el ZIP en una carpeta. No lo abras directamente desde el ZIP.
+2. Cierra el juego y Godot. Abre Abrir-menu.bat (Windows, Python 3 con Tkinter).
+   Alternativa: desde la carpeta ejecuta py -3 menu_combate.py.
+3. Pulsa Conectar proyecto y selecciona el project.godot de TU juego.
+   El editor conserva los ocho archivos personalizados del menú anterior.
+   Se crea un respaldo de los scripts modificados. Si hay avisos de eventos
+   no reconocidos, esos disparadores no se modifican: revisa el informe.
+4. Selecciona Categoría y Aviso o efecto. El menú incluye los anuncios
+   conocidos y detecta títulos literales adicionales en scripts/*.gd.
+5. Elige un timbre y ajusta tono y duración, o importa tu WAV de voz o efecto.
+   WAV PCM de 16 bits, mono/estéreo, hasta 48 kHz y 10 segundos.
+   Pulsa Escuchar borrador para probar. Guardar en el juego instala solo
+   ese WAV en audio/sfx/combate/. Escuchar guardado reproduce ese archivo.
+6. Abre Godot, deja que importe los WAV y reinicia el juego para probar.
+   Los sonidos personalizados se precargan al iniciar el juego, no al
+   mostrar el anuncio. No se modifican los carteles ni la música.
+7. Restaurar original elimina solo el WAV personalizado del evento.
+   Para deshacer también los cambios de código, recupera los archivos
+   de la carpeta respaldo_audio_combate_... (con Godot cerrado).
+
+CATEGORÍAS
+Combate y rachas, Multibajas, Rondas y jefes, Rondas individuales (1–30),
+Poderes y mejoras, Modo Caos, Eventos de partida, Otros avisos detectados,
+Efectos básicos. La ronda individual tiene prioridad sobre la ronda general.
+Para avisos no reconocidos por el catálogo, existe un sonido común opcional
+"Otros anuncios". No todos los textos dinámicos se pueden detectar.
+
+SIN PROYECTO: también puedes abrir el menú y crear/exportar WAV sin conectar
+Godot. Envía los WAV al responsable del proyecto, quien los importa en la
+categoría/evento correspondiente. Los timbres son sintéticos, no locuciones;
+para un anuncio hablado, importa un WAV grabado con la voz que quieras.
+
+Nota: los anuncios generales añaden un efecto al cartel, y pueden coexistir
+con efectos de juego (explosiones, recompensas, etc.). Los ocho eventos
+originales, multibajas, muerte instantánea y aviso final sustituyen su
+sonido/voz correspondiente cuando hay un WAV personalizado. No se altera
+el volumen de la música. Los sonidos nuevos pasan por el bus SFX.
+
+Compatibilidad: comprobación del instalador y síntesis en Python sobre una
+copia de los scripts disponibles. No se ejecutó Godot ni se probó en Android.

@@ -52,16 +52,10 @@ Thumbs.db
 /release_artifacts/
 /DVisualStudio_PORTABLE/logs/
 # Pending rights: precise paths; remove only with explicit authorization
-/DVisualStudio_PORTABLE/edie/extras/audio_mundo2/
-/DVisualStudio_PORTABLE/edie/modules/media/tracks/Zombodiac_Marea_Negra*.ogg
-/DVisualStudio_PORTABLE/workspace/art/
-/DVisualStudio_PORTABLE/desktop/DVisual.ico
-/DVisualStudio_PORTABLE/desktop/DVisual_Logo_*
 # Do not use global *.zip/*.obj/*.png/*.wav ignores: legitimate reviewed fixtures may be required.
 # Ignore rules are not a permission grant; review all tracked paths before publication.
 
 # Local release output and build inputs
-/release_artifacts/
 /runtime.zip
 /DVisualStudio_PORTABLE/runtime.zip
 /DVisualStudio_PORTABLE/SUITE_MANIFEST.json
@@ -71,57 +65,7 @@ Thumbs.db
 INFORME_*.md
 /manifiestos_historicos/
 /verificacion/
-# EDIE contains mixed game-specific and generic code; pending scope, retain locally.
-/DVisualStudio_PORTABLE/edie/
-/desktop_sources/branding/
-/DVisualStudio_PORTABLE/character_core/src/character_core/starter/low-poly-c7b25ce9/brown.mhmat
-/DVisualStudio_PORTABLE/character_core/src/character_core/starter/low-poly-c7b25ce9/brown_eye.png
-/DVisualStudio_PORTABLE/character_core/src/character_core/starter/low-poly-c7b25ce9/low-poly.mhclo
-/DVisualStudio_PORTABLE/character_core/src/character_core/starter/low-poly-c7b25ce9/low-poly.obj
-/DVisualStudio_PORTABLE/character_core/tests/data/models/ambiguous.glb
-/DVisualStudio_PORTABLE/character_core/tests/data/models/fused.glb
-/DVisualStudio_PORTABLE/character_core/tests/data/models/named.glb
-/DVisualStudio_PORTABLE/character_core/tests/data/socks/better_socks_low.mhclo
-/DVisualStudio_PORTABLE/character_core/tests/data/socks/better_socks_low.mhmat
-/DVisualStudio_PORTABLE/character_core/tests/data/socks/better_socks_low.obj
-/DVisualStudio_PORTABLE/desktop/DVisual.ico
-/DVisualStudio_PORTABLE/desktop/DVisual_Logo_128.png
-/DVisualStudio_PORTABLE/desktop/DVisual_Logo_64.png
 /DVisualStudio_PORTABLE/desktop/DVisual_Logo_Original.webp
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/atlas.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/examples/floors.dvnav/arrays/7b96f2702118675fd68e4d6d06a95fd1edbf23bc36a92e6f20fb89f7ea962ae5.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/examples/floors.dvnav/arrays/af1d04e184024f63e6700a541d076bc20401f4060b55e0c1d2a49946cd798646.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/examples/floors.dvnav/arrays/d6d4f017a5f3574b62db16d6c021e147408da109fbe56f3b3149a0a51eb7a98f.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/examples/floors.dvworld.zip
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/floors.obj
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/geometry.bin
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/height.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/height.raw
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/hierarchy.glb
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/hierarchy.gltf
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/map.jpg
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/map.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/map.svg
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd2/warehouse.dvworld.zip
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/10d2f0f0bb16145876d38527927549010bb0ba1c3bad6ab89cf2d81ead013f61.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/47832286a56a99e4f4f8a098efd7d429cac08fe1fc01540c5883e21326a51c6a.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/8afa76e027d529d4e644ba4aa9329aca364ca4d4ea24d6fe29040ce4d675975b.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/b3b356ce92d217599e592f982fb7f18a7187502b3be5605c4423f3beef228899.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/b43f7f3e900fb6a0a971b2d258bda9ba91ffb9c67209d4473778e1251d354f8f.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/c5e464a5b7efdef2dc2a2863c7c75187f4da7320b037d7c0e11f877de1ec2a75.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/e1823b752abfcd1777cb18df40ecdbf4d4da30e7abe2f680c6628951f27ad3d1.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/e2c4b6b9e1bb12f25d8660dd78ca541e15187cdf68d7b634c27f888eae413eb5.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/nd3/godot_bundle/arrays/f546b15b94405923639b3336377e28e8e0c3b018ea6b7603665edcd39c438fe2.npy
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/bridge.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/floors.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/glb.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/height.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/lower.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/raster.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/tiles.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/upper.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/preview/vector.png
-/DVisualStudio_PORTABLE/npc_drawer/fixtures/triangle.stl
 /DVisualStudio_PORTABLE/visual_core/evidencia/LOD1.png
 /DVisualStudio_PORTABLE/visual_core/evidencia/Original.png
 /DVisualStudio_PORTABLE/visual_core/evidencia/antes.png
@@ -130,9 +74,15 @@ INFORME_*.md
 /DVisualStudio_PORTABLE/visual_core/evidencia/morph.png
 /DVisualStudio_PORTABLE/visual_core/evidencia/pose.png
 /DVisualStudio_PORTABLE/visual_core/evidencia/profundidad.png
-/DVisualStudio_PORTABLE/workspace/art/deep_ocean.png
-/DVisualStudio_PORTABLE/workspace/art/glass.jpg
-/DVisualStudio_PORTABLE/workspace/art/graphite.png
-/DVisualStudio_PORTABLE/workspace/art/light_studio.png
-/DVisualStudio_PORTABLE/workspace/art/liquid.png
-/DVisualStudio_PORTABLE/workspace/art/nebula.png
+# Linux release outputs and generated launcher
+*.deb
+*.AppImage
+/DVisualStudio_PORTABLE/DVisualStudio
+# Private game materials and review artifacts (no license grant)
+/DVisualStudio_PORTABLE/edie/reference/
+/DVisualStudio_PORTABLE/edie/extras/audio_mundo2/
+/DVisualStudio_PORTABLE/edie/modules/media/tracks/
+/DVisualStudio_PORTABLE/workspace/ALPHA011_npc.txt
+/docs/compliance/EXCLUSIONES_023.csv
+/upstream-source/
+/review-private/

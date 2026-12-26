@@ -1,6 +1,6 @@
 # Política de seguridad (propuesta)
 ## Versión
-La referencia es Alpha 0.22.3 RC. No se promete mantenimiento de versiones anteriores ni una fecha de corrección. El propietario debe definir versiones soportadas antes del lanzamiento público.
+La versión pública de referencia es Alpha 0.23. No se promete mantenimiento de versiones anteriores ni una fecha de corrección. El propietario debe definir versiones soportadas antes del lanzamiento público.
 
 ## Reportar
 Una vez habilitado el reporte privado de vulnerabilidades de GitHub, utiliza Security → Advisories → Report a vulnerability. Si no está habilitado, solicita un canal privado de contacto sin adjuntar información de explotación al issue público. No se ha definido un correo: el titular debe habilitar y verificar el canal antes de hacer público el repositorio.

@@ -1,25 +1,12 @@
-# Atribuciones de recursos — borrador de alcance
-Los créditos siguientes proceden de la versión de referencia y sus locks. Mantener separados software, logo, música, modelos, datos de prueba y obras del usuario. La custodia y permisos de recursos pendientes se validan antes de redistribuir.
+# Recursos y atribuciones — Alpha 0.23
+## Terceros conservados
+Los 22 archivos de Character coinciden en tamaño y SHA-256 con docs/compliance/CHARACTER_ASSETS.csv. Se contrastaron cabeceras de recursos MakeHuman (CC0 explícita, Data Collection AB, Joel Palmius y Jonas Hauquier) y calcetines MPFB2 (CC0 declarada), y los locks/material.json de ambientCG. Las 12 imágenes de algodón Fabric080, vaquero Fabric069, lana Fabric019 y cuero Leather030 proceden de ambientCG (Lennart Demes); se redujeron a 512 px, mapas normales renormalizados. Licencia CC0-1.0 indicada en https://docs.ambientcg.com/license/ y textos locales. Los modelos de prueba proceden del generador y recursos CC0 según los avisos de Character. No se han re-licenciado. Ver THIRD_PARTY_NOTICES.md de Character, LICENSES y ASSETS_VERIFIED_023.csv. La verificación de hashes prueba identidad de bytes con el inventario, no sustituye comprobación completa de titularidad.
 
-## Character: recursos con procedencia documentada
-| Recurso | Atribución, origen y transformación | Licencia declarada |
-|---|---|---|
-| Fabric080 (algodón), Fabric069 (vaquero), Fabric019 (lana), Leather030 (cuero) | ambientCG (Lennart Demes), [ambientCG](https://ambientcg.com/), enlaces individuales y huellas en CHARACTER_ASSETS.csv; de 1024 a 512 px, JPEG 88, normales renormalizadas. | CC0-1.0 |
-| Ojos low-poly y textura marrón | Data Collection AB, Joel Palmius, Jonas Hauquier según avisos locales; [MakeHuman](https://github.com/makehumancommunity/makehuman), commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482; agrupados sin cambios. | CC0-1.0 según lock |
-| Calcetines de prueba | MPFB2 v2.0.18, test/testdata; autor individual no declarado en aviso. | CC0-1.0 según lock |
-| GLB de prueba ambiguous/fused/named | Generados mediante make.py a partir de MPFB2 y makehuman_system_assets; autores de recursos según avisos de MakeHuman Community. | CC0-1.0 según lock |
+## Recursos originales del proyecto
+Los seis archivos de temas fueron regenerados desde fuentes procedurales originales Alpha 0.21 y coincidieron byte a byte. Receta incluida en desktop_sources/generate_theme_art.py. Los 34 fixtures NPC coinciden con el inventario previo; 13 archivos ND1 se regeneraron byte por byte. Los dos contenedores ZIP de NPC superaron CRC y revisión de tipos de entradas. El icono provisional ha sido generado mediante geometría original por desktop_sources/generate_draft_icon.py. Los recursos originales del proyecto aquí incluidos están bajo GPL-3.0-or-later según LICENSE_SCOPE.md; no se aplica esa licencia a los recursos CC0 de terceros.
 
-La política oficial de ambientCG declara CC0 para sus materiales. El lock local y material.json aportan huellas que coinciden con el inventario de la entrega (12 mapas ambientCG + 10 archivos Character/MakeHuman). Los bytes de recursos omitidos no se han inspeccionado; antes de autorizar publicación comprobar sus hashes reales y procedencia/revisión. Créditos y fuentes individuales: [CHARACTER_ASSETS.csv](docs/compliance/CHARACTER_ASSETS.csv). Licencia CC0 exacta conservada en LICENSES.
+## Exclusiones de la edición pública
+No se incluyen las dos pistas históricas del juego, el banco de 62 efectos, los scripts/copia de referencia del paquete histórico ni las capturas antiguas. El logo original se conserva en la base privada y se sustituye provisionalmente; no se borra nada de la instalación anterior. Media Studio permite audio local autorizado; el paquete histórico ausente no se instala ni se copia de manera automática. El proyecto de juego y sus archivos personales no forman parte de la licencia del estudio.
 
-## Modelos y voces opcionales
-Kyutai Pocket TTS, [repositorio sin clonación](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), ficha general CC BY 4.0. Conservar autor Kyutai, enlace [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), revisiones/tamaños/hashes del [catálogo por archivo](docs/compliance/VOICE_MODELS.csv) e indicación de cambios (avisos locales indican adaptación de rutas). Revisar ficha de cada revisión concreta. No se redistribuyen pesos/estados/audio original en el kit.
-
-- Preset Marius: clip Selfie.wav de donantes Unmute; CC0 según aviso local.
-- Alba: interpretación de Alba MacKenna, casual.wav; CC BY 4.0 según aviso local.
-- Lola: clip Common Voice español identificado por Kyutai; edición/licencia exacta no confirmada. No redistribuir la grabación; validar términos de la revisión del estado oficial.
-- No distribuir voces ajenas sin autorización adecuada ni usar para suplantación. No atribuir consentimiento ilimitado por licencia de pesos. No incluir modelos gated o datos biométricos privados.
-
-## Recursos que requieren autorización
-Logo y marca de DVisual, fondos/temas, capturas, datos sintéticos NPC, pistas musicales, efectos, scripts y recursos históricos EDIE/Zombodiac. No declarar su licencia por inferencia; el titular debe aprobar cada clase y permiso, o excluir en una distribución funcional auditada. La matriz privada contiene 138 registros de recurso con ruta, tamaño, hash, evidencia y decisión. No publicar la matriz privada ni los medios pendientes. Las fuentes DejaVu requieren comprobar qué archivos se distribuyen y sus términos exactos, no solo el aviso histórico de EDIE.
-
-Los proyectos/recursos importados por usuarios son independientes de los créditos del software. No se presume autorización de redistribución de sus materiales o exportaciones.
+## Modelos opcionales
+Pocket TTS de Kyutai: código MIT según avisos locales, modelos oficiales sin clonación declarados CC BY 4.0 en https://huggingface.co/kyutai/pocket-tts-without-voice-cloning (catálogo exacto en docs/compliance/VOICE_MODELS.csv). No se incluyen pesos ni grabaciones originales. Los modelos y estados se descargan según revisión, no se les aplica GPL del programa. Avisos previos: Marius (donantes Unmute, CC0 declarada); Alba (Alba MacKenna, CC BY 4.0 declarada); Lola (Common Voice, edición/términos exactos pendientes). No redistribuir grabaciones ni asumir consentimiento ilimitado. Revisión individual antes de empaquetar pesos.

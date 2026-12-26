@@ -1,44 +1,37 @@
 # D’Visual Studio
 **Suite local modular para crear, preparar y organizar recursos de videojuegos.**
 
-Alpha 0.22.3 · Windows x64 · [English](README.en.md)
+Alpha 0.23 · Código GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
 
-D’Visual reúne nueve estudios en un espacio de trabajo común. Está pensado para creadores independientes que necesitan llevar personajes, animaciones, recursos y escenas desde la preparación hasta la integración con su juego. La versión de referencia incluye un instalador gráfico con un entorno privado de Python: no es necesario instalar Python globalmente ni utilizar una consola para el uso normal.
-
-> **Estado:** Alpha. Esta documentación prepara una futura publicación open source. La licencia global aún no está autorizada y la distribución pública no se declara aprobada. Las licencias existentes por componente se mantienen. Consulta [aviso Alpha](docs/ALPHA_NOTICE.md) y [licencias](docs/LICENSE_DECISION.md).
+D’Visual reúne nueve estudios en un espacio de trabajo común. Está pensado para creadores independientes que necesitan preparar personajes, animaciones, recursos y escenas para sus videojuegos. Incluye las utilidades auxiliares D’evil/EDIE, sin publicar el juego Zombodia ni sus recursos.
 
 ## Estudios
 | Estudio | Para qué sirve |
 |---|---|
-| Character Studio | Crear humanos 3D, ropa, materiales y exportar personajes mediante el flujo Blender/MPFB2. |
-| Motion Studio | Captura corporal y de manos; requiere cámaras/dispositivos compatibles para capturas reales. |
-| Animation Studio | Transferir, revisar y editar animaciones. |
-| Facial Studio | Trabajar con expresiones, captura facial y visemas. |
-| Optimization Studio | Analizar y optimizar geometría, texturas y LOD; exportación. |
-| Asset Studio | Organizar una biblioteca de recursos de videojuegos. |
-| Folder Optimizer | Analizar carpetas, generar planes de organización y recuperar cambios. |
-| NPC Drawer | Diseñar mapas espaciales, nodos, rutas, zonas y horarios de NPC. |
-| Voice Studio | Preparar síntesis de voz local en CPU y proyectos de diálogo con Pocket TTS. |
+| Character Studio | Crear humanos 3D, ropa y materiales mediante el flujo Blender/MPFB2. |
+| Motion Studio | Captura corporal y de manos. |
+| Animation Studio | Transferencia, revisión y edición de animaciones. |
+| Facial Studio | Expresiones, captura facial y visemas. |
+| Optimization Studio | Geometría, texturas, LOD y exportación. |
+| Asset Studio | Biblioteca de recursos de videojuegos. |
+| Folder Optimizer | Analizar y organizar carpetas con recuperación. |
+| NPC Drawer | Mapas espaciales, nodos, rutas, zonas y horarios NPC. |
+| Voice Studio | Síntesis local en CPU y diálogos con Pocket TTS. |
 
-El Workspace ofrece búsqueda de estudios, favoritos, recientes, temas, guías iniciales, gestión de proyectos y herramientas de recuperación. El motor visual compartido permite revisión de geometría y vistas. El taller auxiliar EDIE/D’evil se incluye en la versión de referencia; su alcance de publicación está pendiente de autorización y no cuenta como décimo estudio.
+El Workspace ofrece búsqueda, favoritos, temas, guías, proyectos y recuperación. El taller D’evil añade utilidades especializadas y adaptadores para proyectos del usuario. No se incluye ningún banco musical ni de efectos de Zombodia.
 
-## Instalación local (Windows x64)
-1. En esta entrega privada, abre la carpeta release_artifacts/Windows/. Cuando se autorice su publicación, esa carpeta se distribuirá aparte en Releases.
-2. Extrae todo el ZIP en una carpeta local. Comprueba los hashes de SHA256SUMS.txt si lo necesitas.
-3. Conserva juntos `DVisualStudio_Setup.exe` y `DVisualStudio_payload.zip`; abre Setup y sigue los pasos del instalador gráfico.
-4. Abre DVisual Studio desde el acceso directo o ejecutable instalado. Lee la bienvenida; F1 o Guía rápida permite consultar las guías de nuevo.
-5. Selecciona/prepara Blender, Godot y modelos de IA dentro de los estudios que los necesitan. Voz no incluye los pesos en el instalador. Consulta [instalación y ayuda](SUPPORT.md).
+## Instalación
+La edición pública **no redistribuye los runtimes de terceros**; la preparación inicial descarga las bibliotecas directamente desde sus proveedores, verifica SHA-256 y las instala en un entorno privado. No necesitas Python global ni comandos manuales. El uso posterior no requiere Internet salvo modelos o motores externos que el usuario decida preparar. Requiere ~460 MB de descargas en Windows y ~573 MB en Linux, más espacio temporal (3 GB libres recomendados). Consulta las notas de la release para saber cuáles instaladores ya fueron validados.
 
-## Sistema y límites
-La distribución de referencia es para Windows x64, con CPython 3.11.18 privado, PySide6/Qt 6.8.3 y Tk clásico de recuperación. No se certifican versiones específicas de Windows ni todos los dispositivos. Los perfiles Ligero, Equilibrado y Ultra cambian la UI; Ligero está orientado a equipos de 4 GB, no garantiza ejecutar todos los motores con esa memoria. La captura necesita cámara adecuada y la creación/exportación 3D puede requerir motores externos. El tamaño de la distribución de referencia es aproximadamente 477 MB; espacio final de instalación y requisitos mínimos por estudio pendientes de medición. Guarda copias de los proyectos.
+- **Windows:** extrae completo el ZIP del instalador (cuando esté disponible), abre DVisualStudio_Setup.exe y sigue el asistente. Crea accesos de escritorio y menú Inicio. Disponible como candidato hasta verificar en Windows real; no está firmado.
+- **Linux:** abre el .deb en el gestor gráfico de Mint 22.x / Ubuntu 24.04 LTS. Busca D’Visual Studio en el menú; la primera apertura prepara el entorno privado. No requiere Python global. Pruebas Linux en usuariospace Ubuntu con X11 virtual; validación completa Cinnamon/GNOME y equipo físico pendiente.
+- Para modelos de voz, Blender y Godot, usa las opciones del estudio correspondiente. Las descargas opcionales mantienen sus propias licencias. No se incluyen pesos externos.
+- Guarda copias de los proyectos. La UI Ligera apunta a 4 GB RAM; no garantiza ejecutar todos los motores de IA y 3D con 4 GB.
 
-## Repositorio
-Abre esta carpeta en GitHub Desktop como repositorio **privado**. El instalador está separado en release_artifacts/, excluido de Git; también se excluyen recursos pendientes de autorización y EDIE hasta decidir su alcance. No fuerces archivos ignorados. Conserva esta distribución completa localmente: un checkout con recursos excluidos no equivale a una instalación completa.
-
-## Desarrollo y publicación
-- [Estructura](docs/REPOSITORY_LAYOUT.md) · [Guía de desarrollo](docs/DEVELOPMENT.md) · [Lanzamientos](docs/RELEASE_PROCESS.md).
-- [Historial](CHANGELOG.md) · [Contribución](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Soporte](SUPPORT.md).
-- [Avisos de terceros](THIRD_PARTY_NOTICES.md) · [Atribuciones](ASSET_ATTRIBUTIONS.md) · [SBOM e inventarios](docs/compliance/README.md).
+## Desarrollo y contribución
+[Arquitectura](docs/REPOSITORY_LAYOUT.md) · [Desarrollo](docs/DEVELOPMENT.md) · [Release](docs/RELEASE_PROCESS.md) · [Contribución](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Historial](CHANGELOG.md)
 
 ## Licencias
-Character y Optimization declaran GPL-3.0-or-later. El resto del código propio no tiene todavía una licencia global validada; las bibliotecas, modelos y arte mantienen los términos que les corresponden. No se aplica una licencia de software al conjunto de los gráficos/sonidos. La inclusión en este borrador no autoriza redistribuir. Véase [decisión de licencia](docs/LICENSE_DECISION.md).
+El código propio y los recursos originales de la edición pública tienen licencia [GPL-3.0-or-later](LICENSE); véase el [alcance](LICENSE_SCOPE.md). Los recursos de terceros y bibliotecas conservan sus licencias. [Avisos](THIRD_PARTY_NOTICES.md) · [Atribuciones](ASSET_ATTRIBUTIONS.md) · [Inventario histórico y locks](docs/compliance/README.md).
+
+**Alpha:** software en desarrollo, sin garantía de estabilidad ni de compatibilidad con todos los dispositivos. Los reportes de errores y contribuciones son bienvenidos.

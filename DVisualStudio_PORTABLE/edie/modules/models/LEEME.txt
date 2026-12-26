@@ -1,0 +1,28 @@
+ZOMBODIAC · OPTIMIZADOR DE MODELOS POR LOTES
+
+Necesitas Python 3.10 o posterior con Tkinter y Blender instalado.
+El procesamiento se probó con Blender 4.3.2.
+
+1. Extrae toda la carpeta y abre optimizador.py con Python.
+2. Elige la carpeta de entrada y la carpeta de salida. Si Blender no
+   aparece automáticamente, selecciona blender.exe.
+3. Pulsa «Optimizar carpeta». También se procesan las subcarpetas.
+
+El programa lee FBX binario, GLB, glTF y OBJ. Deja juntas las texturas y
+los archivos auxiliares de cada modelo en la carpeta de entrada.
+Cada copia conserva la estructura de carpetas. Las salidas existentes
+se omiten y el informe muestra tamaño, triángulos y texturas por modelo.
+
+GORRAS PARA LA TIENDA
+Usa FBX, 512 px y 6.000 triángulos como punto de partida. Una vez probada
+la gorra ligera, pon ese FBX en la carpeta de la tienda de tu proyecto.
+Si ya tenías un FBX pesado en el catálogo, sustituye ese recurso por la
+copia ligera, conservando su nombre para conservar la configuración.
+
+ARMAS Y ROPA
+Para un arma con partes pequeñas o para un modelo con animaciones, puedes
+desactivar «Reducir mallas rígidas» y reducir solamente las texturas.
+La herramienta omite la reducción de mallas con esqueleto, grupos de
+vértices, deformaciones de forma o modificadores. Revisa las animaciones
+y los materiales al importar la copia en Godot. El tamaño final depende
+de la geometría, las texturas y los datos que traiga cada archivo.

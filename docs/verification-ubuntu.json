@@ -1,0 +1,194 @@
+[
+  {
+    "environment": "Ubuntu 24.04.3 — runtime privado, las 18 comprobaciones",
+    "success": true,
+    "checks": [
+      {
+        "id": "interpreter",
+        "label": "Intérprete privado Linux x64",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "3.11.18 64 bits linux"
+      },
+      {
+        "id": "qt",
+        "label": "Qt: ventana y pintura",
+        "status": "PASS",
+        "seconds": 0.5,
+        "detail": "6.8.3 offscreen"
+      },
+      {
+        "id": "tk",
+        "label": "Tk: modo de recuperación",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "9.0.5"
+      },
+      {
+        "id": "numeric",
+        "label": "NumPy y Pillow",
+        "status": "PASS",
+        "seconds": 0.71,
+        "detail": "2.4.6 13.0.0"
+      },
+      {
+        "id": "media",
+        "label": "FFmpeg y FFprobe: conversión real",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "WAV → FLAC, 8 kHz, 1 s"
+      },
+      {
+        "id": "shell",
+        "label": "Linux: lanzador e identidad de escritorio",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "Lanzador ELF, archivo .desktop y desktopFileName Qt verificados"
+      },
+      {
+        "id": "tracking",
+        "label": "OpenCV y MediaPipe: importación",
+        "status": "PASS",
+        "seconds": 2.12,
+        "detail": "4.14.0 0.10.32"
+      },
+      {
+        "id": "torch",
+        "label": "PyTorch CPU y Pocket TTS",
+        "status": "PASS",
+        "seconds": 9.52,
+        "detail": "2.9.1+cpu 4.0.1"
+      },
+      {
+        "id": "fluid",
+        "label": "Workspace: filtros, temas, animaciones y navegación",
+        "status": "PASS",
+        "seconds": 6.01,
+        "detail": "PASS Ligero"
+      },
+      {
+        "id": "character",
+        "label": "Estudio: character",
+        "status": "PASS",
+        "seconds": 3.21,
+        "detail": "PASS character 1 responsive command shelves and guide"
+      },
+      {
+        "id": "motion",
+        "label": "Estudio: motion",
+        "status": "PASS",
+        "seconds": 2.51,
+        "detail": "PASS motion 1 responsive command shelves and guide"
+      },
+      {
+        "id": "animation",
+        "label": "Estudio: animation",
+        "status": "PASS",
+        "seconds": 2.91,
+        "detail": "PASS animation 2 responsive command shelves and guide"
+      },
+      {
+        "id": "facial",
+        "label": "Estudio: facial",
+        "status": "PASS",
+        "seconds": 2.62,
+        "detail": "PASS facial 1 responsive command shelves and guide"
+      },
+      {
+        "id": "optimization",
+        "label": "Estudio: optimization",
+        "status": "PASS",
+        "seconds": 2.51,
+        "detail": "PASS optimization 3 responsive command shelves and guide"
+      },
+      {
+        "id": "asset",
+        "label": "Estudio: asset",
+        "status": "PASS",
+        "seconds": 2.0,
+        "detail": "PASS asset 1 responsive command shelves and guide"
+      },
+      {
+        "id": "folder_optimizer",
+        "label": "Estudio: folder_optimizer",
+        "status": "PASS",
+        "seconds": 2.71,
+        "detail": "PASS folder_optimizer 1 responsive command shelves and guide"
+      },
+      {
+        "id": "npc",
+        "label": "Estudio: npc",
+        "status": "PASS",
+        "seconds": 2.51,
+        "detail": "PASS npc 2 responsive command shelves and guide"
+      },
+      {
+        "id": "voice",
+        "label": "Estudio: voice",
+        "status": "PASS",
+        "seconds": 2.3,
+        "detail": "PASS voice 1 responsive command shelves and guide"
+      }
+    ],
+    "not_covered": [
+      "Cámaras, micrófono y audio físico",
+      "GPU/driver y consumo en PC de 4 GB",
+      "Blender, Godot y modelos de IA externos",
+      "Integración visual en escritorios Cinnamon/GNOME"
+    ]
+  },
+  {
+    "environment": "Ubuntu 24.04.3 — paquete extraído, preflight",
+    "success": true,
+    "checks": [
+      {
+        "id": "interpreter",
+        "label": "Intérprete privado Linux x64",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "3.11.18 64 bits linux"
+      },
+      {
+        "id": "qt",
+        "label": "Qt: ventana y pintura",
+        "status": "PASS",
+        "seconds": 0.5,
+        "detail": "6.8.3 offscreen"
+      },
+      {
+        "id": "tk",
+        "label": "Tk: modo de recuperación",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "9.0.5"
+      },
+      {
+        "id": "numeric",
+        "label": "NumPy y Pillow",
+        "status": "PASS",
+        "seconds": 0.61,
+        "detail": "2.4.6 13.0.0"
+      },
+      {
+        "id": "media",
+        "label": "FFmpeg y FFprobe: conversión real",
+        "status": "PASS",
+        "seconds": 0.3,
+        "detail": "WAV → FLAC, 8 kHz, 1 s"
+      },
+      {
+        "id": "shell",
+        "label": "Linux: lanzador e identidad de escritorio",
+        "status": "PASS",
+        "seconds": 0.4,
+        "detail": "Lanzador ELF, archivo .desktop y desktopFileName Qt verificados"
+      }
+    ],
+    "not_covered": [
+      "Cámaras, micrófono y audio físico",
+      "GPU/driver y consumo en PC de 4 GB",
+      "Blender, Godot y modelos de IA externos",
+      "Integración visual en escritorios Cinnamon/GNOME"
+    ]
+  }
+]
