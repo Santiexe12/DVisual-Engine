@@ -1,7 +1,24 @@
 # D’Visual Engine
+
+[![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.25-alpha)
+
 **Suite local modular para crear, preparar y organizar recursos de videojuegos.**
 
-Alpha 0.25 · Código GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
+Alpha 0.25 · GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
+
+## Descargas
+
+| Plataforma | Archivo | Instalación |
+|---|---|---|
+| Windows x64 (10/11) | [Instalador ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.25-alpha/DVisual-Engine-Alpha-0.25-Windows-x64.zip) | Extrae completo el ZIP y abre `DVisualEngine_Setup.exe`. |
+| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [Instalador DEB](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.25-alpha/DVisual-Engine-Alpha-0.25-Linux-amd64.deb) | Abre el paquete en el gestor gráfico. |
+| Código fuente | [ZIP de fuentes](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.25-alpha/DVisual-Engine-Alpha-0.25.zip) | Consulta la [guía de desarrollo](docs/DEVELOPMENT.md). |
+
+[Notas de Alpha 0.25](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.25-alpha) · [Hoja de ruta](docs/ROADMAP.md) · [Reportar un problema](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
+
+> **Pre-release.** Los instaladores son candidatos a pruebas nativas, no versiones estables. Ambos requieren Internet para la preparación inicial; Windows no está firmado digitalmente. Revisa las [verificaciones y límites](docs/REBRAND_VERIFICATION_025.md).
+
+## El proyecto
 
 D’Visual reúne nueve estudios en un espacio de trabajo común. Está pensado para creadores independientes que necesitan preparar personajes, animaciones, recursos y escenas para sus videojuegos. Incluye las utilidades auxiliares D’evil/EDIE, sin publicar el juego Zombodia ni sus recursos.
 
@@ -28,7 +45,7 @@ En **Ajustes → Idioma / Language**, selecciona Español o English. Cierra el e
 ## Instalación
 La edición pública **no redistribuye los runtimes de terceros**; la preparación inicial descarga las bibliotecas directamente desde sus proveedores, verifica SHA-256 y las instala en un entorno privado. No necesitas Python global ni comandos manuales. El uso posterior no requiere Internet salvo modelos o motores externos que el usuario decida preparar. Requiere ~460 MB de descargas en Windows y ~573 MB en Linux, más espacio temporal (3 GB libres recomendados). Consulta las notas de la release para saber cuáles instaladores ya fueron validados.
 
-- **Windows:** extrae completo el ZIP del instalador (cuando esté disponible), abre DVisualEngine_Setup.exe y sigue el asistente. Crea accesos de escritorio y menú Inicio. Disponible como candidato hasta verificar en Windows real; no está firmado.
+- **Windows:** extrae completo el ZIP del instalador, abre DVisualEngine_Setup.exe y sigue el asistente. Crea accesos de escritorio y menú Inicio. Disponible como candidato hasta verificar en Windows real; no está firmado.
 - **Linux:** abre el .deb en el gestor gráfico de Mint 22.x / Ubuntu 24.04 LTS. Busca D’Visual Engine en el menú; la primera apertura prepara el entorno privado. No requiere Python global. Pruebas Linux en usuariospace Ubuntu con X11 virtual; validación completa Cinnamon/GNOME y equipo físico pendiente.
 - Para modelos de voz, Blender y Godot, usa las opciones del estudio correspondiente. Las descargas opcionales mantienen sus propias licencias. No se incluyen pesos externos.
 - Guarda copias de los proyectos. La UI Ligera apunta a 4 GB RAM; no garantiza ejecutar todos los motores de IA y 3D con 4 GB.
