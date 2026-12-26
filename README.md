@@ -1,7 +1,7 @@
 # D’Visual Studio
 **Suite local modular para crear, preparar y organizar recursos de videojuegos.**
 
-Alpha 0.23 · Código GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
+Alpha 0.24 · Código GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
 
 D’Visual reúne nueve estudios en un espacio de trabajo común. Está pensado para creadores independientes que necesitan preparar personajes, animaciones, recursos y escenas para sus videojuegos. Incluye las utilidades auxiliares D’evil/EDIE, sin publicar el juego Zombodia ni sus recursos.
 
@@ -19,6 +19,9 @@ D’Visual reúne nueve estudios en un espacio de trabajo común. Está pensado 
 | Voice Studio | Síntesis local en CPU y diálogos con Pocket TTS. |
 
 El Workspace ofrece búsqueda, favoritos, temas, guías, proyectos y recuperación. El taller D’evil añade utilidades especializadas y adaptadores para proyectos del usuario. No se incluye ningún banco musical ni de efectos de Zombodia.
+
+## Idioma
+En **Ajustes → Idioma / Language**, selecciona Español o English. Cierra el estudio activo y las otras ventanas antes de cambiar. El Workspace se reconstruye en el idioma elegido y los estudios abiertos después lo heredan. Los instaladores online permiten elegir idioma antes de su preparación. No se traducen los nombres de archivos, el contenido de proyectos, los códigos de diagnóstico ni el texto de voz. Consulta [internacionalización y límites](docs/I18N.md).
 
 ## Instalación
 La edición pública **no redistribuye los runtimes de terceros**; la preparación inicial descarga las bibliotecas directamente desde sus proveedores, verifica SHA-256 y las instala en un entorno privado. No necesitas Python global ni comandos manuales. El uso posterior no requiere Internet salvo modelos o motores externos que el usuario decida preparar. Requiere ~460 MB de descargas en Windows y ~573 MB en Linux, más espacio temporal (3 GB libres recomendados). Consulta las notas de la release para saber cuáles instaladores ya fueron validados.

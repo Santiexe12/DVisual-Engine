@@ -775,6 +775,14 @@ class App:
         except queue.Empty:pass
         self.w.after(25,self.tick)
 def main():
+    # Optional when this core is distributed independently of DVisual Studio.
+    from pathlib import Path as _LocalePath
+    import sys as _locale_sys
+    _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)
+    if _locale_root is not None:
+        if str(_locale_root) not in _locale_sys.path:_locale_sys.path.insert(0,str(_locale_root))
+        from dvisual_i18n import install_ui
+        install_ui()
     path=os.environ.get('DVISUAL_CHARACTER_CONFIG')
     cfg=load_config(path) if path else load_config()
     if not path:cfg['backend']['threads']=2;cfg['project']['output_root']=str(Path.home()/'DVisual'/'characters')

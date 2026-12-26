@@ -18,6 +18,9 @@ if __name__=="__main__" and os.environ.get("DV_UI_ENGINE","auto").lower() not in
 import tkinter as tk
 from tkinter import messagebox,ttk
 import launcher
+if __name__=="__main__":
+    from dvisual_i18n import install_ui
+    install_ui()
 ROOT=Path(__file__).resolve().parent
 if __name__=="__main__":os.environ["DV_GUIDED_UI"]="1"
 LOCAL=Path(os.environ.get("LOCALAPPDATA",Path.home()))
@@ -48,7 +51,8 @@ def env_for(folder):
     base=bundle.env() if bundle.active() and sys.platform.startswith("linux") else dict(os.environ)
     # Offscreen is a developer/test override, not a mode selected for the desktop.
     if sys.platform.startswith("linux") and "QT_QPA_PLATFORM" in os.environ:base["QT_QPA_PLATFORM"]=os.environ["QT_QPA_PLATFORM"]
-    return dict(base,PYTHONPATH=os.pathsep.join(dict.fromkeys((str(ROOT),str(ROOT if folder=="." else ROOT/folder/"src")))),PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",PYTHONUTF8="1")
+    from dvisual_i18n import language
+    return dict(base,DV_LANGUAGE=language(),PYTHONPATH=os.pathsep.join(dict.fromkeys((str(ROOT),str(ROOT if folder=="." else ROOT/folder/"src")))),PYTHONNOUSERSITE="1",PYTHONDONTWRITEBYTECODE="1",PYTHONUTF8="1")
 def interpreter(path):
     return path/"Scripts"/"python.exe" if os.name=="nt" else path/"bin"/"python"
 def candidates(name):
@@ -275,7 +279,8 @@ def module_worker(name,repair=False):
 class Controller(launcher.ModuleLauncher):
     def open(self,module,handoff=None,native=None):
         if self.active() is not None:return False
-        env=dict(os.environ);env.pop("DV_HANDOFF_ID",None);env.pop("DV_NATIVE_PROJECT",None);env.pop("DV_MANAGED_NATIVE",None)
+        from dvisual_i18n import language
+        env=dict(os.environ,DV_LANGUAGE=language());env.pop("DV_HANDOFF_ID",None);env.pop("DV_NATIVE_PROJECT",None);env.pop("DV_MANAGED_NATIVE",None)
         if handoff:env["DV_HANDOFF_ID"]=handoff
         if native:env["DV_NATIVE_PROJECT"]=native
         with (LOG/(module+"-startup.log")).open("a",encoding="utf-8") as f:

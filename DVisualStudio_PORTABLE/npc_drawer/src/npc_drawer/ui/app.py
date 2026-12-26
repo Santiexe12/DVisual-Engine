@@ -985,6 +985,14 @@ class Editor:
         self.worker.close();self.preview_worker.close();self.root.after_cancel(self.autosave_id);self.root.destroy()
 
 def main(argv=None):
+    # Optional when this core is distributed independently of DVisual Studio.
+    from pathlib import Path as _LocalePath
+    import sys as _locale_sys
+    _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)
+    if _locale_root is not None:
+        if str(_locale_root) not in _locale_sys.path:_locale_sys.path.insert(0,str(_locale_root))
+        from dvisual_i18n import install_ui
+        install_ui()
     p=argparse.ArgumentParser(description="NPC Drawer visual");p.add_argument("project",nargs="?");args=p.parse_args(argv)
     root=tk.Tk();app=Editor(root)
     if args.project:app.task("Abriendo…",lambda j:Session(Project(args.project)),app.set_session)

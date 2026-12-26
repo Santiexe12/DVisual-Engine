@@ -9,3 +9,6 @@ Un solo árbol DVisualStudio_PORTABLE para Windows y Linux. Mantener contratos d
 
 ## Pruebas
 El diagnóstico integrado (release_check.py) ejecuta subprocesos aislados y guarda informes JSON. Los fixtures deben ser sintéticos o atribuidos. Pruebas físicas y motores externos se registran como omitidos cuando no están disponibles. No usar Python global ni comandos en el flujo del usuario final.
+
+## Internacionalización (Alpha 0.24)
+El catálogo está en DVisualStudio_PORTABLE/dvisual_i18n/catalog.json. Consulta [I18N](I18N.md) para contratos, prueba rápida y límites. No conviertas identificadores ni datos de proyectos en claves de texto localizado.

@@ -81,6 +81,8 @@ def execute(key,result,game,args):
             activate()
         except (ImportError,OSError,RuntimeError):
             pass
+    from dvisual_i18n import install_ui
+    install_ui()
     import tkinter as tk
     from tkinter import ttk,messagebox
     def theme(window):

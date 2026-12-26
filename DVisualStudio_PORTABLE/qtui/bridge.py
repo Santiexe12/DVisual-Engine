@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64, itertools, math, os, re, sys, traceback, types, weakref
 from pathlib import Path
 from .binding import C,G,W,Qt,exec_dialog,BINDING
+from dvisual_i18n import tr, message, language
 class TclError(RuntimeError):pass
 ROOT=None
 APP=None
@@ -16,6 +17,18 @@ _ids=itertools.count(1)
 _STYLE={}
 _STYLE_MAP={}
 _GLOBAL=[]
+_DV_TRANSLATOR=None
+def refresh_locale():
+    global _DV_TRANSLATOR
+    if APP is None:return
+    if _DV_TRANSLATOR is not None:APP.removeTranslator(_DV_TRANSLATOR)
+    _DV_TRANSLATOR=C.QTranslator(APP)
+    try:
+        path=(C.QLibraryInfo.path(C.QLibraryInfo.LibraryPath.TranslationsPath) if hasattr(C.QLibraryInfo,"path") else C.QLibraryInfo.location(C.QLibraryInfo.TranslationsPath))
+        if _DV_TRANSLATOR.load("qtbase_"+language(), path):
+            APP.installTranslator(_DV_TRANSLATOR)
+    except (AttributeError,RuntimeError):
+        pass
 def app():
     global APP,BASE_QSS
     if APP is None:
@@ -30,6 +43,7 @@ def app():
         logo=Path(__file__).resolve().parents[1]/"desktop/DVisual.ico"
         if logo.is_file():APP.setWindowIcon(G.QIcon(str(logo)))
         APP.setStyle("Fusion")
+        refresh_locale()
         # A studio owns the event loop, not its transient guides or detached
         # graphics proxies. Only closing/destroying the Tk root ends it.
         APP.setQuitOnLastWindowClosed(False)
@@ -467,7 +481,7 @@ class Window(Widget):
         self.q.show()
     def title(self,text=None):
         if text is None:return self.q.windowTitle()
-        self.q.setWindowTitle(str(text))
+        self.q.setWindowTitle(message(str(text)))
     def geometry(self,s=None):
         if s is None:return f"{self.q.width()}x{self.q.height()}+{self.q.x()}+{self.q.y()}"
         m=re.match(r"(\d+)x(\d+)(?:\+(-?\d+)\+(-?\d+))?",str(s))
@@ -517,7 +531,7 @@ class LabelFrame(Frame):
     def make(self,p):return W.QGroupBox(p)
     def configure(self,cnf=None,**kw):
         super().configure(cnf,**kw)
-        if "text" in kw:self.q.setTitle(str(kw["text"]))
+        if "text" in kw:self.q.setTitle(message(str(kw["text"])))
     config=configure
 def alignment(anchor):
     a=Qt.AlignVCenter|Qt.AlignHCenter
@@ -531,8 +545,8 @@ class Label(Widget):
     def make(self,p):return W.QLabel(p)
     def configure(self,cnf=None,**kw):
         super().configure(cnf,**kw)
-        if "text" in kw:self.q.setText(str(kw["text"]))
-        if "textvariable" in kw:self.link(kw["textvariable"],lambda v:self.q.setText(str(v)))
+        if "text" in kw:self.q.setText(message(str(kw["text"])))
+        if "textvariable" in kw:self.link(kw["textvariable"],lambda v:self.q.setText(message(str(v))))
         if "image" in kw:
             im=kw["image"]
             self.q.setPixmap(im.pix) if im else self.q.setPixmap(G.QPixmap())
@@ -547,7 +561,7 @@ class Button(Widget):
         q=W.QPushButton(p);q.clicked.connect(lambda _:invoke(self.opts.get("command",lambda:None)));return q
     def configure(self,cnf=None,**kw):
         super().configure(cnf,**kw)
-        if "text" in kw:self.q.setText(str(kw["text"]))
+        if "text" in kw:self.q.setText(message(str(kw["text"])))
         if "image" in kw and kw["image"]:self.q.setIcon(G.QIcon(kw["image"].pix))
         if "width" in kw and number(kw["width"])>0:self.q.setMinimumWidth(min(600,number(kw["width"])*8))
     config=configure
@@ -587,7 +601,7 @@ class Checkbutton(Widget):
         invoke(self.opts.get("command",lambda:None))
     def configure(self,cnf=None,**kw):
         super().configure(cnf,**kw)
-        if "text" in kw:self.q.setText(str(kw["text"]))
+        if "text" in kw:self.q.setText(message(str(kw["text"])))
         if "variable" in kw:self.link(kw["variable"],lambda v:self.q.setChecked(v==self.opts.get("onvalue",True)))
     config=configure
     def invoke(self):self.q.click()
@@ -600,12 +614,12 @@ class Combobox(Widget):
             v=self.opts["textvariable"]
             if v.get()!=s:v.set(s)
     def activated(self,i):
-        if "textvariable" in self.opts:self.opts["textvariable"].set(self.q.currentText())
+        if "textvariable" in self.opts:self.opts["textvariable"].set(self.get())
         self.emit("<<ComboboxSelected>>")
     def _set(self,s):
         prev=self.q.blockSignals(True)
         try:
-            idx=self.q.findText(str(s))
+            idx=self.q.findData(str(s)) if self.opts.get("state")=="readonly" else self.q.findText(str(s))
             if idx<0 and not self.q.isEditable():self.q.setCurrentIndex(-1)
             elif idx<0:self.q.setEditText(str(s))
             else:self.q.setCurrentIndex(idx)
@@ -615,20 +629,27 @@ class Combobox(Widget):
         q=self.q;blocked=q.blockSignals(True)
         try:
             if "values" in kw:
-                value=self.opts.get("textvariable");txt=value.get() if value else q.currentText()
-                q.clear();q.addItems([str(x) for x in kw["values"]]);self._set(txt)
+                value=self.opts.get("textvariable");txt=value.get() if value else self.get()
+                q.clear()
+                for x in kw["values"]:
+                    raw=str(x);q.addItem(tr(raw) if self.opts.get("state")=="readonly" else raw,raw)
+                self._set(txt)
             if "state" in kw:q.setEditable(kw["state"]!="readonly")
             if "textvariable" in kw:self.link(kw["textvariable"],self._set)
             if "width" in kw:q.setMinimumContentsLength(min(40,number(kw["width"],15)));q.setSizeAdjustPolicy(W.QComboBox.AdjustToMinimumContentsLengthWithIcon)
         finally:q.blockSignals(blocked)
     config=configure
-    def get(self):return self.q.currentText()
+    def get(self):
+        if self.opts.get("state")=="readonly" and self.q.currentIndex()>=0:
+            raw=self.q.currentData()
+            return self.q.currentText() if raw is None else raw
+        return self.q.currentText()
     def set(self,v):
         self._set(v)
         if "textvariable" in self.opts:self.opts["textvariable"].set(v)
     def current(self,i=None):
         if i is None:return self.q.currentIndex()
-        self.set(self.q.itemText(i))
+        self.set(self.q.itemData(i) if self.opts.get("state")=="readonly" else self.q.itemText(i))
 class Spinbox(Widget):
     kind="Entry"
     def make(self,p):
@@ -747,7 +768,7 @@ class Notebook(Widget):
     kind="Notebook"
     def make(self,p):
         q=W.QTabWidget(p);q.currentChanged.connect(lambda i:self.emit("<<NotebookTabChanged>>"));self.tabs_list=[];return q
-    def add(self,child,**kw):self.tabs_list.append(child);self.q.addTab(child.q,str(kw.get("text","")));child.q.show()
+    def add(self,child,**kw):self.tabs_list.append(child);self.q.addTab(child.q,tr(str(kw.get("text",""))));child.q.show()
     def tabs(self):return tuple(str(w) for w in self.tabs_list)
     def select(self,i=None):
         if i is None:
@@ -810,7 +831,7 @@ class Treeview(Widget):
     config=configure
     def heading(self,k,**kw):
         self.headings.setdefault(k,{}).update(kw)
-        if k in self.columns and "text" in kw:self.q.headerItem().setText(self.columns.index(k),str(kw["text"]))
+        if k in self.columns and "text" in kw:self.q.headerItem().setText(self.columns.index(k),tr(str(kw["text"])))
     def column(self,k,**kw):
         self.colattrs.setdefault(k,{}).update(kw)
         if k in self.columns:
@@ -1022,7 +1043,7 @@ class Canvas(Widget):
                 item=W.QGraphicsPathItem(path);item.setPen(pen(kw.get("fill","black"),kw.get("width",1),kw.get("dash")))
             else:item=W.QGraphicsPolygonItem(G.QPolygonF(pts));item.setPen(pen(kw.get("outline"),kw.get("width",1),kw.get("dash")));item.setBrush(brush(kw.get("fill")))
         elif kind=="text":
-            item=W.QGraphicsTextItem(str(kw.get("text","")));item.document().setDocumentMargin(0);item.setFont(qfont(kw.get("font")));item.setDefaultTextColor(G.QColor(kw.get("fill","black")));item.setTextWidth(number(kw.get("width"),-1) or -1);self._anchor(item,co,kw)
+            item=W.QGraphicsTextItem(message(str(kw.get("text",""))));item.document().setDocumentMargin(0);item.setFont(qfont(kw.get("font")));item.setDefaultTextColor(G.QColor(kw.get("fill","black")));item.setTextWidth(number(kw.get("width"),-1) or -1);self._anchor(item,co,kw)
         elif kind=="image":
             im=kw.get("image");item=W.QGraphicsPixmapItem(im.pix if im else G.QPixmap());self._anchor(item,co,kw)
         elif kind=="window":
@@ -1082,7 +1103,7 @@ class Canvas(Widget):
             item,kind,co,kw=self._qt_items[i];kw.update(opts)
             if kind=="image" and "image" in opts:item.setPixmap(opts["image"].pix);self._anchor(item,co,kw)
             if kind=="text":
-                if "text" in opts:item.setPlainText(str(opts["text"]))
+                if "text" in opts:item.setPlainText(message(str(opts["text"])))
                 if "fill" in opts:item.setDefaultTextColor(G.QColor(opts["fill"]))
                 self._anchor(item,co,kw)
             if kind=="window":
@@ -1134,7 +1155,7 @@ class Canvas(Widget):
 class Menu(Widget):
     kind="Menu"
     def make(self,p):return W.QMenu(p)
-    def add_command(self,label,command,**kw):self.q.addAction(str(label),lambda:invoke(command))
+    def add_command(self,label,command,**kw):self.q.addAction(tr(str(label)),lambda:invoke(command))
     def add_separator(self):self.q.addSeparator()
     def tk_popup(self,x,y):self.q.popup(C.QPoint(number(x),number(y)))
     def grab_release(self):pass
@@ -1143,32 +1164,33 @@ class Style:
     def theme_use(self,name=None):return "Fusion"
     def configure(self,k,**kw):_STYLE.setdefault(k,{}).update(kw);return _STYLE[k]
     def map(self,k,**kw):_STYLE_MAP.setdefault(k,{}).update(kw)
+_localize_message=message
 def _parent(kw):return kw.get("parent").q if kw.get("parent") is not None else ROOT.q if ROOT and ROOT.winfo_exists() else None
 def _filter(filetypes):
-    if not filetypes:return "Todos (*)"
-    return ";;".join(str(label)+" ("+" ".join(pattern if isinstance(pattern,(list,tuple)) else str(pattern).split())+")" for label,pattern in filetypes)
-def askopenfilename(**kw):return W.QFileDialog.getOpenFileName(_parent(kw),kw.get("title","Abrir archivo"),kw.get("initialdir",""),_filter(kw.get("filetypes")))[0]
-def askopenfilenames(**kw):return tuple(W.QFileDialog.getOpenFileNames(_parent(kw),kw.get("title","Abrir archivos"),kw.get("initialdir",""),_filter(kw.get("filetypes")))[0])
+    if not filetypes:return tr("Todos")+" (*)"
+    return ";;".join(str(tr(label))+" ("+" ".join(pattern if isinstance(pattern,(list,tuple)) else str(pattern).split())+")" for label,pattern in filetypes)
+def askopenfilename(**kw):return W.QFileDialog.getOpenFileName(_parent(kw),tr(kw.get("title","Abrir archivo")),kw.get("initialdir",""),_filter(kw.get("filetypes")))[0]
+def askopenfilenames(**kw):return tuple(W.QFileDialog.getOpenFileNames(_parent(kw),tr(kw.get("title","Abrir archivos")),kw.get("initialdir",""),_filter(kw.get("filetypes")))[0])
 def asksaveasfilename(**kw):
     initial=str(Path(kw.get("initialdir") or ".")/kw.get("initialfile",""))
-    path=W.QFileDialog.getSaveFileName(_parent(kw),kw.get("title","Guardar"),initial,_filter(kw.get("filetypes")))[0]
+    path=W.QFileDialog.getSaveFileName(_parent(kw),tr(kw.get("title","Guardar")),initial,_filter(kw.get("filetypes")))[0]
     if path and kw.get("defaultextension") and not Path(path).suffix:path+=kw["defaultextension"]
     return path
-def askdirectory(**kw):return W.QFileDialog.getExistingDirectory(_parent(kw),kw.get("title","Seleccionar carpeta"),kw.get("initialdir",""))
+def askdirectory(**kw):return W.QFileDialog.getExistingDirectory(_parent(kw),tr(kw.get("title","Seleccionar carpeta")),kw.get("initialdir",""))
 def askstring(title,prompt,**kw):
-    s,ok=W.QInputDialog.getText(_parent(kw),title,prompt,W.QLineEdit.Normal,str(kw.get("initialvalue") or ""));return s if ok else None
+    s,ok=W.QInputDialog.getText(_parent(kw),tr(title),message(prompt),W.QLineEdit.Normal,str(kw.get("initialvalue") or ""));return s if ok else None
 def askinteger(title,prompt,**kw):
-    n,ok=W.QInputDialog.getInt(_parent(kw),title,prompt,number(kw.get("initialvalue"),0),number(kw.get("minvalue"),-2147483647),number(kw.get("maxvalue"),2147483647));return n if ok else None
+    n,ok=W.QInputDialog.getInt(_parent(kw),tr(title),message(prompt),number(kw.get("initialvalue"),0),number(kw.get("minvalue"),-2147483647),number(kw.get("maxvalue"),2147483647));return n if ok else None
 def askfloat(title,prompt,**kw):
-    n,ok=W.QInputDialog.getDouble(_parent(kw),title,prompt,float(kw.get("initialvalue") or 0),float(kw.get("minvalue",-1e12)),float(kw.get("maxvalue",1e12)),8);return n if ok else None
+    n,ok=W.QInputDialog.getDouble(_parent(kw),tr(title),message(prompt),float(kw.get("initialvalue") or 0),float(kw.get("minvalue",-1e12)),float(kw.get("maxvalue",1e12)),8);return n if ok else None
 def askcolor(color=None,**kw):
-    c=W.QColorDialog.getColor(G.QColor(color or kw.get("initialcolor") or "#ffffff"),_parent(kw),kw.get("title","Elegir color"));return ((c.red(),c.green(),c.blue()),c.name()) if c.isValid() else (None,None)
-def showinfo(title,message,**kw):return W.QMessageBox.information(_parent(kw),title,str(message))
-def showwarning(title,message,**kw):return W.QMessageBox.warning(_parent(kw),title,str(message))
-def showerror(title,message,**kw):return W.QMessageBox.critical(_parent(kw),title,str(message))
-def askyesno(title,message,**kw):return W.QMessageBox.question(_parent(kw),title,str(message),W.QMessageBox.Yes|W.QMessageBox.No,W.QMessageBox.No)==W.QMessageBox.Yes
+    c=W.QColorDialog.getColor(G.QColor(color or kw.get("initialcolor") or "#ffffff"),_parent(kw),tr(kw.get("title","Elegir color")));return ((c.red(),c.green(),c.blue()),c.name()) if c.isValid() else (None,None)
+def showinfo(title,message,**kw):return W.QMessageBox.information(_parent(kw),tr(title),_localize_message(message))
+def showwarning(title,message,**kw):return W.QMessageBox.warning(_parent(kw),tr(title),_localize_message(message))
+def showerror(title,message,**kw):return W.QMessageBox.critical(_parent(kw),tr(title),_localize_message(message))
+def askyesno(title,message,**kw):return W.QMessageBox.question(_parent(kw),tr(title),_localize_message(message),W.QMessageBox.Yes|W.QMessageBox.No,W.QMessageBox.No)==W.QMessageBox.Yes
 def askyesnocancel(title,message,**kw):
-    r=W.QMessageBox.question(_parent(kw),title,str(message),W.QMessageBox.Yes|W.QMessageBox.No|W.QMessageBox.Cancel,W.QMessageBox.Cancel);return None if r==W.QMessageBox.Cancel else r==W.QMessageBox.Yes
+    r=W.QMessageBox.question(_parent(kw),tr(title),_localize_message(message),W.QMessageBox.Yes|W.QMessageBox.No|W.QMessageBox.Cancel,W.QMessageBox.Cancel);return None if r==W.QMessageBox.Cancel else r==W.QMessageBox.Yes
 def install():
     """Explicit process-local import adapter. No system Python modifications."""
     # Import PIL's real ImageTk before replacing Tk. Adapt only photo construction.

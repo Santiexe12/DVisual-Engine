@@ -3,3 +3,6 @@ Windows: extraer juntos DVisualStudio_Setup.exe, DVisualStudio_payload.zip y des
 
 Fuentes: setup_online.ps1 (motor y GUI), launch_setup.ps1 (verifica script), build_setup.py/make_exe.py (launcher PE), build_app_launchers.py (lanzadores propios), package_online_windows.py (build íntegro) y runtime_prepare.py (preparación compartida en el árbol de la suite). El icono y banners originales de esta edición se reproducen con generate_draft_icon.py y generate_theme_art.py. Los antiguos scripts offline se mantienen como referencia privada de mantenimiento, no como vía de distribución pública.
 Linux: package_online_linux.py y linux/online_start.sh; ver docs/LINUX.md.
+
+## Alpha 0.24: idioma
+El asistente online de Windows y la preparación inicial de Linux ofrecen Español / English; guardan la preferencia del usuario antes de iniciar el entorno privado. La interfaz y los avisos usan la preferencia, mientras los manifiestos, hash, eventos técnicos y rollback conservan sus contratos. La validación de Windows real sigue pendiente; véase docs/I18N.md.

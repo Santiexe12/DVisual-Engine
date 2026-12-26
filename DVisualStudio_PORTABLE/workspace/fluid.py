@@ -4,6 +4,7 @@ import time
 import math
 from pathlib import Path
 from qtui.binding import C,G,W,Qt
+from dvisual_i18n import tr, message, localized_search
 from qtui.bridge import invoke
 from edie.catalog import GROUPS,TOOLS
 from .board import CATEGORIES,matching_keys,normalize
@@ -40,7 +41,7 @@ def label(p,hud,x,y,w,h,text,size=13,bold=False,color='#f6fbff',align=Qt.AlignLe
     f.setBold(bold)
     p.setFont(f)
     p.setPen(Color(color))
-    p.drawText(R(x,y,w,h),align|Qt.AlignVCenter,p.fontMetrics().elidedText(text,Qt.ElideRight,int(w)))
+    p.drawText(R(x,y,w,h),align|Qt.AlignVCenter,p.fontMetrics().elidedText(str(message(text)),Qt.ElideRight,int(w)))
 
 class Control(W.QAbstractButton):
     def __init__(self,hud,parent,title,fn,kind='button',key=None):
@@ -50,9 +51,9 @@ class Control(W.QAbstractButton):
         self.key=key
         self.selected=False
         self.heat=self.press=0.
-        self.setText(title)
-        self.setAccessibleName(title)
-        self.setToolTip('Contraer o ampliar barra' if key=='menu' else title)
+        self.setText(tr(title))
+        self.setAccessibleName(tr(title))
+        self.setToolTip(tr('Contraer o ampliar barra' if key=='menu' else title))
         self.setCursor(Qt.PointingHandCursor)
         self.setFocusPolicy(Qt.StrongFocus)
         self.clicked.connect(lambda checked=False:invoke(fn))
@@ -169,7 +170,7 @@ class Dashboard(W.QWidget):
                 self.icons[k]=reader.read()
         self.setAttribute(Qt.WA_OpaquePaintEvent)
         self.search=W.QLineEdit(self)
-        self.search.setPlaceholderText('Buscar estudios y herramientas…')
+        self.search.setPlaceholderText(tr('Buscar estudios y herramientas…'))
         self.search.setAccessibleName('Búsqueda global')
         self.search.setClearButtonEnabled(True)
         self.search.setMaxLength(150)
@@ -202,7 +203,7 @@ class Dashboard(W.QWidget):
         for k in [*info,*TOOLS]:
             title,desc=(info[k][0],info[k][2]) if k in info else TOOLS[k][:2]
             card=self.cards[k]=Control(self,self.content,title,lambda key=k:self.run(key),'card',k)
-            card.setToolTip(desc)
+            card.setToolTip(message(desc))
             if k in info:
                 self.stars[k]=Control(self,card,'Favorito · '+title,lambda key=k:self.favorite(key),'star')
                 self.guides[k]=Control(self,card,'Guía',lambda key=k:app.guide(key),'guide')
@@ -300,7 +301,7 @@ class Dashboard(W.QWidget):
         self.sample=(now,cur)
         if self.toast and now>=self.until:self.toast=''
         music='Pausar música' if self.app.music.active else 'Música'
-        if self.nav['music'].text()!=music:self.nav['music'].setText(music)
+        if self.nav['music'].text()!=music:self.nav['music'].setText(tr(music))
         self.update(0,self.height()-42,self.width(),42)
 
     def first(self):
@@ -365,7 +366,7 @@ class Dashboard(W.QWidget):
         elif self.section=='recent':keys=[r['studio'] for r in self.state['recent_launches']]
         elif self.section=='alltools':keys=list(TOOLS)
         elif query.strip() and self.category=='all':
-            keys.extend(k for k,v in TOOLS.items() if all(word in normalize(' '.join(v[:2])) for word in normalize(query).split()))
+            keys.extend(k for k,v in TOOLS.items() if all(word in normalize(' '.join(localized_search(s) for s in v[:2])) for word in normalize(query).split()))
         self.keys=keys
         self.jobs.pop((self,'slide'),None)
         self.slide=float(list(self.tabs).index(self.category))

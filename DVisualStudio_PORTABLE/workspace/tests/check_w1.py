@@ -39,7 +39,7 @@ class W1(unittest.TestCase):
     def test_windows_entries(self):
         for key in STUDIOS:
             argv,cwd,env=launcher.launch_spec(key,"nt")
-            self.assertTrue((cwd/argv[-1]).is_file());self.assertTrue(Path(env["PYTHONPATH"]).is_dir())
+            self.assertTrue((cwd/argv[-1]).is_file());self.assertTrue(all(Path(p).is_dir() for p in env["PYTHONPATH"].split(os.pathsep)))
     @unittest.skipUnless(GUI,"Requires real Tk display")
     def test_gui(self):
         import tkinter as tk

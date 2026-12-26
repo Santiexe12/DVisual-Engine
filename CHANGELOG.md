@@ -1,6 +1,13 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
+## 0.24 Alpha — internacionalización (2026-12-25)
+- Español e inglés seleccionables en Ajustes y persistentes por usuario, con búsqueda bilingüe.
+- Catálogo local compartido por Workspace, nueve estudios, guías y las veinte herramientas D’evil/EDIE; adaptadores de presentación Qt/Tk.
+- Selector en instaladores Windows/Linux, progreso, avisos de arranque y diagnósticos localizados; códigos de diagnóstico y datos de proyectos sin migración.
+- Sin dependencias nuevas; se mantienen el aislamiento, SHA-256, perfiles de bajo consumo, GPL-3.0-or-later y los avisos existentes.
+- Validación de interfaz Qt5 sin cámara ni motores externos, pruebas de catálogo e integridad. La cobertura de mensajes dinámicos heredados y la instalación nativa quedan documentadas en [I18N](docs/I18N.md); versión Alpha, no estable.
+
 ## 0.23 Alpha — edición open source (2026-12-25)
 - Procedencia y hashes de los assets CC0, temas procedurales y datos sintéticos NPC.
 - Excluye materiales históricos sin autorización y usa un icono provisional. Media Studio conserva el uso de archivos propios sin requerir pistas de demostración históricas.

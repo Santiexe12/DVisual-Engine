@@ -2,6 +2,7 @@
 from __future__ import annotations
 import os,sys,subprocess,tkinter as tk
 from tkinter import ttk,filedialog,messagebox
+from dvisual_i18n import language,set_language,tr,message,install_ui
 from pathlib import Path
 from .model import Store,THEMES
 from .custom import placement
@@ -30,10 +31,11 @@ def open_directory(path):
     else:subprocess.Popen(["xdg-open",str(p)])
 class Workspace:
     def __init__(self,root,controller,store=None):
+        install_ui()
         self.root=root;self.controller=controller;self.store=store or Store(HOME/"workspace.json")
         self.music=Music(self.store.assets);self.music.configure(self.store.state["layout"]["music"]);self.resume_music=False;self.editor=None;self.board=None;self.redraw_job=None;self.redraw_reset=False;self.closing=False
         self.page="home";self.category="all";self.settings_win=None;self.query=tk.StringVar();self.buttons=[];self.nav={};self.columns=2;self.last_active=object()
-        self.root.title("D’Visual Studio — Workspace | Alpha 0.23 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title("D’Visual Studio — Workspace | Alpha 0.24 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.root.geometry(f"{min(1320,max(840,root.winfo_screenwidth()-60))}x{min(850,max(590,root.winfo_screenheight()-100))}")
         self.root.minsize(820,590)
         self.root.protocol("WM_DELETE_WINDOW",self.close)
@@ -134,7 +136,7 @@ class Workspace:
         tk.Frame(bottom,bg=c["border"],height=1).pack(fill="x",pady=(0,5))
         self.status=self.label(bottom,"",9,color=c["green"],bg=c["sidebar"],anchor="w",wraplength=side_width-26,justify="left");self.status.pack(fill="x",padx=5,pady=(2,4))
         self.diag=self.button(bottom,"Diagnóstico",self.diagnostics,bg=c["sidebar"],anchor="w");self.diag.configure(pady=4,padx=7);self.diag.pack(fill="x")
-        self.label(bottom,"Alpha 0.23 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
+        self.label(bottom,"Alpha 0.24 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
         tk.Frame(side,bg=c["border"],height=1).pack(fill="x",padx=12,pady=(8,6))
         self.label(side,"ACCESO A ESTUDIOS",8,color=c["muted"],bold=True,bg=c["sidebar"]).pack(anchor="w",padx=13,pady=(0,3))
         studio_area=tk.Frame(side,bg=c["sidebar"]);studio_area.pack(fill="both",expand=True)
@@ -251,8 +253,14 @@ class Workspace:
         self.gallery=Gallery(self)
     def open_settings(self):
         if self.settings_win and self.settings_win.winfo_exists():self.settings_win.lift();return
-        c=self.c;w=tk.Toplevel(self.root);w.title("Ajustes de DVisual");w.transient(self.root);w.configure(bg=c["bg"]);w.geometry("390x375");self.settings_win=w
+        c=self.c;w=tk.Toplevel(self.root);w.title("Ajustes de DVisual");w.transient(self.root);w.configure(bg=c["bg"]);w.geometry("440x465");self.settings_win=w
         self.label(w,"Ajustes y herramientas",16,bold=True).pack(anchor="w",padx=16,pady=(15,8))
+        self.label(w,"Idioma / Language",11,bold=True).pack(anchor="w",padx=16,pady=(4,2))
+        bar=tk.Frame(w,bg=c["bg"]);bar.pack(fill="x",padx=16,pady=(1,8))
+        for code,name in (("es","Español"),("en","English")):
+            btn=self.button(bar,name,lambda k=code:self.change_language(k,w),primary=language()==code)
+            btn.pack(side="left",fill="x",expand=True,padx=(0,5))
+        self.label(w,"Se aplica a Inicio y a los estudios que abras después.",9,color=c["muted"],wraplength=390).pack(anchor="w",padx=16,pady=(0,4))
         def action(fn):
             w.destroy();self.settings_win=None;fn()
         rows=[("Personalizar interfaz",self.open_editor),("Diagnóstico y reparación",self.diagnostics),("Abrir registros",lambda:self.open_dir(HOME/"logs")),("Siguiente pista",self.next_music),("Primeros pasos",self.guide)]
@@ -260,6 +268,25 @@ class Workspace:
             b=self.button(w,label,lambda f=fn:action(f),anchor="w");b.pack(fill="x",padx=16,pady=3)
             if fn==self.diagnostics and self.controller.active():b.config(state="disabled")
         self.button(w,"Cerrar",w.destroy).pack(anchor="e",padx=16,pady=9)
+    def change_language(self,code,window):
+        if code==language():return
+        if self.controller.active():
+            messagebox.showinfo("Idioma / Language","Guarda y cierra primero el estudio actual.",parent=window);return
+        # Do not destroy another live editor or dialog; they may hold unsaved changes.
+        other=[c for c in self.root.winfo_children() if isinstance(c,tk.Toplevel) and c is not window and c.winfo_exists()]
+        if other:
+            messagebox.showinfo("Idioma / Language","Cierra las otras ventanas antes de cambiar el idioma.",parent=window);return
+        try:set_language(code)
+        except OSError as e:
+            messagebox.showerror("Idioma / Language",message("No se pudo guardar la preferencia. Puedes continuar.\n"+str(e)),parent=window);return
+        if getattr(tk,"_DV_QT",False):
+            from qtui.bridge import refresh_locale
+            refresh_locale()
+        window.destroy();self.settings_win=None
+        self.root.title("D’Visual Studio — Workspace | Alpha 0.24 · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.render_shell()
+        self.open_settings()
+
     def filter_change(self,*_):
         if self.page in ("home","studios") and self.board:self.schedule_render(85)
     def render_page(self):

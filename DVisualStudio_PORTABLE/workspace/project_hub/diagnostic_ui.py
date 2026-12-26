@@ -1,6 +1,12 @@
 import tkinter as tk
 from tkinter import ttk,messagebox
 import queue,threading
+from dvisual_i18n import message, tr
+
+_STATUS_LABELS={"READY":"Listo","BLOCKED":"Bloqueado","WARNING":"Advertencia","UNKNOWN":"Desconocido","NOT_RUN":"No ejecutado"}
+def status_label(value):
+    label=_STATUS_LABELS.get(value)
+    return f"{tr(label)} ({value})" if label else value
 from .diagnostics import inspect,repair_intent
 
 class DiagnosticWindow:
@@ -44,10 +50,10 @@ class DiagnosticWindow:
             self.busy=False;self.stop.configure(state="disabled");self.repair.configure(state="normal")
             if k=="error":self.status.set(v);return
             self.rows=v;self.status.set("Diagnóstico finalizado · "+str(sum(r["status"]=="READY" for r in v))+" correctas · "+str(sum(r["status"] not in ("READY","NOT_RUN","WARNING","UNKNOWN") for r in v))+" errores")
-            for row in v:self.out.insert("end",f'{row["status"]} · {row["summary"]}\n{row["next_action"]}\n{row["issue_code"]} · {row["technical_detail"]}\n\n')
+            for row in v:self.out.insert("end",f'{status_label(row["status"])} · {message(row["summary"])}\n{message(row["next_action"])}\n{row["issue_code"]} · {message(row["technical_detail"])}\n\n')
         if self.busy:self.w.after(100,self.poll)
     def copy(self):
-        msg="\n".join(f'{r["status"]} · {r["issue_code"]} · {r["summary"]} · {r["next_action"]}' for r in self.rows)
+        msg="\n".join(f'{r["status"]} · {r["issue_code"]} · {message(r["summary"])} · {message(r["next_action"])}' for r in self.rows)
         self.w.clipboard_clear();self.w.clipboard_append(msg);self.status.set("Resultado copiado")
     def do_repair(self):
         if self.busy or self.ctl.active():return

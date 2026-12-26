@@ -4,5 +4,7 @@ try {
  . (Join-Path (Get-Location).ProviderPath 'desktop/process_runner.ps1')
  Start-DVisualApplication
 } catch {
- [void][Windows.Forms.MessageBox]::Show($_.Exception.Message,'DVisual Studio')
+  $message=$_.Exception.Message
+ if(Get-Command Format-DVisualError -ErrorAction SilentlyContinue){$message=Format-DVisualError $message}
+ [void][Windows.Forms.MessageBox]::Show($message,'DVisual Studio')
 }

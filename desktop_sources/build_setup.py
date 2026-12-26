@@ -26,18 +26,18 @@ $log=Join-Path ([IO.Path]::GetTempPath()) 'DVisualStudio_Setup_startup.log'
 function Log([string]$s){{try{{Add-Content -LiteralPath $log -Encoding UTF8 -Value ("{{0:yyyy-MM-dd HH:mm:ss}} {{1}}" -f [DateTime]::Now,$s)}}catch{{}}}}
 try{{
  Log 'Bootstrap started.'
- Write-Host 'DVisual Studio Setup - iniciando...'
+ Write-Host 'DVisual Studio Setup - iniciando / starting...'
  $p=Join-Path (Get-Location).ProviderPath 'desktop_sources/launch_setup.ps1'
  $b=[IO.File]::ReadAllBytes($p)
  $s=[Security.Cryptography.SHA256]::Create()
  try{{$h=[BitConverter]::ToString($s.ComputeHash($b)).Replace('-','').ToLowerInvariant()}}finally{{$s.Dispose()}}
- if($h -ne '{launcher_hash}'){{throw 'El lanzador no corresponde al paquete. Extrae el ZIP completo.'}}
+ if($h -ne '{launcher_hash}'){{throw 'El lanzador no corresponde al paquete. Extrae el ZIP completo. / Launcher mismatch. Extract the complete ZIP.'}}
  $run=[ScriptBlock]::Create([Text.Encoding]::UTF8.GetString($b))
  if($console){{& $run -ConsoleMode}}else{{
   try{{& $run}}catch{{
    Log ('GUI: '+($_ | Out-String))
-   Write-Host ('No se pudo abrir el asistente: '+$_.Exception.Message)
-   Write-Host 'Abre el registro de error desde el instalador.'
+   Write-Host ('No se pudo abrir el asistente / Could not open setup: '+$_.Exception.Message)
+   Write-Host 'Abre el registro de error / Open the error log.'
    if($diagnosticMode){{& $run -ConsoleMode}}else{{throw}}
   }}
  }}
@@ -46,8 +46,8 @@ try{{
  Log ('ERROR: '+$diagnostic)
  [Console]::Error.WriteLine($diagnostic)
  try{{Add-Type -AssemblyName System.Windows.Forms;[void][Windows.Forms.MessageBox]::Show($_.Exception.Message+"
-Registro: "+$log,'DVisual Studio Setup')}}catch{{}}
- Write-Host ('Registro: '+$log)
+Registro / Log: "+$log,'DVisual Studio Setup')}}catch{{}}
+ Write-Host ('Registro / Log: '+$log)
  exit 1
 }}"""
 
@@ -62,12 +62,12 @@ def bat(name, console):
     assert len(args) < 7500
     content = (
         '@echo off\r\nsetlocal\r\n'
-        'pushd "%~dp0" || (echo No se puede acceder a la carpeta del ZIP.& pause & exit /b 1)\r\n'
+        'pushd "%~dp0" || (echo No se puede acceder a la carpeta del ZIP / Cannot access ZIP folder.& pause & exit /b 1)\r\n'
         'echo DVisual Studio Setup\r\n'
         '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" ' + args + '\r\n'
         'set "DV_RESULT=%ERRORLEVEL%"\r\npopd\r\n'
-        'if not "%DV_RESULT%"=="0" echo Error de instalacion: %DV_RESULT%\r\n'
-        'echo Registro: %TEMP%\\DVisualStudio_Setup_startup.log\r\n'
+        'if not "%DV_RESULT%"=="0" echo Error de instalacion / Setup error: %DV_RESULT%\r\n'
+        'echo Registro / Log: %TEMP%\\DVisualStudio_Setup_startup.log\r\n'
         'pause\r\nexit /b %DV_RESULT%\r\n'
     )
     (root / name).write_bytes(content.encode('ascii'))

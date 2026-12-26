@@ -1,5 +1,6 @@
 """Canvas-first launcher page. No full-size opaque content window hides wallpaper."""
 from __future__ import annotations
+from dvisual_i18n import localized_search
 import tkinter as tk
 from tkinter import font as tkfont
 from .custom import placement
@@ -15,21 +16,21 @@ CATEGORIES=(
     ("resources","Recursos",("optimization","asset","folder_optimizer")),
 )
 SEARCH_WORDS={
-    "character":"humano persona ropa avatar rig esqueleto modelado personaje 3d",
-    "motion":"mocap cámara video grabar captura cuerpo manos",
-    "animation":"retarget clip esqueleto movimiento fbx glb",
-    "facial":"cara rostro boca labios visemas lipsync expresion",
-    "voice":"tts texto voz audio wav dialogo sintetizar",
-    "npc":"mapa población rutas horarios navegación personaje no jugador",
-    "optimization":"lod rendimiento móvil reducir poligonos texturas",
-    "asset":"biblioteca modelo sonido recurso imagen",
-    "folder_optimizer":"carpetas limpiar duplicados cuarentena restaurar godot",
+    "character":"humano persona ropa avatar rig esqueleto modelado personaje 3d human person clothing avatar rig skeleton modeling character",
+    "motion":"mocap cámara video grabar captura cuerpo manos camera video recording capture body hands",
+    "animation":"retarget clip esqueleto movimiento fbx glb skeleton movement animation",
+    "facial":"cara rostro boca labios visemas lipsync expresion face mouth lips expression",
+    "voice":"tts texto voz audio wav dialogo sintetizar speech text voice dialogue synthesize",
+    "npc":"mapa población rutas horarios navegación personaje no jugador map population routes schedule navigation nonplayer",
+    "optimization":"lod rendimiento móvil reducir poligonos texturas performance mobile reduce polygons textures",
+    "asset":"biblioteca modelo sonido recurso imagen library model sound assets image",
+    "folder_optimizer":"carpetas limpiar duplicados cuarentena restaurar godot folders clean duplicates quarantine restore",
 }
 def normalize(text):
     return "".join(x for x in unicodedata.normalize("NFKD",text.casefold()) if not unicodedata.combining(x))
 def matching_keys(layout,info,category,query):
     q=normalize(query.strip());allowed=next((ks for k,_,ks in CATEGORIES if k==category),())
-    return [k for k in layout["studio_order"] if (not allowed or k in allowed) and (layout["tiles"][k]["visible"] or bool(q)) and all(word in normalize(" ".join(info[k][:3])+" "+SEARCH_WORDS[k]+" "+layout["tiles"][k]["group"]) for word in q.split())]
+    return [k for k in layout["studio_order"] if (not allowed or k in allowed) and (layout["tiles"][k]["visible"] or bool(q)) and all(word in normalize(" ".join(localized_search(s) for s in info[k][:3])+" "+SEARCH_WORDS[k]+" "+layout["tiles"][k]["group"]) for word in q.split())]
 
 def grid_geometry(width, preferred, wallpaper, scale=100):
     """Margins and responsive card widths, without changing saved LEGO order."""

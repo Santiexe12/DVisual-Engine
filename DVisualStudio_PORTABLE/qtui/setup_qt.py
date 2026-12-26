@@ -26,6 +26,8 @@ def setup(offline=False):
         subprocess.run([str(py),"-c","from PySide6.QtWidgets import QApplication,QLabel; a=QApplication([]); print(QLabel('Qt OK').text())"],env=env,stdout=log,stderr=subprocess.STDOUT,check=True,creationflags=FLAGS)
 def main():
     sys.path.insert(0,str(ROOT))
+    from dvisual_i18n import install_ui
+    install_ui()
     from bundled_runtime import active
     if active():
         import tkinter as tk

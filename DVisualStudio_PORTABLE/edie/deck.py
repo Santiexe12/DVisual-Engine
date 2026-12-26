@@ -3,6 +3,7 @@ import os,sys,subprocess,uuid,json
 import tkinter as tk
 from tkinter import filedialog,messagebox
 from .catalog import GROUPS,TOOLS
+from dvisual_i18n import tr
 
 class Deck:
     def __init__(self,panel):
@@ -103,7 +104,7 @@ class Deck:
         self.panel.refresh.configure(state='disabled')
         for *_,b in self.rows:b.configure(state='disabled')
         self.prepare.configure(state='disabled')
-        self.status.configure(text='En ejecución · '+(TOOLS[key][0] if key in TOOLS else 'Preparar dependencias'))
+        self.status.configure(text=tr('En ejecución')+' · '+tr(TOOLS[key][0] if key in TOOLS else 'Preparar dependencias'))
         self.w.after(300,self.poll)
     def poll(self):
         if self.proc.poll() is None:

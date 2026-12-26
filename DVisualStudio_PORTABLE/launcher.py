@@ -1,4 +1,4 @@
-"""D'Visual Studio Alpha 0.23 — workspace local de nueve módulos."""
+"""D'Visual Studio Alpha 0.24 — workspace local de nueve módulos."""
 import os
 import sys
 import subprocess
@@ -35,7 +35,7 @@ def launch_spec(module, platform=None):
     """Resolver la entrada sin modificar variables de otros módulos."""
     folder, _, _, bat, py = MODULES[module]
     cwd = ROOT / folder
-    env = dict(os.environ, PYTHONPATH=str(cwd if module in ("asset","folder_optimizer","voice") else cwd / "src"), PYTHONNOUSERSITE="1")
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join((str(ROOT),str(cwd if module in ("asset","folder_optimizer","voice") else cwd / "src"))), PYTHONNOUSERSITE="1")
     if (platform or os.name) == "nt":
         bat_cwd = ROOT if module == "optimization" else cwd
         entry = bat_cwd / bat
@@ -68,6 +68,8 @@ class ModuleLauncher:
         if os.name == "nt" or active() or handoff or native:
             argv,cwd,env=[sys.executable,str(ROOT/"desktop_manager.py"),"--module",module],ROOT,dict(os.environ)
         else:argv,cwd,env=launch_spec(module)
+        from dvisual_i18n import language
+        env["DV_LANGUAGE"]=language()
         if handoff:env["DV_HANDOFF_ID"]=handoff
         if native:env["DV_NATIVE_PROJECT"]=native
         extra = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
@@ -76,6 +78,14 @@ class ModuleLauncher:
 
 
 def main():
+    # Optional when this core is distributed independently of DVisual Studio.
+    from pathlib import Path as _LocalePath
+    import sys as _locale_sys
+    _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)
+    if _locale_root is not None:
+        if str(_locale_root) not in _locale_sys.path:_locale_sys.path.insert(0,str(_locale_root))
+        from dvisual_i18n import install_ui
+        install_ui()
     from workspace.ui import Workspace
     classic_windows=os.name=="nt" and not getattr(tk,"_DV_QT",False)
     if os.name=="nt":

@@ -7,9 +7,9 @@ $root=(Get-Location).Path
 $payload=Join-Path $root 'DVisualStudio_payload.zip'
 $expected='fd8d8c45f9c3637d8a308db168af84172c3171137e80dbc9a301a03a8f9e57ee'
 $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-$dest=Join-Path $parent 'Alpha_0.23_Open'
+$dest=Join-Path $parent 'Alpha_0.24_Open'
 $logDir=Join-Path $parent 'logs'
-$log=Join-Path $logDir 'setup-0.23-online.log'
+$log=Join-Path $logDir 'setup-0.24-online.log'
 
 # All filesystem work runs in a separate runspace. UI receives only progress events.
 $workerCode=@'
@@ -195,7 +195,7 @@ try{
  }else{Record 'Prueba de arranque nativa no ejecutada: entorno de prueba no Windows.'}
  $phase='preparación del reemplazo';Record ('Fase: '+$phase)
  Report 80 "Instalando D’Visual Studio" 'Conservando los proyectos y la configuración del usuario.'
- Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.23'
+ Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.24'
  # A deterministic version directory allows a previously completed alternate
  # installation to be reused even while the older directory is still locked.
  $alternate=Join-Path $parent ((Split-Path -Leaf $originalDest)+'_'+$expected.Substring(0,12))
@@ -205,7 +205,7 @@ try{
  }
  if(!$reuse -and (Test-Path -LiteralPath $dest)){
   $phase='respaldo de instalación existente';Record ('Fase: '+$phase)
-  $candidate=Join-Path $parent ('respaldo-0.23-'+[guid]::NewGuid().ToString())
+  $candidate=Join-Path $parent ('respaldo-0.24-'+[guid]::NewGuid().ToString())
   try{
    Move-InstallDirectory $dest $candidate
    $backup=$candidate
@@ -298,6 +298,187 @@ try{
 }
 '@
 
+# Localized presentation; canonical worker operations and hashes remain unchanged.
+$script:dvLang='es'
+$script:dvPreference=$null
+if($env:LOCALAPPDATA){
+ $script:dvPreference=Join-Path $env:LOCALAPPDATA 'DVisualDesktop/language.txt'
+ if(Test-Path -LiteralPath $script:dvPreference -PathType Leaf){
+  try{if((Get-Item -LiteralPath $script:dvPreference).Length -le 16){$saved=[IO.File]::ReadAllText($script:dvPreference).Trim();if($saved -in @('es','en')){$script:dvLang=$saved}}}catch{}
+ }
+}
+if($env:DV_LANGUAGE -in @('es','en')){$script:dvLang=$env:DV_LANGUAGE}
+$script:dvMessages=[System.Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+$script:dvMessages['Inicio']='Home'
+$script:dvMessages['Abrir']='Open'
+$script:dvMessages['Abrir carpeta']='Open folder'
+$script:dvMessages['Crear']='Create'
+$script:dvMessages['Cancelar']='Cancel'
+$script:dvMessages['Finalizar']='Finish'
+$script:dvMessages['Volver']='Back'
+$script:dvMessages['Continuar']='Continue'
+$script:dvMessages['Reintentar']='Retry'
+$script:dvMessages['Reparar']='Repair'
+$script:dvMessages['Añadir']='Add'
+$script:dvMessages['No']='No'
+$script:dvMessages['Error']='Error'
+$script:dvMessages["Bienvenido a D’Visual Studio"]="Welcome to D’Visual Studio"
+$script:dvMessages['Configuración']='Configuration'
+$script:dvMessages['Color']='Color'
+$script:dvMessages['Carpeta']='Folder'
+$script:dvMessages['Archivo']='File'
+$script:dvMessages['Ruta']='Path'
+$script:dvMessages['Ruta inválida']='Invalid path'
+$script:dvMessages['Registro']='Log'
+$script:dvMessages['Descarga']='Download'
+$script:dvMessages['No se pudo guardar']='Could not save'
+$script:dvMessages['No se pudo']='Could not complete'
+$script:dvMessages['Zoom']='Zoom'
+$script:dvMessages['Destino']='Destination'
+$script:dvMessages['Inventario']='Inventory'
+$script:dvMessages['publicación']='publication'
+$script:dvMessages["D’Visual Studio | Instalación"]="D’Visual Studio | Setup"
+$script:dvMessages['INSTALACIÓN']='INSTALLATION'
+$script:dvMessages['Nueve estudios para crear personajes, movimiento, voz y recursos para videojuegos.']='Nine studios for creating game characters, motion, voices and assets.'
+$script:dvMessages['Tu espacio de creación']='Your creative workspace'
+$script:dvMessages['Tus proyectos y preferencias se conservan.']='Your projects and preferences are preserved.'
+$script:dvMessages['No requiere permisos de administrador. La primera apertura incluye una guía; puedes aprender a tu ritmo.']='No administrator permissions required. First launch includes a guide; learn at your own pace.'
+$script:dvMessages['Configuración de instalación']='Installation settings'
+$script:dvMessages['Elige los accesos y cómo quieres iniciar la aplicación.']='Choose shortcuts and how you want to launch the application.'
+$script:dvMessages['Carpeta de instalación']='Installation folder'
+$script:dvMessages['Si la instalación está ocupada, se instalará en una carpeta nueva.']='If the installation is in use, a new folder will be used.'
+$script:dvMessages['Instalación nueva: se mantienen las versiones anteriores.']='New installation: previous versions are retained.'
+$script:dvMessages['Crear icono de DVisual Studio en el escritorio']='Create a DVisual Studio desktop shortcut'
+$script:dvMessages['Abre DVisual desde este icono, sin usar comandos.']='Open DVisual from this icon, without commands.'
+$script:dvMessages['Añadir al menú Inicio']='Add to Start menu'
+$script:dvMessages['La primera instalación descarga ~460 MB de bibliotecas verificadas. Necesitas Internet y 3 GB libres. No necesitas Python ni comandos.']='First installation downloads ~460 MB of verified libraries. Internet and 3 GB free are required. No system Python or commands needed.'
+$script:dvMessages['Python, Qt y bibliotecas incluidos. No se necesitan descargas de dependencias ni comandos.']='Python, Qt and libraries included. No dependency downloads or commands required.'
+$script:dvMessages["Instalando D’Visual Studio"]="Installing D’Visual Studio"
+$script:dvMessages['Espera mientras se verifican y preparan los archivos.']='Wait while files are verified and prepared.'
+$script:dvMessages['Preparando la instalación...']='Preparing installation...'
+$script:dvMessages['Verificando los requisitos del paquete.']='Checking package requirements.'
+$script:dvMessages['No cierres el instalador hasta que finalice. Si existe una instalación previa, se conservará un respaldo.']='Do not close setup until it finishes. An existing installation will be backed up.'
+$script:dvMessages['INSTALACIÓN COMPLETA']='INSTALLATION COMPLETE'
+$script:dvMessages['Todo listo.']='All set.'
+$script:dvMessages["D’Visual Studio está instalado. Al abrirlo encontrarás la bienvenida y las guías de cada estudio."]="D’Visual Studio is installed. When opened, you will find the welcome screen and studio guides."
+$script:dvMessages['Carpeta instalada']='Installed folder'
+$script:dvMessages["Abrir D’Visual Studio al finalizar"]="Open D’Visual Studio when finished"
+$script:dvMessages['Ver carpeta']='View folder'
+$script:dvMessages['Ver registro']='View log'
+$script:dvMessages['Instalar']='Install'
+$script:dvMessages['Instalando...']='Installing...'
+$script:dvMessages['Verificando el paquete.']='Verifying the package.'
+$script:dvMessages['NO SE COMPLETÓ']='NOT COMPLETED'
+$script:dvMessages['No se pudo instalar']='Installation failed'
+$script:dvMessages['Consulta el registro. Si fue necesario reparar, se conservó el respaldo.']='Check the log. If repair was needed, the backup was retained.'
+$script:dvMessages['La suite se instaló correctamente. Tus proyectos y entornos existentes siguen disponibles.']='The suite was installed successfully. Your existing projects and environments remain available.'
+$script:dvMessages['No hay registro todavía.']='No log yet.'
+$script:dvMessages['Bienvenida']='Welcome'
+$script:dvMessages['Instalación']='Installation'
+$script:dvMessages['Finalización']='Completion'
+$script:dvMessages['Comprobando entorno privado']='Checking private environment'
+$script:dvMessages['Verificando el paquete']='Verifying package'
+$script:dvMessages['Comprobando SHA-256 del ZIP.']='Checking ZIP SHA-256.'
+$script:dvMessages['Extrayendo archivos']='Extracting files'
+$script:dvMessages['Preparando una carpeta temporal independiente.']='Preparing a separate temporary folder.'
+$script:dvMessages['Extrayendo entorno privado']='Extracting private environment'
+$script:dvMessages['Python, Qt y motores de cálculo incluidos.']='Python, Qt and compute engines included.'
+$script:dvMessages['Validando archivos']='Validating files'
+$script:dvMessages['Comprobando el manifiesto de la aplicación.']='Checking the application manifest.'
+$script:dvMessages['Descargando Python privado']='Downloading private Python'
+$script:dvMessages['Descarga desde el proveedor, con SHA-256. No se instala Python global.']='Downloading from the provider with SHA-256 verification. No system Python installed.'
+$script:dvMessages['Preparando bibliotecas']='Preparing libraries'
+$script:dvMessages['Verificando entorno privado']='Verifying private environment'
+$script:dvMessages['Comprobando las bibliotecas descargadas.']='Checking downloaded libraries.'
+$script:dvMessages['Entorno privado verificado']='Private environment verified'
+$script:dvMessages['Probando el arranque']='Testing startup'
+$script:dvMessages['Probando Python privado, Qt, Tk, multimedia e identidad de Windows. Puede tardar unos minutos.']='Testing private Python, Qt, Tk, multimedia and Windows identity. This may take a few minutes.'
+$script:dvMessages['Conservando los proyectos y la configuración del usuario.']='Preserving projects and user settings.'
+$script:dvMessages['Instalando en otra carpeta']='Installing in another folder'
+$script:dvMessages['Se conserva la instalación que está en uso.']='The installation in use is retained.'
+$script:dvMessages['Creando accesos directos']='Creating shortcuts'
+$script:dvMessages['Aplicando las opciones elegidas.']='Applying selected options.'
+$script:dvMessages['Instalación completada']='Installation completed'
+$script:dvMessages['Los archivos de la aplicación están listos.']='Application files are ready.'
+$script:dvMessages['Inventario de runtime inválido.']='Invalid runtime inventory.'
+$script:dvMessages['Ruta inválida en el entorno privado.']='Invalid path in the private environment.'
+$script:dvMessages['Ruta fuera del entorno privado.']='Path outside the private environment.'
+$script:dvMessages['Entorno privado incompleto.']='Incomplete private environment.'
+$script:dvMessages['Falta DVisualStudio_payload.zip. Extrae todos los archivos del ZIP.']='DVisualStudio_payload.zip is missing. Extract every file from the ZIP.'
+$script:dvMessages['El paquete está dañado o no corresponde a esta versión.']='The package is damaged or does not match this version.'
+$script:dvMessages['La ruta de instalación existente no es una carpeta normal. No se modificará.']='The existing installation path is not a regular folder. It will not be modified.'
+$script:dvMessages['La carpeta existente no pertenece al instalador. No se sobrescribirá.']='The existing folder does not belong to setup. It will not be overwritten.'
+$script:dvMessages['Falta el entorno incluido.']='The included environment is missing.'
+$script:dvMessages['Manifiesto incompleto.']='Incomplete manifest.'
+$script:dvMessages['Ruta inválida en el manifiesto.']='Invalid path in the manifest.'
+$script:dvMessages['Tiempo límite al extraer Python.']='Python extraction timed out.'
+$script:dvMessages['No se pudo extraer Python privado.']='Could not extract private Python.'
+$script:dvMessages['Tiempo límite al preparar bibliotecas.']='Library preparation timed out.'
+$script:dvMessages['No se pudieron preparar las bibliotecas. Comprueba la conexión y consulta el registro.']='Could not prepare libraries. Check your connection and log.'
+$script:dvMessages['Tiempo límite al crear acceso directo de DVisual.']='DVisual shortcut creation timed out.'
+$script:dvMessages['No se pudo obtener el bloqueo de Setup. Cierra otros instaladores de DVisual Studio y reintenta.']='Could not acquire setup lock. Close other DVisual Studio installers and retry.'
+$script:dvMessages['Un archivo o carpeta está en uso o no es accesible. Cierra DVisual Studio y sus estudios. Luego reintenta.']='A file or folder is in use or inaccessible. Close DVisual Studio and its studios, then retry.'
+$script:dvMessages['Registro:']='Log:'
+$script:dvMessages['Descarga del intérprete dañada o diferente de la versión fijada.']='Interpreter download damaged or different from the pinned version.'
+$script:dvMessages['La reparación terminó correctamente. Se conservó la instalación anterior como respaldo.']='Repair completed successfully. The previous installation was retained as a backup.'
+$script:dvMessages['Actualización lista en una carpeta independiente. Cierra la instancia anterior antes de abrir la nueva. ']='Update ready in a separate folder. Close the previous instance before opening the new one. '
+$script:dvMessages['No se recibió confirmación de la instalación. ']='No installation confirmation was received. '
+$script:dvMessages['Cierra la instancia anterior antes de abrir la nueva.']='Close the previous instance before opening the new one.'
+function DV-Text([string]$text){
+ if($script:dvLang -ne 'en'){return $text}
+ if($script:dvMessages.ContainsKey($text)){return $script:dvMessages[$text]}
+ if($text -match '^(\d+) componentes comprobados$'){return "$($Matches[1]) components checked"}
+ if($text -match '^(\d+) de (\d+) archivos comprobados$'){return "$($Matches[1]) of $($Matches[2]) files checked"}
+ if($text -match '^(\d+) archivos comprobados$'){return "$($Matches[1]) files checked"}
+ if($text.StartsWith('Registro: ',[StringComparison]::Ordinal)){return 'Log: '+$text.Substring(10)}
+ if($text.StartsWith('Componente dañado: ',[StringComparison]::Ordinal)){return 'Damaged component: '+$text.Substring(19)}
+ if($text.StartsWith('Archivo dañado: ',[StringComparison]::Ordinal)){return 'Damaged file: '+$text.Substring(16)}
+ if($text.StartsWith('La prueba de arranque superó el tiempo límite. Se conserva la instalación anterior. Registro: ',[StringComparison]::Ordinal)){return 'Startup test timed out. The previous installation is retained. Log: '+$text.Substring(94)}
+ if($text.StartsWith('No se pudo iniciar un componente del entorno privado. Se conserva la instalación anterior. Registro: ',[StringComparison]::Ordinal)){return 'Could not start a private environment component. The previous installation is retained. Log: '+$text.Substring(101)}
+ if($text.StartsWith('Prueba de arranque incompleta: ',[StringComparison]::Ordinal)){return 'Incomplete startup test: '+$text.Substring(31)}
+ if($text.StartsWith('Acceso directo: ',[StringComparison]::Ordinal)){return 'Shortcut: '+$text.Substring(16)}
+ if($text.StartsWith('Se conserva la instalación anterior en el respaldo. No se pudo devolver a su carpeta. Consulta el registro. Respaldo: ',[StringComparison]::Ordinal)){return 'The previous installation is retained in the backup. Could not restore its folder. Check the log. Backup: '+$text.Substring(118)}
+ if($text.StartsWith('Actualización lista en una carpeta independiente. Cierra la instancia anterior antes de abrir la nueva. ',[StringComparison]::Ordinal)){return 'Update ready in a separate folder. Close the previous instance before opening the new one. '+$text.Substring(104)}
+ if($text.StartsWith('No se recibió confirmación de la instalación. ',[StringComparison]::Ordinal)){return 'No installation confirmation was received. '+$text.Substring(46)}
+ return $text
+}
+function Save-DVLanguage([string]$value){
+ $script:dvLang=$value;$env:DV_LANGUAGE=$value
+ if(!$script:dvPreference){return}
+ $temp=$null
+ try{
+  $dir=Split-Path -Parent $script:dvPreference
+  [void][IO.Directory]::CreateDirectory($dir)
+  $temp=Join-Path $dir ('.language-'+[guid]::NewGuid().ToString('N'))
+  [IO.File]::WriteAllText($temp,$value+[Environment]::NewLine,[Text.Encoding]::ASCII)
+  if([IO.File]::Exists($script:dvPreference)){[IO.File]::Replace($temp,$script:dvPreference,$null)}
+  else{[IO.File]::Move($temp,$script:dvPreference)}
+ }catch{Write-Warning 'Language preference could not be saved / No se pudo guardar el idioma.'}
+ finally{if($temp -and [IO.File]::Exists($temp)){[IO.File]::Delete($temp)}}
+}
+
+# Choose language before creating the four-page wizard. Cancel does not prepare files.
+$languageForm=[Windows.Forms.Form]::new()
+$languageForm.Text='DVisual Studio — Idioma / Language'
+$languageForm.ClientSize=[Drawing.Size]::new(340,150)
+$languageForm.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
+$languageForm.FormBorderStyle=[Windows.Forms.FormBorderStyle]::FixedDialog
+$languageForm.MaximizeBox=$false;$languageForm.MinimizeBox=$false
+$languageLabel=[Windows.Forms.Label]::new()
+$languageLabel.Text='Selecciona el idioma / Select language'
+$languageLabel.Location=[Drawing.Point]::new(18,18);$languageLabel.AutoSize=$true
+$languageChoice=[Windows.Forms.ComboBox]::new()
+$languageChoice.DropDownStyle=[Windows.Forms.ComboBoxStyle]::DropDownList
+$languageChoice.Location=[Drawing.Point]::new(18,50);$languageChoice.Width=300
+[void]$languageChoice.Items.Add('Español');[void]$languageChoice.Items.Add('English')
+$languageChoice.SelectedIndex=if($script:dvLang -eq 'en'){1}else{0}
+$languageOK=[Windows.Forms.Button]::new();$languageOK.Text='OK';$languageOK.Location=[Drawing.Point]::new(235,100);$languageOK.DialogResult=[Windows.Forms.DialogResult]::OK
+$languageForm.Controls.Add($languageLabel);$languageForm.Controls.Add($languageChoice);$languageForm.Controls.Add($languageOK)
+$languageForm.AcceptButton=$languageOK
+if($languageForm.ShowDialog() -ne [Windows.Forms.DialogResult]::OK){$languageForm.Dispose();return}
+Save-DVLanguage $(if($languageChoice.SelectedIndex -eq 1){'en'}else{'es'})
+$languageForm.Dispose()
+
 # Visual hierarchy: dark navy sidebar, light workspace, blue primary action.
 function Color([string]$hex){[Drawing.ColorTranslator]::FromHtml($hex)}
 $navy=Color '#101827';$navMuted=Color '#9EADC8';$blue=Color '#3269D6';$ink=Color '#152238';$muted=Color '#56667D';$light=Color '#F6F8FC';$line=Color '#DFE5EF';$white=[Drawing.Color]::White
@@ -309,18 +490,18 @@ function Panel-Ui($parentUi,[int]$x,[int]$y,[int]$w,[int]$h,$bg){
  $p=[Windows.Forms.Panel]::new();$p.Location=[Drawing.Point]::new($x,$y);$p.Size=[Drawing.Size]::new($w,$h);$p.BackColor=$bg;$parentUi.Controls.Add($p);$p
 }
 function Label-Ui($parentUi,[string]$text,[int]$x,[int]$y,[int]$w,[int]$h,[float]$size,$fg,[bool]$bold=$false){
- $l=[Windows.Forms.Label]::new();$l.Text=$text;$l.Location=[Drawing.Point]::new($x,$y);$l.Size=[Drawing.Size]::new($w,$h);$l.Font=Font-Ui $size $bold;$l.ForeColor=$fg;$l.BackColor=[Drawing.Color]::Transparent;$l.UseMnemonic=$false;$parentUi.Controls.Add($l);$l
+ $l=[Windows.Forms.Label]::new();$l.Text=(DV-Text $text);$l.Location=[Drawing.Point]::new($x,$y);$l.Size=[Drawing.Size]::new($w,$h);$l.Font=Font-Ui $size $bold;$l.ForeColor=$fg;$l.BackColor=[Drawing.Color]::Transparent;$l.UseMnemonic=$false;$parentUi.Controls.Add($l);$l
 }
 function Button-Ui($parentUi,[string]$text,[int]$x,[int]$y,[int]$w,[bool]$primary=$false){
- $b=[Windows.Forms.Button]::new();$b.Text=$text;$b.Location=[Drawing.Point]::new($x,$y);$b.Size=[Drawing.Size]::new($w,42);$b.Font=Font-Ui 10 $true;$b.FlatStyle=[Windows.Forms.FlatStyle]::Flat;$b.UseVisualStyleBackColor=$false
+ $b=[Windows.Forms.Button]::new();$b.Text=(DV-Text $text);$b.Location=[Drawing.Point]::new($x,$y);$b.Size=[Drawing.Size]::new($w,42);$b.Font=Font-Ui 10 $true;$b.FlatStyle=[Windows.Forms.FlatStyle]::Flat;$b.UseVisualStyleBackColor=$false
  if($primary){$b.BackColor=$blue;$b.ForeColor=$white;$b.FlatAppearance.BorderSize=0;$b.FlatAppearance.MouseOverBackColor=Color '#2859B9'}else{$b.BackColor=$white;$b.ForeColor=$ink;$b.FlatAppearance.BorderColor=$line;$b.FlatAppearance.MouseOverBackColor=$light}
  $parentUi.Controls.Add($b);$b
 }
 function Check-Ui($parentUi,[string]$text,[int]$x,[int]$y,[bool]$checked){
- $c=[Windows.Forms.CheckBox]::new();$c.Text=$text;$c.Location=[Drawing.Point]::new($x,$y);$c.Size=[Drawing.Size]::new(480,32);$c.Font=Font-Ui 10;$c.ForeColor=$ink;$c.Checked=$checked;$parentUi.Controls.Add($c);$c
+ $c=[Windows.Forms.CheckBox]::new();$c.Text=(DV-Text $text);$c.Location=[Drawing.Point]::new($x,$y);$c.Size=[Drawing.Size]::new(480,32);$c.Font=Font-Ui 10;$c.ForeColor=$ink;$c.Checked=$checked;$parentUi.Controls.Add($c);$c
 }
 $form=[Windows.Forms.Form]::new()
-$form.Text="D’Visual Studio | Instalación";$form.ClientSize=[Drawing.Size]::new(850,542);$form.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
+$form.Text=(DV-Text "D’Visual Studio | Instalación");$form.ClientSize=[Drawing.Size]::new(850,542);$form.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
 $form.FormBorderStyle=[Windows.Forms.FormBorderStyle]::FixedDialog;$form.MaximizeBox=$false;$form.MinimizeBox=$true;$form.BackColor=$white
 $form.Font=Font-Ui 10;$form.AutoScaleMode=[Windows.Forms.AutoScaleMode]::Dpi;$form.AutoScaleDimensions=[Drawing.SizeF]::new(96,96)
 $brandDir=Join-Path $root 'desktop_sources\branding'
@@ -342,7 +523,7 @@ for($i=0;$i -lt 4;$i++){
  $lab=Label-Ui $row $stepNames[$i] 46 10 150 30 11 $navMuted $true
  $stepRows+=,$row;$stepNums+=,$num;$stepLabels+=,$lab
 }
-$null=Label-Ui $sidebar 'Alpha 0.23' 27 474 190 23 12 $white $true
+$null=Label-Ui $sidebar 'Alpha 0.24' 27 474 190 23 12 $white $true
 $null=Label-Ui $sidebar 'HUD · Windows x64' 27 500 196 24 9 $navMuted
 
 $content=Panel-Ui $form 236 0 614 468 $white
@@ -419,11 +600,12 @@ function Show-Page([int]$idx){
  $btnCancel.Enabled=(!$script:busy);$btnBack.Enabled=($idx -eq 1)
  $btnNext.Enabled=(!$script:busy)
  $btnNext.Text=if($idx -eq 3 -and $script:failed -and $script:retryable){'Reintentar'}elseif($idx -eq 0){'Continuar'}elseif($idx -eq 1){if($existing){'Reparar'}else{'Instalar'}}elseif($idx -eq 3){'Finalizar'}else{'Instalando...'}
+ $btnNext.Text=DV-Text $btnNext.Text
  $btnCancel.Visible=($idx -ne 3 -or ($script:failed -and $script:retryable))
 }
 function Start-Install {
  $script:installedDest=$dest;$script:finalEvent=$null;$script:async=$null;$script:retryable=$false
- $status.Text='Preparando la instalación...';$percent.Text='0 %';$fillBar.Width=0;$detail.Text='Verificando el paquete.'
+ $status.Text=(DV-Text 'Preparando la instalación...');$percent.Text='0 %';$fillBar.Width=0;$detail.Text=(DV-Text 'Verificando el paquete.')
  $script:busy=$true;Show-Page 2
  try{
   $script:worker=[PowerShell]::Create()
@@ -435,12 +617,13 @@ function Start-Install {
 function Finish-Install([bool]$failure,[string]$message,[bool]$retryable=$false){
  $script:busy=$false;$script:failed=$failure;$script:retryable=$retryable
  if($failure){
-  $finishTag.Text='NO SE COMPLETÓ';$finishTag.ForeColor=Color '#B54748';$finishTitle.Text='No se pudo instalar';$finishText.Text=$message
-  $optLaunch.Visible=$false;$btnFolder.Enabled=(Test-Path -LiteralPath $dest);$loc.Text='Consulta el registro. Si fue necesario reparar, se conservó el respaldo.'
+  $finishTag.Text=(DV-Text 'NO SE COMPLETÓ');$finishTag.ForeColor=Color '#B54748';$finishTitle.Text=(DV-Text 'No se pudo instalar');$finishText.Text=(DV-Text $message)
+  $optLaunch.Visible=$false;$btnFolder.Enabled=(Test-Path -LiteralPath $dest);$loc.Text=(DV-Text 'Consulta el registro. Si fue necesario reparar, se conservó el respaldo.')
  }else{
-  $finishTag.Text='INSTALACIÓN COMPLETA';$finishTag.ForeColor=Color '#177653';$finishTitle.Text='Todo listo.'
+  $finishTag.Text=(DV-Text 'INSTALACIÓN COMPLETA');$finishTag.ForeColor=Color '#177653';$finishTitle.Text=(DV-Text 'Todo listo.')
   $optLaunch.Visible=$true;$btnFolder.Enabled=$true;$loc.Text=$script:installedDest
   $finishText.Text=if($message){$message}else{'La suite se instaló correctamente. Tus proyectos y entornos existentes siguen disponibles.'}
+  $finishText.Text=DV-Text $finishText.Text
  }
  Show-Page 3
 }
@@ -448,7 +631,7 @@ $script:finalEvent=$null
 function Drain-Events {
  $e=$null
  while($events.TryDequeue([ref]$e)){
-  if($e.Kind -eq 'progress'){$status.Text=$e.Text;$percent.Text=("{0} %" -f $e.Value);$fillBar.Width=[int]($track.ClientSize.Width*$e.Value/100);$detail.Text=$e.Detail}
+  if($e.Kind -eq 'progress'){$status.Text=(DV-Text $e.Text);$percent.Text=("{0} %" -f $e.Value);$fillBar.Width=[int]($track.ClientSize.Width*$e.Value/100);$detail.Text=(DV-Text $e.Detail)}
   else{$script:finalEvent=$e}
   $e=$null
  }
@@ -476,7 +659,7 @@ $timer.Add_Tick({
 $btnBack.Add_Click({if(!$script:busy){Show-Page 0}})
 $btnCancel.Add_Click({if(!$script:busy){$form.Close()}})
 $btnFolder.Add_Click({if(Test-Path -LiteralPath $script:installedDest){Invoke-Item -LiteralPath $script:installedDest}})
-$btnLog.Add_Click({if(Test-Path -LiteralPath $log){Start-Process notepad.exe -ArgumentList ('"'+$log+'"')}else{[void][Windows.Forms.MessageBox]::Show($form,'No hay registro todavía.','DVisual Studio')}})
+$btnLog.Add_Click({if(Test-Path -LiteralPath $log){Start-Process notepad.exe -ArgumentList ('"'+$log+'"')}else{[void][Windows.Forms.MessageBox]::Show($form,(DV-Text 'No hay registro todavía.'),'DVisual Studio')}})
 $btnNext.Add_Click({
  switch($script:pageIndex){
   0{Show-Page 1}
@@ -485,7 +668,7 @@ $btnNext.Add_Click({
    if($script:failed -and $script:retryable){Start-Install;return}
    if(!$script:failed -and $optLaunch.Checked){
     $target='DVisualStudio.exe'
-    try{Start-Process -FilePath (Join-Path $script:installedDest $target) -WorkingDirectory $script:installedDest}catch{[void][Windows.Forms.MessageBox]::Show($form,$_.Exception.Message,'DVisual Studio')}
+    try{Start-Process -FilePath (Join-Path $script:installedDest $target) -WorkingDirectory $script:installedDest}catch{[void][Windows.Forms.MessageBox]::Show($form,(DV-Text $_.Exception.Message),'DVisual Studio')}
    }
    $form.Close()
   }

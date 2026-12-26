@@ -810,6 +810,14 @@ class Editor:
 
 
 def main(argv=None):
+    # Optional when this core is distributed independently of DVisual Studio.
+    from pathlib import Path as _LocalePath
+    import sys as _locale_sys
+    _locale_root=next((p for p in _LocalePath(__file__).resolve().parents if (p/"dvisual_i18n").is_dir()),None)
+    if _locale_root is not None:
+        if str(_locale_root) not in _locale_sys.path:_locale_sys.path.insert(0,str(_locale_root))
+        from dvisual_i18n import install_ui
+        install_ui()
     parser=argparse.ArgumentParser(description="D’Visual Animation Studio")
     parser.add_argument("project",nargs="?")
     args=parser.parse_args(argv)

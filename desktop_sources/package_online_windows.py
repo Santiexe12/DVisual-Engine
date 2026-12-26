@@ -24,7 +24,7 @@ def main():
         setup=scripts/'setup.ps1'
         setup.write_text(re.sub(r"(?m)^\$expected='[a-f0-9]{64}'",f"$expected='{sha(payload)}'",(scripts/'setup_online.ps1').read_text()),encoding='utf8')
         launch=scripts/'launch_setup.ps1'
-        launch.write_text(re.sub(r"(?<=\$actual -ne ')[a-f0-9]{64}",sha(setup),launch.read_text()).replace("'Alpha_0.23'","'Alpha_0.23_Open'").replace('logs/setup-0.23.log','logs/setup-0.23-online.log'),encoding='utf8')
+        launch.write_text(re.sub(r"(?<=\$actual -ne ')[a-f0-9]{64}",sha(setup),launch.read_text()).replace("'Alpha_0.24'","'Alpha_0.24_Open'").replace('logs/setup-0.24.log','logs/setup-0.24-online.log'),encoding='utf8')
         subprocess.run([sys.executable,str(scripts/'build_setup.py')],check=True,cwd=stage)
         # Includes only installer resources required at runtime, plus notices; full corresponding app/build sources in repo tag.
         names=[stage/'DVisualStudio_Setup.exe',payload,setup,launch,*[p for p in (scripts/'branding').iterdir() if p.is_file()]]

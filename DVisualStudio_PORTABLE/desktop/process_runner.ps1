@@ -1,3 +1,21 @@
+﻿function Get-DVisualEnglish {
+ if($env:DV_LANGUAGE -in @('es','en')){return ($env:DV_LANGUAGE -eq 'en')}
+ if(!$env:LOCALAPPDATA){return $false}
+ try {
+  $file=Join-Path $env:LOCALAPPDATA 'DVisualDesktop/language.txt'
+  return ((Test-Path -LiteralPath $file -PathType Leaf) -and (Get-Item -LiteralPath $file).Length -le 16 -and [IO.File]::ReadAllText($file).Trim() -eq 'en')
+ }catch{return $false}
+}
+function Format-DVisualError([string]$text) {
+ if(!(Get-DVisualEnglish)){return $text}
+ switch -CaseSensitive ($text) {
+  'No se pudo crear el proceso de DVisual Studio.' {return 'Could not create the DVisual Studio process.'}
+  'Faltan componentes de DVisual Studio. Abre el instalador original y repara esta versión.' {return 'DVisual Studio components are missing. Open the original installer and repair this version.'}
+ }
+ if($text -match '^DVisual Studio terminó con error\. Código (-?\d+)\. Registro: (.+)$'){return "DVisual Studio exited with an error. Code $($Matches[1]). Log: $($Matches[2])"}
+ return $text
+}
+
 # The Process object returned by Start-Process can lose its exit status if
 # its native handle was not retained. Use the .NET-created process directly.
 function Invoke-DVisualLoggedProcess {

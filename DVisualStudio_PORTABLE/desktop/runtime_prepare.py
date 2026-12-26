@@ -5,6 +5,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from dvisual_i18n import message
 HOSTS={'github.com','files.pythonhosted.org','download.pytorch.org','download-r2.pytorch.org'}
 def digest(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -71,6 +73,7 @@ def prepare(lock,root=ROOT,cache=None,status=None):
     if lock['platform']!=('win32' if win else 'linux') or sys.version.split()[0]!=lock['python']:raise ValueError('Intérprete o plataforma no coincidente')
     if not Path(sys.executable).resolve().is_relative_to(runtime.resolve()):raise ValueError('Se necesita el intérprete privado en staging')
     def progress(s):
+        s=message(s)
         print(s,flush=True)
         if status:
             temp=status.with_suffix('.tmp');temp.write_text(s,encoding='utf8');os.replace(temp,status)
