@@ -136,7 +136,7 @@ def publish(reg,plan_id,cancel=None,progress=lambda *_:None):
                     with readme.open("a",encoding="utf8") as doc:
                         doc.write("Godot 4 · Copia la carpeta completa en una copia de tu proyecto. Espera la importación y abre DVisual.tscn. Los modelos comparten origen. Los datos NPZ requieren integración propia.\nGodot 4 · Copy the entire folder into a project copy. Wait for import and open DVisual.tscn. Models share the origin. NPZ requires custom integration.\n")
                 files[readme.name]=fingerprint(readme)
-                manifest=dict(schema="dv.export-package/v1",package_id=identifier(),plan_id=plan_id,project_id=p["project_id"],release="Beta 0.31",target=p["target"],profile=p["profile"],published_utc=utc(),sources=_provenance(p["sources"]),items=items,files=files,warnings=p["warnings"],engine_verification="NOT_RUN")
+                manifest=dict(schema="dv.export-package/v1",package_id=identifier(),plan_id=plan_id,project_id=p["project_id"],release="Beta 0.31.1",target=p["target"],profile=p["profile"],published_utc=utc(),sources=_provenance(p["sources"]),items=items,files=files,warnings=p["warnings"],engine_verification="NOT_RUN")
                 atomic(stage/"package_manifest.json",manifest);verify_package(stage,cancel)
                 require(not cancel or not cancel(),"CANCELLED","Publicación cancelada")
                 _dest(reg,dest,allpaths);_no_replace(stage,dest);published=True;sync_dir(dest.parent)

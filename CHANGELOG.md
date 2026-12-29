@@ -1,5 +1,9 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
+## Beta 0.31.1 · Identidad visual
+
+- Restaura el logotipo original de engranaje azul en el instalador Windows, lanzadores, ventanas de la suite e integración gráfica de Linux. Conserva las funciones de Beta 0.31.
+
 ## Beta 0.31 · Face Map (experimental)
 
 - FF1–FF5 añaden anotaciones, vistas progresivas, ajuste hm08, pistas de actuación, integración con tres estudios y exportación GLB.

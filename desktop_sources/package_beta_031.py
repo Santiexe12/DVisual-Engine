@@ -1,4 +1,4 @@
-"""Build Beta 0.31 candidate installers, clean combined ZIP and corresponding source."""
+"""Build Beta 0.31.1 candidate installers, clean combined ZIP and corresponding source."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -6,6 +6,7 @@ import io
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -13,13 +14,14 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PREFIX = "DVisual-Engine-Beta-0.31"
+PREFIX = "DVisual-Engine-Beta-0.31.1"
 WIN = PREFIX + "-Windows-x64.zip"
 DEB = PREFIX + "-Linux-amd64.deb"
 ALL = PREFIX + "-Complete.zip"
 SOURCE = PREFIX + ".zip"
-TAG_URL = "https://github.com/Santiexe12/DVisual-Engine/tree/v0.31-beta"
-READ_ME = """D’Visual Engine — Beta 0.31 / Face Map (FF1–FF5)
+TAG_URL = "https://github.com/Santiexe12/DVisual-Engine/tree/v0.31.1-beta"
+READ_ME = """D’Visual Engine — Beta 0.31.1 / Face Map (FF1–FF5)
+Restaura el logotipo original / Restores the original logo
 ========================================================
 Windows 10/11 x64: extrae TODO el ZIP y abre DVisualEngine_Setup.exe.
 Deja Installer_Files junto al EXE. El EXE no tiene firma digital.
@@ -72,7 +74,17 @@ def zip_installers(raw_win, win, deb, complete):
                 if include_deb: z.write(deb, deb.name)
                 docs_and_licenses(z)
 
+def verify_embedded_icon(executable, ico):
+    count = struct.unpack_from("<H", ico, 4)[0]
+    assert count == 7
+    for i in range(count):
+        size, offset = struct.unpack_from("<II", ico, 6 + 16*i + 8)
+        assert ico[offset:offset+size] in executable, "Missing icon image in PE resources"
+
 def verify(out):
+    branding = ROOT/"desktop_sources/branding"
+    ico = (branding/"DVisual.ico").read_bytes()
+    png = (branding/"DVisual_Logo_128.png").read_bytes()
     expected = ("face_map_studio.py","workspace/face_map.py",
                 "multicam_mocap_core/src/mocap_core/face_mapping/hm08.json",
                 "multicam_mocap_core/src/mocap_core/face_mapping/ui.py",
@@ -80,6 +92,8 @@ def verify(out):
     with zipfile.ZipFile(out/WIN) as z:
         assert z.testzip() is None
         assert z.read("DVisualEngine_Setup.exe")[:2]==b"MZ"
+        assert z.read("Installer_Files/branding/DVisual.ico")==ico
+        verify_embedded_icon(z.read("DVisualEngine_Setup.exe"),ico)
         names=z.namelist()
         assert "Licenses/LICENSE" in names and "Docs/Technical/FACE_MAP.md" in names
         assert set(n.split("/")[0] for n in names)=={"DVisualEngine_Setup.exe","Installer_Files","Licenses","Docs","LEEME.txt"}
@@ -91,21 +105,27 @@ def verify(out):
         payload=z.read("Installer_Files/DVisualStudio_payload.zip")
         assert hashlib.sha256(payload).hexdigest().encode() in setup
         assert hashlib.sha256(setup).hexdigest().encode() in launch
-        assert b"Beta_0.31_Open" in setup and b"Installer_Files/DVisualStudio_payload.zip" in setup
+        assert b"Beta_0.31.1_Open" in setup and b"Installer_Files/DVisualStudio_payload.zip" in setup
         with zipfile.ZipFile(io.BytesIO(payload)) as p:
             m=json.loads(p.read("SUITE_MANIFEST.json"))
             assert all(n in m for n in expected)
             assert all(hashlib.sha256(p.read(n)).hexdigest()==h for n,h in m.items())
-            assert b"Beta 0.31" in p.read("workspace/ui.py")
+            assert b"Beta 0.31.1" in p.read("workspace/ui.py")
+            assert p.read("desktop/DVisual.ico")==ico
+            assert p.read("desktop/DVisual_Logo_128.png")==png
+            for exe in ("DVisualStudio.exe","DVisualStudio_Clasico.exe","Activar_Qt.exe"):
+                verify_embedded_icon(p.read(exe),ico)
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["dpkg-deb","-x",str(out/DEB),tmp],check=True)
-        assert subprocess.check_output(["dpkg-deb","-f",str(out/DEB),"Version"],text=True).strip()=="0.31~beta1"
+        assert subprocess.check_output(["dpkg-deb","-f",str(out/DEB),"Version"],text=True).strip()=="0.31.1~beta1"
         app=Path(tmp)/"opt/dvisual-studio"
         m=json.loads((app/"SUITE_MANIFEST.json").read_text())
         assert all(n in m for n in expected)
         assert all(sha(app/n)==h for n,h in m.items())
         assert (app/"DVisualStudio").read_bytes()[:4]==b"\x7fELF"
-        assert b"0.31-$hash" in (Path(tmp)/"usr/bin/dvisual-studio").read_bytes()
+        assert (app/"desktop/DVisual.ico").read_bytes()==ico
+        assert (Path(tmp)/"usr/share/icons/hicolor/128x128/apps/io.dvisual.Studio.png").read_bytes()==png
+        assert b"0.31.1-$hash" in (Path(tmp)/"usr/bin/dvisual-studio").read_bytes()
     with zipfile.ZipFile(out/ALL) as z:
         assert z.testzip() is None
         assert hashlib.sha256(z.read(DEB)).hexdigest()==sha(out/DEB)
@@ -114,7 +134,7 @@ def verify(out):
         assert z.testzip() is None
         assert any(n.endswith("/desktop_sources/package_beta_031.py") for n in z.namelist())
         assert any(n.endswith("/LICENSE") for n in z.namelist())
-    print("Verified installer manifests, PE/ELF headers, root layouts, licenses, FF1–FF5 and package version")
+    print("Verified manifests, original logo in all PE resources and Linux desktop integration, root layout, licenses, FF1–FF5 and package version")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -129,7 +149,7 @@ def main():
         run("package_online_windows.py",raw,*(["--allow-unvalidated"] if args.allow_unvalidated else []))
         run("package_online_linux.py",tmp/"deb-stage",out/DEB)
         zip_installers(raw,out/WIN,out/DEB,out/ALL)
-    subprocess.run(["git","archive","--format=zip","--prefix=DVisual-Engine-Beta-0.31/","-o",str(out/SOURCE),"HEAD"],cwd=ROOT,check=True)
+    subprocess.run(["git","archive","--format=zip","--prefix=DVisual-Engine-Beta-0.31.1/","-o",str(out/SOURCE),"HEAD"],cwd=ROOT,check=True)
     verify(out)
     (out/"SHA256SUMS.txt").write_text("".join(f"{sha(out/n)}  {n}\n" for n in (WIN,DEB,ALL,SOURCE)),encoding="ascii")
 if __name__=="__main__":main()

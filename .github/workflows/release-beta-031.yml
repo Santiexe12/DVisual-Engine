@@ -1,4 +1,4 @@
-name: Build and publish Beta 0.31
+name: Build and publish Beta 0.31.1
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: release-beta-031
+  group: release-beta-0311
   cancel-in-progress: false
 jobs:
   release:
@@ -32,9 +32,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=v0.31-beta
+          tag=v0.31.1-beta
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Beta 0.31 already exists; refusing to replace a published version."
+            echo "Beta 0.31.1 already exists; refusing to replace a published version."
             exit 1
           fi
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
@@ -43,7 +43,7 @@ jobs:
           fi
           cd "${RUNNER_TEMP}/dvisual-release"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "D’Visual Engine — Beta 0.31 · Face Map" \
-            --prerelease --latest=false --notes-file "$GITHUB_WORKSPACE/docs/BETA_031.md" \
-            DVisual-Engine-Beta-0.31-Windows-x64.zip DVisual-Engine-Beta-0.31-Linux-amd64.deb \
-            DVisual-Engine-Beta-0.31-Complete.zip DVisual-Engine-Beta-0.31.zip SHA256SUMS.txt
+            --title "D’Visual Engine — Beta 0.31.1 · Face Map" \
+            --prerelease --latest=false --notes-file "$GITHUB_WORKSPACE/docs/BETA_0311.md" \
+            DVisual-Engine-Beta-0.31.1-Windows-x64.zip DVisual-Engine-Beta-0.31.1-Linux-amd64.deb \
+            DVisual-Engine-Beta-0.31.1-Complete.zip DVisual-Engine-Beta-0.31.1.zip SHA256SUMS.txt

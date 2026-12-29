@@ -24,7 +24,7 @@ def main():
         setup=scripts/'setup.ps1'
         setup.write_text(re.sub(r"(?m)^\$expected='[a-f0-9]{64}'",f"$expected='{sha(payload)}'",(scripts/'setup_online.ps1').read_text()),encoding='utf8')
         launch=scripts/'launch_setup.ps1'
-        launch.write_text(re.sub(r"(?<=\$actual -ne ')[a-f0-9]{64}",sha(setup),launch.read_text()).replace("'Beta_0.30'","'Beta_0.31_Open'").replace('logs/setup-0.30.log','logs/setup-0.31-online.log').replace('Beta 0.30','Beta 0.31').replace('desktop_sources/setup.ps1','Installer_Files/setup.ps1').replace("Join-Path $root 'DVisualStudio_payload.zip'","Join-Path $root 'Installer_Files/DVisualStudio_payload.zip'"),encoding='utf8')
+        launch.write_text(re.sub(r"(?<=\$actual -ne ')[a-f0-9]{64}",sha(setup),launch.read_text()).replace("'Beta_0.30'","'Beta_0.31.1_Open'").replace('logs/setup-0.30.log','logs/setup-0.31.1-online.log').replace('Beta 0.30','Beta 0.31.1').replace('desktop_sources/setup.ps1','Installer_Files/setup.ps1').replace("Join-Path $root 'DVisualStudio_payload.zip'","Join-Path $root 'Installer_Files/DVisualStudio_payload.zip'"),encoding='utf8')
         subprocess.run([sys.executable,str(scripts/'build_setup.py'),'--online-layout']+(['--allow-unvalidated'] if a.allow_unvalidated else []),check=True,cwd=stage)
         # Includes only installer resources required at runtime, plus notices; full corresponding app/build sources in repo tag.
         names=[stage/'DVisualEngine_Setup.exe',payload,setup,launch,*[p for p in (scripts/'branding').iterdir() if p.is_file()]]
