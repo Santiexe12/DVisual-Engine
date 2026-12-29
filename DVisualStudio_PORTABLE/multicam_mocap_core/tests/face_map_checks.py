@@ -84,3 +84,43 @@ class T4(unittest.TestCase):
         self.assertEqual(result["fit_status"],"review")
         self.assertLess(max(abs(result["parameters"][name]-x[i]) for i,name in enumerate(CONTROLS)),.09)
         self.assertTrue(all(role(k)!="expression" for k in result["poses"]))
+
+from mocap_core.face_mapping.performance import Take
+from mocap_core.face_mapping.perception import Packet
+from mocap_core.tracking.adapters.base import HandDetection
+from mocap_core.facial.contracts import Track
+from mocap_core.reconstruction.skeleton import NAMES as JOINTS,pack
+from mocap_core.animation.data import canonical
+def synthetic_take(rig=None,revision=1):
+    take=Take(revision,rig)
+    for i in range(81):
+        t=i*50000000
+        a=max(0,np.sin((i-40)*np.pi/40)) if i>40 else 0
+        rgb=np.zeros((10,10,3),np.uint8)
+        hands=[]
+        for side in range(2):
+            xyz=np.zeros((21,3),np.float32)
+            for f in range(5):
+                xyz[1+4*f:5+4*f]=np.array([[f-2,2,0],[f-2,3,0],[f-2,4,a],[f-2,5-a,2*a]])*.01
+            hands.append(HandDetection(xyz[:,:2]+[.8-.6*side,.3],xyz[:,2],xyz,("Right","Left")[side],.99,"full"))
+        scores={"_neutral":1-a,"jawOpen":a,"eyeBlinkLeft":a,"mouthSmileLeft":a,"browInnerUp":a}
+        take.record(Packet(i,t,rgb,0 if 69<=i<=74 else 1,hands=tuple(hands) if i!=70 else (),
+            scores=scores,quat=np.array([0,np.sin(.1*a),0,np.cos(.1*a)])))
+    return take.finish()
+
+class T7(unittest.TestCase):
+    def test_take(self):
+        t=synthetic_take()
+        self.assertFalse(t.track.state[70].any())
+        self.assertFalse(t.hands["state"][70].any())
+        self.assertGreater(t.hands["flexion_rad"].max(),.3)
+        self.assertTrue(np.allclose(np.linalg.norm(t.track.head_quat_xyzw,axis=1),1))
+        with tempfile.TemporaryDirectory() as d:
+            project=t.save(Path(d)/"take")
+            self.assertEqual(Track.load(project.asset(project.state()["assets"]["track"])).channels,t.track.channels)
+        n=len(JOINTS)
+        body=pack(np.tile(np.eye(3),(81,n,1,1)),np.zeros((81,3)),np.zeros((n,3)),np.ones((81,n),np.uint8))
+        body["times_ns"]=t.track.times_ns
+        edited=canonical(t.animate(body))
+        self.assertTrue(np.array_equal(edited["root_position_m"],body["root_position_m"]))
+        self.assertGreater(np.abs(edited["local_quat_xyzw"][:,:,:3]).max(),.1)
