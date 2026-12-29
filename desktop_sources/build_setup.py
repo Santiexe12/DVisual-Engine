@@ -1,4 +1,5 @@
 """Build the silent Windows GUI launcher and independently runnable batch installers."""
+import argparse
 import base64
 import hashlib
 import os
@@ -15,7 +16,7 @@ launcher = sources / 'launch_setup.ps1'
 launcher_hash = hashlib.sha256(launcher.read_bytes()).hexdigest()
 
 
-def wrapper(console=False, diagnostic=False):
+def wrapper(console=False, diagnostic=False, resource_dir="desktop_sources"):
     """Use the same integrity-checked launcher for EXE and each BAT."""
     mode = '$true' if console else '$false'
     diag = '$true' if diagnostic else '$false'
@@ -27,7 +28,7 @@ function Log([string]$s){{try{{Add-Content -LiteralPath $log -Encoding UTF8 -Val
 try{{
  Log 'Bootstrap started.'
  Write-Host 'DVisual Engine Setup - iniciando / starting...'
- $p=Join-Path (Get-Location).ProviderPath 'desktop_sources/launch_setup.ps1'
+ $p=Join-Path (Get-Location).ProviderPath '{resource_dir}/launch_setup.ps1'
  $b=[IO.File]::ReadAllBytes($p)
  $s=[Security.Cryptography.SHA256]::Create()
  try{{$h=[BitConverter]::ToString($s.ComputeHash($b)).Replace('-','').ToLowerInvariant()}}finally{{$s.Dispose()}}
@@ -74,20 +75,28 @@ def bat(name, console):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--online-layout", action="store_true")
+    parser.add_argument("--allow-unvalidated", action="store_true", help="Local candidate only: build if PowerShell is unavailable")
+    args = parser.parse_args()
+    resource_dir = "Installer_Files" if args.online_layout else "desktop_sources"
     powershell = os.environ.get('DV_POWERSHELL') or shutil.which('pwsh') or shutil.which('powershell')
-    if not powershell:
+    if not powershell and not args.allow_unvalidated:
         raise RuntimeError('PowerShell required to validate before building.')
 
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / 'bootstrap.ps1'
-        p.write_text(wrapper(), encoding='utf8')
+        p.write_text(wrapper(resource_dir=resource_dir), encoding='utf8')
         q = Path(d) / 'console.ps1'
-        q.write_text(wrapper(True), encoding='utf8')
-        subprocess.run([powershell, '-NoLogo', '-NoProfile', '-File', str(sources / 'validate_setup.ps1'),
+        q.write_text(wrapper(True, resource_dir=resource_dir), encoding='utf8')
+        if powershell:
+            subprocess.run([powershell, '-NoLogo', '-NoProfile', '-File', str(sources / 'validate_setup.ps1'),
                         '-SetupPath', str(source), '-WrapperPath', str(p)], check=True)
-        for script in (launcher, q):
-            subprocess.run([powershell, '-NoLogo', '-NoProfile', '-File', str(sources / 'validate_entry.ps1'),
+            for script in (launcher, q):
+                subprocess.run([powershell, '-NoLogo', '-NoProfile', '-File', str(sources / 'validate_entry.ps1'),
                             '-Path', str(script)], check=True)
+        else:
+            print("WARNING: PowerShell parser unavailable; unvalidated local candidate")
         build(p, root / 'DVisualEngine_Setup.exe', root / 'DVisualStudio_PORTABLE/desktop/DVisual.ico')
         # The distribution uses only the graphical installer.
 

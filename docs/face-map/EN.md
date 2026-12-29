@@ -1,4 +1,4 @@
-# Face Map · Private source build
+# Face Map · Experimental Beta 0.31
 
 [Español](../../FACE_MAP.md) · [QA](QA.md) · [Dependencies and targets](manifest.json)
 

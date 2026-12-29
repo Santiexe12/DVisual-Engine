@@ -4,12 +4,12 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
 $root=(Get-Location).Path
-$payload=Join-Path $root 'DVisualStudio_payload.zip'
+$payload=Join-Path $root 'Installer_Files/DVisualStudio_payload.zip'
 $expected='fd8d8c45f9c3637d8a308db168af84172c3171137e80dbc9a301a03a8f9e57ee'
 $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-$dest=Join-Path $parent 'Beta_0.30_Open'
+$dest=Join-Path $parent 'Beta_0.31_Open'
 $logDir=Join-Path $parent 'logs'
-$log=Join-Path $logDir 'setup-0.30-online.log'
+$log=Join-Path $logDir 'setup-0.31-online.log'
 
 # All filesystem work runs in a separate runspace. UI receives only progress events.
 $workerCode=@'
@@ -195,7 +195,7 @@ try{
  }else{Record 'Prueba de arranque nativa no ejecutada: entorno de prueba no Windows.'}
  $phase='preparación del reemplazo';Record ('Fase: '+$phase)
  Report 80 "Instalando D’Visual Engine" 'Conservando los proyectos y la configuración del usuario.'
- Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.30'
+ Set-Content -LiteralPath (Join-Path $stage '.dvisual-desktop') -Value 'DVisual Desktop 0.31'
  # A deterministic version directory allows a previously completed alternate
  # installation to be reused even while the older directory is still locked.
  $alternate=Join-Path $parent ((Split-Path -Leaf $originalDest)+'_'+$expected.Substring(0,12))
@@ -205,7 +205,7 @@ try{
  }
  if(!$reuse -and (Test-Path -LiteralPath $dest)){
   $phase='respaldo de instalación existente';Record ('Fase: '+$phase)
-  $candidate=Join-Path $parent ('respaldo-0.30-'+[guid]::NewGuid().ToString())
+  $candidate=Join-Path $parent ('respaldo-0.31-'+[guid]::NewGuid().ToString())
   try{
    Move-InstallDirectory $dest $candidate
    $backup=$candidate
@@ -504,7 +504,7 @@ $form=[Windows.Forms.Form]::new()
 $form.Text=(DV-Text "D’Visual Engine | Instalación");$form.ClientSize=[Drawing.Size]::new(850,542);$form.StartPosition=[Windows.Forms.FormStartPosition]::CenterScreen
 $form.FormBorderStyle=[Windows.Forms.FormBorderStyle]::FixedDialog;$form.MaximizeBox=$false;$form.MinimizeBox=$true;$form.BackColor=$white
 $form.Font=Font-Ui 10;$form.AutoScaleMode=[Windows.Forms.AutoScaleMode]::Dpi;$form.AutoScaleDimensions=[Drawing.SizeF]::new(96,96)
-$brandDir=Join-Path $root 'desktop_sources\branding'
+$brandDir=Join-Path $root 'Installer_Files\branding'
 $icon=Join-Path $brandDir 'DVisual.ico'
 if(Test-Path -LiteralPath $icon){try{$form.Icon=[Drawing.Icon]::new($icon)}catch{}}
 $sidebar=Panel-Ui $form 0 0 236 542 $navy
@@ -523,7 +523,7 @@ for($i=0;$i -lt 4;$i++){
  $lab=Label-Ui $row $stepNames[$i] 46 10 150 30 11 $navMuted $true
  $stepRows+=,$row;$stepNums+=,$num;$stepLabels+=,$lab
 }
-$null=Label-Ui $sidebar 'Beta 0.30' 27 474 190 23 12 $white $true
+$null=Label-Ui $sidebar 'Beta 0.31' 27 474 190 23 12 $white $true
 $null=Label-Ui $sidebar 'HUD · Windows x64' 27 500 196 24 9 $navMuted
 
 $content=Panel-Ui $form 236 0 614 468 $white

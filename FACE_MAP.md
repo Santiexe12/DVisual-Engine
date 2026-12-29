@@ -1,4 +1,4 @@
-# Face Map · Guía de prueba privada
+# Face Map · Guía experimental Beta 0.31
 
 Base de código Beta 0.30 · [English](docs/face-map/EN.md) · [Informe de pruebas](docs/face-map/QA.md) · [Manifiesto y licencias](docs/face-map/manifest.json)
 

@@ -1,15 +1,15 @@
 # D’Visual Engine
 
-**Copia privada de desarrollo con Face Map.** [Inicio y pruebas](FACE_MAP.md) · [Límites conocidos](docs/face-map/QA.md)
+**Beta 0.31 experimental con Face Map.** [Inicio y pruebas](FACE_MAP.md) · [Límites conocidos](docs/face-map/QA.md)
 
 
 [Engine Connect](docs/ENGINE_CONNECT.md) · [Production Studio](docs/PRODUCTION_STUDIO.md) · [Beta 0.30](docs/BETA_030.md)
 
-[![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta)
+[![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.31-beta)
 
 **Suite local modular para crear, preparar y organizar recursos de videojuegos.**
 
-Beta 0.30 · Engine Connect + Production Studio · GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
+Beta 0.31 · Face Map + Engine Connect + Production Studio · GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
 
 Pulsa **Ctrl+P → Plantilla → Pulso** y elige una carpeta. Selecciona Pulso.npz y pulsa **Ctrl+T** para enviarlo a Animation. El estudio recibe una copia y crea un clip tras confirmar el destino. Cierra el estudio para continuar. Usa **Ctrl+I** o arrastra archivos a Inicio con Qt. Se admiten hasta 128 archivos por lote. Se conservan las revisiones ya registradas si cancelas. Para cambiar el tipo inferido usa Registrar con el tipo explícito.
 
@@ -19,17 +19,17 @@ Ahorro reduce el tamaño de los bloques de lectura y pide un hilo a las bibliote
 
 Al iniciar, elige **Amateur** para ver el siguiente paso o **Profesional** para acceder directamente a las herramientas. Cambia de modo en **Ajustes → Modo de interfaz** o desde la barra del estudio. Si cierras el selector inicial, se guarda Amateur. Abre un estudio vacío y pulsa **Probar ejemplo**. Las copias de trabajo de Pulso se guardan en la carpeta Ejemplos de DVisualDesktop. La muestra de movimiento es sintética. Generar voces requiere preparar el motor.
 
-## Descargas · Beta 0.30
+## Descargas · Beta 0.31
 
 | Plataforma | Archivo | Instalación |
 |---|---|---|
-| Windows x64 (10/11) | [Instalador ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.30-beta/DVisual-Engine-Beta-0.30-Windows-x64.zip) | Extrae completo el ZIP y abre `DVisualEngine_Setup.exe`. |
-| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [Instalador DEB](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.30-beta/DVisual-Engine-Beta-0.30-Linux-amd64.deb) | Abre el paquete en el gestor gráfico. |
-| Código fuente | [ZIP de fuentes](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.30-beta/DVisual-Engine-Beta-0.30.zip) | Consulta la [guía de desarrollo](docs/DEVELOPMENT.md). |
+| Windows x64 (10/11) | [Instalador ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31-beta/DVisual-Engine-Beta-0.31-Windows-x64.zip) | Extrae completo el ZIP y abre `DVisualEngine_Setup.exe`. |
+| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [Instalador DEB](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31-beta/DVisual-Engine-Beta-0.31-Linux-amd64.deb) | Abre el paquete en el gestor gráfico. |
+| Código fuente | [ZIP de fuentes](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31-beta/DVisual-Engine-Beta-0.31.zip) | Consulta la [guía de desarrollo](docs/DEVELOPMENT.md). |
 
-[Notas de Beta 0.30](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta) · [Hoja de ruta](docs/ROADMAP.md) · [Reportar un problema](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
+[Notas de Beta 0.31](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.31-beta) · [Hoja de ruta](docs/ROADMAP.md) · [Reportar un problema](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
 
-> **Pre-release.** Los instaladores son candidatos a pruebas nativas, no versiones estables. Ambos requieren Internet para la preparación inicial; Windows no está firmado digitalmente. Revisa las [verificaciones y límites](docs/BETA_030.md).
+> **Pre-release.** Los instaladores son candidatos a pruebas nativas, no versiones estables. Ambos requieren Internet para la preparación inicial; Windows no está firmado digitalmente. Revisa las [verificaciones y límites](docs/face-map/QA.md).
 
 ## El proyecto
 
