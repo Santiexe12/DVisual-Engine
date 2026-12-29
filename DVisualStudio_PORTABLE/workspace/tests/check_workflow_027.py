@@ -39,10 +39,13 @@ with tempfile.TemporaryDirectory() as td:
     if shutil.which('godot'):
         shutil.copytree(out,project/'Demo')
         (project/'project.godot').write_text('config_version=5\n[application]\nconfig/name="DV"\n')
-        (project/'test.gd').write_text('extends SceneTree\nfunc _init():\n var scene = load("res://Demo/DVisual.tscn").instantiate()\n var count = scene.get_child_count()\n if scene.get_node("Route_6_0").curve.point_count < 2: count = -1\n scene.free()\n quit(0 if count==10 else 1)\n')
+        from workspace.project_hub.connect import install
+        install(project)
+        with (project/'project.godot').open('a') as cfg:cfg.write('\n[editor_plugins]\nenabled=PackedStringArray("res://addons/dvisual/plugin.cfg")\n')
+        (project/'test.gd').write_text('extends SceneTree\nfunc _init(): call_deferred("exercise")\nfunc exercise():\n var scene = load("res://Demo/DVisual.tscn").instantiate()\n root.add_child(scene)\n var actor = scene.get_node("NPC_6_0")\n var before = actor.position\n actor._process(0.4)\n if actor.position == before: quit(2); return\n actor.seconds = 86399.1\n var checkpoint = actor.position\n actor._process(0.1)\n if actor.position != checkpoint: quit(4); return\n actor.dialogue = "Hola"\n actor.interact()\n if actor.label.text != "Hola": quit(3); return\n var count = scene.get_child_count()\n if scene.get_node("Route_6_0").curve.point_count < 2: count = -1\n await create_timer(3.1).timeout\n scene.free()\n quit(0 if count==10 else 1)\n')
         for args in [['--import'],['--script','test.gd']]:
             result=subprocess.run(['godot','--headless',*args],cwd=project,timeout=45,capture_output=True,text=True)
-            assert result.returncode==0 and 'ERROR:' not in result.stderr,result.stderr[:900]
+            assert result.returncode==0 and 'ERROR:' not in result.stderr,(result.returncode,result.stdout[-1400:],result.stderr[:1200])
         print('Godot PASS')
     (out/'DVisual.tscn').write_text('changed')
     try:verify_package(out)

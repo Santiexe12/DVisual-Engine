@@ -14,7 +14,7 @@ def compatibility(resource,target):
     require(target in TARGETS,"INVALID_FORMAT","Destino desconocido")
     fmt=resource["media_format"];kind=resource["kind"]
     if fmt not in TARGETS[target] or kind=="npc_world":return False,"Formato no compatible; utiliza una exportación nativa finalizada."
-    if target=="Godot" and kind=="npc_bundle":return True,"Rutas lineales y marcadores en metros con Y vertical. Los comportamientos requieren integración propia."
+    if target=="Godot" and kind=="npc_bundle":return True,"Rutas lineales y marcadores en metros con Y vertical. Incluye patrullas por horario. Revisa los scripts antes de importar."
     if fmt in ("npz","json"):return True,"Datos neutrales; requiere integración propia. No es una escena nativa del motor."
     if kind=="optimized_asset":return True,"LOD y validación conservados; configura niveles y materiales en destino."
     return True,"Importa el formato real mediante el importador del destino; comprueba escala, ejes, rig y materiales. Motor no certificado."
@@ -136,7 +136,7 @@ def publish(reg,plan_id,cancel=None,progress=lambda *_:None):
                     with readme.open("a",encoding="utf8") as doc:
                         doc.write("Godot 4 · Copia la carpeta completa en una copia de tu proyecto. Espera la importación y abre DVisual.tscn. Los modelos comparten origen. Los datos NPZ requieren integración propia.\nGodot 4 · Copy the entire folder into a project copy. Wait for import and open DVisual.tscn. Models share the origin. NPZ requires custom integration.\n")
                 files[readme.name]=fingerprint(readme)
-                manifest=dict(schema="dv.export-package/v1",package_id=identifier(),plan_id=plan_id,project_id=p["project_id"],release="Alpha 0.27",target=p["target"],profile=p["profile"],published_utc=utc(),sources=_provenance(p["sources"]),items=items,files=files,warnings=p["warnings"],engine_verification="NOT_RUN")
+                manifest=dict(schema="dv.export-package/v1",package_id=identifier(),plan_id=plan_id,project_id=p["project_id"],release="0.28 Engine Connect",target=p["target"],profile=p["profile"],published_utc=utc(),sources=_provenance(p["sources"]),items=items,files=files,warnings=p["warnings"],engine_verification="NOT_RUN")
                 atomic(stage/"package_manifest.json",manifest);verify_package(stage,cancel)
                 require(not cancel or not cancel(),"CANCELLED","Publicación cancelada")
                 _dest(reg,dest,allpaths);_no_replace(stage,dest);published=True;sync_dir(dest.parent)

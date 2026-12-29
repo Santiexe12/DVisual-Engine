@@ -118,10 +118,15 @@ def godot_scene(stage,items,files):
                 tilts=', '.join('0' for pt in points)
                 curves.append(f'[sub_resource type="Curve3D" id="{key}"]\n_data = {{\n"points": PackedVector3Array({values}),\n"tilts": PackedFloat32Array({tilts})\n}}\npoint_count = {len(points)}')
                 nodes.append(f'[node name="Route_{i}_{j}" type="Path3D" parent="."]\ncurve = SubResource("{key}")')
+            from .connect import actor_data,add_runtime
+            encode_actor=actor_data(world,i)
             for j,row in enumerate(world.get('agents',[])):
+                add_runtime(stage,refs,files)
+                payload=encode_actor(row)
+                total+=len(payload)/2048
                 total+=1
                 if total>10000:raise ValueError('Godot · 10000')
-                nodes.append(f'[node name="NPC_{i}_{j}" type="Marker3D" parent="."]\nposition = Vector3({coord(row)})')
+                nodes.append(f'[node name="NPC_{i}_{j}" type="Marker3D" parent="."]\nposition = Vector3({coord(row)})\nscript = ExtResource("dv_actor")\nconfig = "{payload}"')
     scene=stage/'DVisual.tscn'
     scene.write_text('\n\n'.join(['[gd_scene format=3]',*refs,*curves,*nodes])+'\n',encoding='utf8')
     files[scene.name]=fingerprint(scene)

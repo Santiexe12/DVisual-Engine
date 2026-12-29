@@ -30,6 +30,7 @@ class Flow:
         h.button(bar,t('Importar lote','Import batch'),self.add)
         h.button(bar,t('Enviar selección','Send selection'),lambda:h.send(True))
         h.button(bar,t('Exportar','Export'),self.export)
+        h.button(bar,t('Instalar plugin Godot','Install Godot plugin'),self.plugin)
         self.eco=h.button(bar,'',self.toggle)
         self.eco_label()
         self.detail=ttk.Label(top,text='',wraplength=820);self.detail.pack(anchor='w',pady=4)
@@ -37,6 +38,12 @@ class Flow:
         for key,fn in [('i',self.add),('e',self.export),('t',lambda:h.send(True))]:
             h.w.bind('<Control-'+key+'>',lambda e,f=fn:h.guard(f))
         drops(h.w,lambda paths:h.guard(lambda:self.add(paths)))
+    def plugin(self):
+        from .connect import install
+        folder=filedialog.askdirectory(parent=self.h.w,mustexist=True)
+        if folder and messagebox.askyesno('Godot',t('¿Crear addons/dvisual en ','Create addons/dvisual in ')+folder+'?',parent=self.h.w):
+            install(folder)
+            self.h.status.set(t('Actívalo en Proyecto → Ajustes del proyecto → Plugins.','Enable it in Project → Project Settings → Plugins.'))
     def eco_label(self):
         from . import storage,publication
         storage.BLOCK=publication.BLOCK=262144 if prefs().get('eco') else 1048576
