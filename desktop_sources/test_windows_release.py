@@ -1,4 +1,4 @@
-"""Native regression for the two installer failures reported on Windows."""
+"""Native Windows validation of the installer icon, shortcuts and progress handling."""
 import ctypes as c
 import io
 import os

@@ -1,6 +1,6 @@
 # Face Map · Informe técnico de verificación / Verification record
 
-Verificación original de la rama feature/face-map-performance-capture (antes de publicar Beta 0.31). Base 72db6caf339673bb25c18cdc05e2afbdd998a148. El árbol Git inicial 68edda0040114710a4cc779882207a4f74b2e28f coincide con los 1.309 archivos del origen. Las pruebas descritas corresponden a FF1–FF5 previos al empaquetado; no comprueban la instalación nativa.
+Verificación original de la rama feature/face-map-performance-capture (antes de publicar Beta 0.31.0). Base 72db6caf339673bb25c18cdc05e2afbdd998a148. El árbol Git inicial 68edda0040114710a4cc779882207a4f74b2e28f coincide con los 1.309 archivos del origen. Las pruebas descritas corresponden a FF1–FF5 previos al empaquetado; no comprueban la instalación nativa.
 
 ## Evidencia y límites
 

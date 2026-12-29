@@ -1,15 +1,15 @@
 # D’Visual Engine
 
-**Experimental Beta 0.31.2 with Face Map.** [Guide](docs/face-map/EN.md) · [QA](docs/face-map/QA.md)
+**Experimental Beta 0.31.0 with Face Map.** [Guide](docs/face-map/EN.md) · [QA](docs/face-map/QA.md)
 
 
 [Engine Connect](docs/ENGINE_CONNECT.md) · [Production Studio](docs/PRODUCTION_STUDIO.md) · [Beta 0.30](docs/BETA_030.md)
 
-[![D’Visual Engine — Open-source tools for game developers](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.31.2-beta)
+[![D’Visual Engine — Open-source tools for game developers](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.31.0-beta)
 
 **A modular local desktop toolkit for independent game developers.**
 
-Beta 0.31.2 · Face Map + Engine Connect + Production Studio · GPL-3.0-or-later · Windows x64 / Linux x64 · [Español](README.md)
+Beta 0.31.0 · Face Map + Engine Connect + Production Studio · GPL-3.0-or-later · Windows x64 / Linux x64 · [Español](README.md)
 
 Press **Ctrl+P → Template → Pulso** and choose a folder. Select Pulso.npz and press **Ctrl+T** to transfer it to Animation. Confirm the destination to create a clip. Close the studio before continuing. **Ctrl+I** or drop files on the Qt dashboard to register up to 128 files. Cancellation keeps completed revisions. Use Register for explicit resource types.
 
@@ -19,15 +19,15 @@ Eco mode uses smaller read buffers and requests one thread from compatible compu
 
 Choose **Amateur** for guided steps or **Professional** for direct access to tools. Switch in **Settings → Interface mode** or on the studio toolbar. Closing the first prompt selects Amateur. In an empty studio, choose **Try sample**. Pulso working copies are stored under DVisualDesktop/Ejemplos. Motion uses synthetic data. Speech generation requires engine setup.
 
-## Downloads · Beta 0.31.2
+## Downloads · Beta 0.31.0
 
 | Platform | Download | Installation |
 |---|---|---|
-| Windows x64 (10/11) | [Installer ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31.2-beta/DVisual-Engine-Beta-0.31.2-Windows-x64.zip) | Extract the entire ZIP and open `DVisualEngine_Setup.exe`. |
-| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [DEB installer](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31.2-beta/DVisual-Engine-Beta-0.31.2-Linux-amd64.deb) | Open with the graphical package manager. |
-| Source code | [Source ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31.2-beta/DVisual-Engine-Beta-0.31.2.zip) | See the [development guide](docs/DEVELOPMENT.md). |
+| Windows x64 (10/11) | [Installer ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31.0-beta/DVisual-Engine-Beta-0.31.0-Windows-x64.zip) | Extract the entire ZIP and open `DVisualEngine_Setup.exe`. |
+| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [DEB installer](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31.0-beta/DVisual-Engine-Beta-0.31.0-Linux-amd64.deb) | Open with the graphical package manager. |
+| Source code | [Source ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.31.0-beta/DVisual-Engine-Beta-0.31.0.zip) | See the [development guide](docs/DEVELOPMENT.md). |
 
-[Beta 0.31.2 release notes](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.31.2-beta) · [Roadmap](docs/ROADMAP.md#english) · [Report an issue](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
+[Beta 0.31.0 release notes](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.31.0-beta) · [Roadmap](docs/ROADMAP.md#english) · [Report an issue](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
 
 > **Pre-release.** These are installer candidates awaiting native validation, not stable installers. Initial setup requires Internet; the Windows installer is not digitally signed. See the [verification report](docs/face-map/QA.md).
 

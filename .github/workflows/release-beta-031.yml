@@ -1,4 +1,4 @@
-name: Build and publish Beta 0.31.2
+name: Build and publish Beta 0.31.0
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: release-beta-0312
+  group: release-beta-0310
   cancel-in-progress: false
 jobs:
   build:
@@ -28,7 +28,7 @@ jobs:
           sha256sum -c SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: beta-0312-packages
+          name: beta-0310-packages
           path: ${{ runner.temp }}/dvisual-release/*
           if-no-files-found: error
           compression-level: 0
@@ -41,10 +41,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/download-artifact@v4
         with:
-          name: beta-0312-packages
+          name: beta-0310-packages
           path: dist
       - name: Validate Windows shell icons individually and installer progress lock
-        run: python desktop_sources/test_windows_release.py dist/DVisual-Engine-Beta-0.31.2-Windows-x64.zip
+        run: python desktop_sources/test_windows_release.py dist/DVisual-Engine-Beta-0.31.0-Windows-x64.zip
   release:
     needs: [build, windows]
     runs-on: ubuntu-24.04
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/download-artifact@v4
         with:
-          name: beta-0312-packages
+          name: beta-0310-packages
           path: dist
       - name: Publish prerelease after native Windows validation
         shell: bash
@@ -63,7 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=v0.31.2-beta
+          tag=v0.31.0-beta
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Version already exists; refusing to replace a published version."
             exit 1
@@ -75,7 +75,37 @@ jobs:
           cd dist
           sha256sum -c SHA256SUMS.txt
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "D’Visual Engine — Beta 0.31.2 · Windows setup fix" \
-            --prerelease --latest=false --notes-file "$GITHUB_WORKSPACE/docs/BETA_0312.md" \
-            DVisual-Engine-Beta-0.31.2-Windows-x64.zip DVisual-Engine-Beta-0.31.2-Linux-amd64.deb \
-            DVisual-Engine-Beta-0.31.2-Complete.zip DVisual-Engine-Beta-0.31.2.zip SHA256SUMS.txt
+            --title "D’Visual Engine — Beta 0.31.0 · Face Map" \
+            --prerelease --latest=false --notes-file "$GITHUB_WORKSPACE/docs/BETA_031.md" \
+            DVisual-Engine-Beta-0.31.0-Windows-x64.zip DVisual-Engine-Beta-0.31.0-Linux-amd64.deb \
+            DVisual-Engine-Beta-0.31.0-Complete.zip DVisual-Engine-Beta-0.31.0.zip SHA256SUMS.txt
+
+      - name: Verify consolidated release and remove superseded entries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v0.31.0-beta
+          release_api="repos/$GITHUB_REPOSITORY/releases"
+          # Verify the new release before removing any old release or tag.
+          gh api "$release_api/tags/$tag" > "$RUNNER_TEMP/release.json"
+          jq -e --arg tag "$tag" '.tag_name==$tag and .draft==false and .prerelease==true and (.assets|length)==5 and all(.assets[]; .state=="uploaded" and .size>0)' "$RUNNER_TEMP/release.json"
+          test "$(git ls-remote --refs origin "refs/tags/$tag" | cut -f1)" = "$GITHUB_SHA"
+          for asset in DVisual-Engine-Beta-0.31.0-Windows-x64.zip DVisual-Engine-Beta-0.31.0-Linux-amd64.deb DVisual-Engine-Beta-0.31.0-Complete.zip DVisual-Engine-Beta-0.31.0.zip SHA256SUMS.txt; do
+            jq -e --arg name "$asset" 'any(.assets[]; .name==$name)' "$RUNNER_TEMP/release.json"
+          done
+          # The owner requested consolidation of the 0.31 series only.
+          # Abort cleanup if a referenced release or tag changed since inspection.
+          test "$(gh api "$release_api/tags/v0.31-beta" --jq .id)" = 503022761
+          test "$(gh api "$release_api/tags/v0.31.2-beta" --jq .id)" = 503051126
+          test "$(git ls-remote --refs origin refs/tags/v0.31-beta | cut -f1)" = 4387f4c2af1b76f186d4bf1a50651f2aa649c93c
+          test "$(git ls-remote --refs origin refs/tags/v0.31.1-beta | cut -f1)" = 9e01c17f7f486b60028f5eef53c31bf466a27054
+          test "$(git ls-remote --refs origin refs/tags/v0.31.2-beta | cut -f1)" = 01cb05b27e2e02d0a7d9fd55105afcbf71ce429f
+          test "$(gh api "$release_api?per_page=100" --jq '[.[]|select(.tag_name=="v0.31.1-beta")]|length')" = 0
+          gh api --method DELETE "$release_api/503022761"
+          gh api --method DELETE "$release_api/503051126"
+          for old in v0.31-beta v0.31.1-beta v0.31.2-beta; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$old"
+          done
+          gh api "$release_api?per_page=100" --jq '.[].tag_name'

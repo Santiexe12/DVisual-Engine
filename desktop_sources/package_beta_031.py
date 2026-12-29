@@ -1,4 +1,4 @@
-"""Build Beta 0.31.2 candidate installers, clean combined ZIP and corresponding source."""
+"""Build Beta 0.31.0 candidate installers, clean combined ZIP and corresponding source."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -14,14 +14,14 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PREFIX = "DVisual-Engine-Beta-0.31.2"
+PREFIX = "DVisual-Engine-Beta-0.31.0"
 WIN = PREFIX + "-Windows-x64.zip"
 DEB = PREFIX + "-Linux-amd64.deb"
 ALL = PREFIX + "-Complete.zip"
 SOURCE = PREFIX + ".zip"
-TAG_URL = "https://github.com/Santiexe12/DVisual-Engine/tree/v0.31.2-beta"
-READ_ME = """D’Visual Engine — Beta 0.31.2 / Face Map (FF1–FF5)
-Restaura el logotipo original / Restores the original logo
+TAG_URL = "https://github.com/Santiexe12/DVisual-Engine/tree/v0.31.0-beta"
+READ_ME = """D’Visual Engine — Beta 0.31.0 / Face Map (FF1–FF5)
+Edición experimental / Experimental edition
 ========================================================
 Windows 10/11 x64: extrae TODO el ZIP y abre DVisualEngine_Setup.exe.
 Deja Installer_Files junto al EXE. El EXE no tiene firma digital.
@@ -29,7 +29,7 @@ Linux amd64: abre el archivo .deb con tu gestor de paquetes (Ubuntu 24.04 / Mint
 Los instaladores necesitan Internet para preparar el entorno privado inicial.
 Deja al menos 3 GB libres. No requieren instalar Python global.
 Conserva tus proyectos y cierra los estudios antes de actualizar.
-Esta es una versión experimental, pendiente de validación nativa y captura real.
+Esta es una versión experimental, con comprobaciones nativas de Windows; pendiente de instalación física y captura real.
 Docs/ contiene las guías, especificaciones e informes.
 Licenses/ contiene la licencia GPL-3.0-or-later y los avisos de terceros.
 Los avisos de cada módulo se conservan también dentro del instalador.
@@ -112,19 +112,19 @@ def verify(out):
         payload=z.read("Installer_Files/DVisualStudio_payload.zip")
         assert hashlib.sha256(payload).hexdigest().encode() in setup
         assert hashlib.sha256(setup).hexdigest().encode() in launch
-        assert b"Beta_0.31.2_Open" in setup and b"Installer_Files/DVisualStudio_payload.zip" in setup
+        assert b"Beta_0.31.0_Open" in setup and b"Installer_Files/DVisualStudio_payload.zip" in setup
         with zipfile.ZipFile(io.BytesIO(payload)) as p:
             m=json.loads(p.read("SUITE_MANIFEST.json"))
             assert all(n in m for n in expected)
             assert all(hashlib.sha256(p.read(n)).hexdigest()==h for n,h in m.items())
-            assert b"Beta 0.31.2" in p.read("workspace/ui.py")
+            assert b"Beta 0.31.0" in p.read("workspace/ui.py")
             assert p.read("desktop/DVisual.ico")==ico
             assert p.read("desktop/DVisual_Logo_128.png")==png
             for exe in ("DVisualStudio.exe","DVisualStudio_Clasico.exe","Activar_Qt.exe"):
                 verify_embedded_icon(p.read(exe),ico)
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["dpkg-deb","-x",str(out/DEB),tmp],check=True)
-        assert subprocess.check_output(["dpkg-deb","-f",str(out/DEB),"Version"],text=True).strip()=="0.31.2~beta1"
+        assert subprocess.check_output(["dpkg-deb","-f",str(out/DEB),"Version"],text=True).strip()=="1:0.31.0~beta1"
         app=Path(tmp)/"opt/dvisual-studio"
         m=json.loads((app/"SUITE_MANIFEST.json").read_text())
         assert all(n in m for n in expected)
@@ -132,7 +132,7 @@ def verify(out):
         assert (app/"DVisualStudio").read_bytes()[:4]==b"\x7fELF"
         assert (app/"desktop/DVisual.ico").read_bytes()==ico
         assert (Path(tmp)/"usr/share/icons/hicolor/128x128/apps/io.dvisual.Studio.png").read_bytes()==png
-        assert b"0.31.2-$hash" in (Path(tmp)/"usr/bin/dvisual-studio").read_bytes()
+        assert b"0.31.0-$hash" in (Path(tmp)/"usr/bin/dvisual-studio").read_bytes()
     with zipfile.ZipFile(out/ALL) as z:
         assert z.testzip() is None
         assert hashlib.sha256(z.read(DEB)).hexdigest()==sha(out/DEB)
@@ -156,7 +156,7 @@ def main():
         run("package_online_windows.py",raw,*(["--allow-unvalidated"] if args.allow_unvalidated else []))
         run("package_online_linux.py",tmp/"deb-stage",out/DEB)
         zip_installers(raw,out/WIN,out/DEB,out/ALL)
-    subprocess.run(["git","archive","--format=zip","--prefix=DVisual-Engine-Beta-0.31.2/","-o",str(out/SOURCE),"HEAD"],cwd=ROOT,check=True)
+    subprocess.run(["git","archive","--format=zip","--prefix=DVisual-Engine-Beta-0.31.0/","-o",str(out/SOURCE),"HEAD"],cwd=ROOT,check=True)
     verify(out)
     (out/"SHA256SUMS.txt").write_text("".join(f"{sha(out/n)}  {n}\n" for n in (WIN,DEB,ALL,SOURCE)),encoding="ascii")
 if __name__=="__main__":main()

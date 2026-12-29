@@ -1,19 +1,12 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
-## Beta 0.31.2 · Instalación en Windows
+## Beta 0.31.0 · Face Map (experimental)
 
-- Usa recursos de icono DIB de 32 bits para los tamaños de Explorer y conserva el engranaje original; comprueba la extracción nativa de iconos usando el índice de los accesos directos.
-- El bloqueo temporal del indicador de progreso ya no interrumpe la preparación ni las verificaciones de bibliotecas.
-
-## Beta 0.31.1 · Identidad visual
-
-- Restaura el logotipo original de engranaje azul en el instalador Windows, lanzadores, ventanas de la suite e integración gráfica de Linux. Conserva las funciones de Beta 0.31.
-
-## Beta 0.31 · Face Map (experimental)
-
-- FF1–FF5 añaden anotaciones, vistas progresivas, ajuste hm08, pistas de actuación, integración con tres estudios y exportación GLB.
+- Anotación RGB reversible, vistas progresivas, ajuste de rasgos hm08 y pistas expresivas y de manos.
+- Integración con Character, Facial y Animation, ejemplo sintético y exportación GLB.
+- Identidad visual con el logotipo original en Windows y Linux.
+- Instaladores gráficos con verificación de dependencias y comprobaciones nativas de iconos, accesos directos y progreso en Windows.
 - [Guía](FACE_MAP.md) · [English](docs/face-map/EN.md) · [Pruebas y límites](docs/face-map/QA.md)
-
 
 ## Beta 0.30
 
