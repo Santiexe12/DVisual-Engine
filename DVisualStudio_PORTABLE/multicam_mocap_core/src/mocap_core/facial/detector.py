@@ -54,13 +54,13 @@ def matrix_quat(matrix):
     return q.astype(np.float32)
 
 class Detector:
-    def __init__(self,model_dir):
+    def __init__(self,model_dir,*,max_faces=1):
         path,self.model=verify_model(model_dir)
         require(importlib.metadata.version("mediapipe")==MP_VERSION, f"Instale MediaPipe {MP_VERSION} con el lock Tracking original")
         import mediapipe as mp
         self.mp=mp; vision=mp.tasks.vision
         options=vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(path)),
-            running_mode=vision.RunningMode.VIDEO,num_faces=1,output_face_blendshapes=True,
+            running_mode=vision.RunningMode.VIDEO,num_faces=max_faces,output_face_blendshapes=True,
             output_facial_transformation_matrixes=True,min_face_detection_confidence=.5,
             min_face_presence_confidence=.5,min_tracking_confidence=.5)
         self.engine=vision.FaceLandmarker.create_from_options(options); self.ms=-1
