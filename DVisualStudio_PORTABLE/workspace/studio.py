@@ -86,20 +86,26 @@ class StudioLook:
         b=tk.Button(parent,text='Guía · F1',command=show_guide,bg=c['panel_hover'],fg=readable(c['accent'],c['panel_hover']),activebackground=c['active'],activeforeground=readable(c['accent'],c['active']),font=self.font(10,'bold'),relief='flat',bd=0,padx=9,pady=5,cursor='hand2',highlightthickness=1,highlightcolor=c['accent'])
         b.pack(side='right',padx=12,pady=5)
         root.bind('<F1>',lambda e:show_guide(),add='+')
-        auto_tour(root,self.key,self.home,self.c,guide_font)
+        from .amateur import read_mode
+        if read_mode(self.home)!='pro':auto_tour(root,self.key,self.home,self.c,guide_font)
         return box
-    def masthead(self,root):
+    def masthead(self,root,editor=None):
         c=self.c
         shell=tk.Frame(root,bg=c['sidebar']);shell.pack(fill='x')
         top=tk.Frame(shell,bg=c['sidebar']);top.pack(fill='x',pady=3)
         self.brand(top)
+        if editor is not None:
+            from .amateur import Shelf
+            Shelf(self,root,shell,editor)
         tk.Frame(shell,height=1,bg=c['border']).pack(fill='x')
         return top
     def commands(self,root,padx=10):
         """A real command row with horizontal overflow when the host is narrower.
         The editor keeps its exact existing buttons, callbacks and state.
         """
-        c=self.c;outer=tk.Frame(root,bg=c['bg']);outer.pack(fill='x',padx=padx,pady=(2,3))
+        c=self.c;slot=tk.Frame(root,bg=c['bg'],height=1);slot.pack(fill='x',padx=padx)
+        outer=tk.Frame(slot,bg=c['bg']);outer.pack(fill='x',pady=(2,3))
+        if hasattr(root,'_dv_shelf'):root._dv_shelf.trays.append(outer)
         height=max(32,round(38*self.layout['font_scale']/100))
         if getattr(tk,"_DV_QT",False):
             # Real QScrollArea, not nested QGraphicsProxyWidgets: embedded

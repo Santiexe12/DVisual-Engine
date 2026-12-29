@@ -1,4 +1,4 @@
-"""D'Visual Engine Alpha 0.25 — workspace local de nueve módulos."""
+"""D'Visual Engine Alpha 0.27 — workspace local de nueve módulos."""
 import os
 import sys
 import subprocess
@@ -70,6 +70,8 @@ class ModuleLauncher:
         else:argv,cwd,env=launch_spec(module)
         from dvisual_i18n import language
         env["DV_LANGUAGE"]=language()
+        from workspace.project_hub.workflow import limits
+        limits(env)
         if handoff:env["DV_HANDOFF_ID"]=handoff
         if native:env["DV_NATIVE_PROJECT"]=native
         extra = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}

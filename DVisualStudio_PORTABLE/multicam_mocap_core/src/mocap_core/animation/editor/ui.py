@@ -206,7 +206,7 @@ class Editor:
             e.pack(side="left",fill="x",expand=True,padx=(1,4))
 
     def build(self):
-        mast=LOOK.masthead(self.w)
+        mast=LOOK.masthead(self.w,self)
         ttk.Label(mast,textvariable=self.v["project"],style="Muted.TLabel",padding=(8,0)).pack(side="left")
         header=LOOK.commands(self.w)
         self.btn(header,"Diagnóstico",self.diagnostics,side="right")

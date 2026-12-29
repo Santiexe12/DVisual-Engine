@@ -12,7 +12,7 @@ class App:
         r.title("D’Visual — Asset Studio");self.items=[];self.slots={};self.active_slot=None;self.rows={};self.q=queue.Queue();self.cancel=threading.Event();self.busy=False
         self.library=tk.StringVar();self.query=tk.StringVar();self.kind=tk.StringVar(value='Todos');self.rig=tk.BooleanVar();self.budget=tk.StringVar(value='');self.status=tk.StringVar(value='Abre una carpeta con recursos o archivos ZIP.')
         self.include=tk.BooleanVar(value=True);self.job=None
-        self.look.masthead(r);top=self.look.commands(r)
+        self.look.masthead(r,self);top=self.look.commands(r)
         self.scan_btn=ttk.Button(top,text='Abrir biblioteca',style='Accent.TButton',command=self.choose_library);self.scan_btn.pack(side='left',padx=5)
         self.project_btn=ttk.Button(top,text='Leer proyecto Godot',command=self.choose_project);self.project_btn.pack(side='left',padx=5)
         self.stop=ttk.Button(top,text='Cancelar análisis',command=self.cancel.set,state='disabled');self.stop.pack(side='right')

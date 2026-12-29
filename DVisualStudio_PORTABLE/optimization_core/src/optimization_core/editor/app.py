@@ -55,7 +55,7 @@ class App:
         if fn:c.bind("<<ComboboxSelected>>",lambda e:self.guard(fn))
         return c
     def build(self):
-        header=LOOK.masthead(self.root)
+        header=LOOK.masthead(self.root,self)
         self.project_label=self.text(header,"  ·  Sin proyecto",10,MUTED);self.project_label.pack(side="left",padx=12)
         toolbar=LOOK.commands(self.root)
         self.btn(toolbar,"Lotes…",self.batch_window,side="right",padx=3)

@@ -62,7 +62,7 @@ class App:
         n=len(self.svc.recovery.pending)+sum(x["state"] in ("RUNNING","ROLLING_BACK","RECOVERY_REQUIRED","COMMITTED_CLEANUP") for x in project_runs)
         self.status.set("Listo. Selecciona una carpeta." if not n else f"Hay {n} operaciones pendientes. Consulta Historial.")
     def build(self):
-        r=self.root;self.look.masthead(r);header=self.look.commands(r)
+        r=self.root;self.look.masthead(r,self);header=self.look.commands(r)
         self.root_entry=ttk.Entry(header,textvariable=self.root_var);self.root_entry.pack(side="left",fill="x",expand=True,padx=(3,6))
         self.browse_btn=button(header,"Examinar",self.browse);self.scan_btn=button(header,"Analizar",self.scan,True);self.cancel_btn=button(header,"Cancelar",self.cancel);self.cancel_btn.state(["disabled"])
         self.history_btn=button(header,"Historial",self.show_history)
@@ -198,15 +198,19 @@ class App:
         path=self.root_var.get().strip()
         if not path:self.error("Selecciona una carpeta");return
         excludes=[x.strip() for x in self.exclude.get().split(",") if x.strip()]
+        chain=getattr(self,'_analyze_after_scan',None)==path
+        self._analyze_after_scan=None
         self.invalidate();self.snapshot=None;self.index=None;self.analysis=None;self.selection.view([]);self.duplicate_only=False;self.offset=0;self.render_page()
         def work(cancel,emit):
             s=self.svc.scan(path,{"exclusions":excludes},cancel,emit);return s,Index(s)
-        self.start("Escaneo de metadatos",work,self.scanned)
-    def scanned(self,result):
+        def completed(result):
+            self.scanned(result,chain and self.root_var.get()==path)
+        self.start("Escaneo de metadatos",work,completed)
+    def scanned(self,result,chain=False):
         self.snapshot,self.index=result;s=self.snapshot;self.cat.configure(values=["Todas"]+sorted(s.total["categories"]));self.ext_offset=0;self.render_ext()
         self.status.set(f"{s.total['files']} archivos · {'completo' if s.complete else 'incompleto'}");self.stats.set(f"{s.total['files']} archivos · {amount(s.total['logical_bytes'])}\nEspacio físico liberable: desconocido\n{len(s.errors)} errores de lectura")
-        self.filter()
-    def filter(self):
+        self.filter(chain and self.snapshot.complete)
+    def filter(self,chain=False):
         self.filter_job=None
         if not self.index:return
         if self.job:self.refresh_pending=True;return
@@ -218,6 +222,7 @@ class App:
             if generation!=self.generation:return
             self.selection.view(view.records);self.offset=0;self.render_page();self.stats.set(f"{len(view.records)} resultados · {amount(view.logical)} lógicos\n{self.snapshot.total['files']} archivos en snapshot\nEspacio físico: desconocido\n"+" · ".join(f"{k}: {v}" for k,v in sorted(self.snapshot.total["categories"].items(),key=lambda x:-x[1])[:5]) + ("\nModo proyecto: sólo operaciones conservadoras" if project else ""))
             self.status.set("Filtros aplicados; selección vacía.")
+            if chain:self.analyze()
         self.start("Filtrar inventario",task,done)
     def render_ext(self):
         clear(self.ext_tree)

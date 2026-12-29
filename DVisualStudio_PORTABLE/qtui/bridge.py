@@ -256,6 +256,7 @@ class EventFilter(C.QObject):
         elif t==C.QEvent.KeyPress:
             k=e.key();key={Qt.Key_Return:"Return",Qt.Key_Enter:"Return",Qt.Key_Escape:"Escape",Qt.Key_Delete:"Delete",Qt.Key_Left:"Left",Qt.Key_Right:"Right",Qt.Key_Up:"Up",Qt.Key_Down:"Down",Qt.Key_Space:"space",Qt.Key_Backspace:"BackSpace"}.get(k,e.text() or G.QKeySequence(k).toString())
             mod=e.modifiers();prefix=("Control-" if mod&Qt.ControlModifier else "")+("Alt-" if mod&Qt.AltModifier else "")+("Shift-" if mod&Qt.ShiftModifier else "")
+            if mod&Qt.ControlModifier and 65<=k<=90:key=chr(k)
             if prefix:key=key.lower() if len(key)==1 else key
             seq=[f"<{prefix}{key}>","<KeyPress>","<Key>"]
         elif t==C.QEvent.KeyRelease:seq=["<KeyRelease>"]
@@ -457,6 +458,11 @@ class Widget:
     def lower(self):self.q.lower()
     def protocol(self,k,fn):self.protocols[k]=fn
     def option_add(self,*a,**kw):pass
+    def instate(self,states,callback=None,*args,**kwargs):
+        active=self.state()
+        ok=all((name[1:] not in active) if name.startswith('!') else (name in active) for name in states)
+        if callback is None:return ok
+        if ok:return callback(*args,**kwargs)
     def state(self,states=None):
         if states is None:return () if self.q.isEnabled() else ("disabled",)
         for s in states:
@@ -814,7 +820,7 @@ class Treeview(Widget):
     kind="Treeview"
     def make(self,p):
         self.nodes={};self.columns=[];self.headings={};self.colattrs={};self.tags={};self._selected_event=False
-        q=W.QTreeWidget(p);q.setRootIsDecorated(False);q.setAlternatingRowColors(True);q.setSelectionMode(W.QAbstractItemView.ExtendedSelection);q.setUniformRowHeights(True);q.itemSelectionChanged.connect(self._changed)
+        q=W.QTreeWidget(p);q.setRootIsDecorated(False);q.setAlternatingRowColors(False);q.setSelectionMode(W.QAbstractItemView.ExtendedSelection);q.setUniformRowHeights(True);q.itemSelectionChanged.connect(self._changed)
         q.header().sectionClicked.connect(lambda i:invoke(self.headings.get(self.columns[i],{}).get("command",lambda:None)) if i<len(self.columns) else None)
         q.verticalScrollBar().valueChanged.connect(lambda _:self._scroll("y"));q.horizontalScrollBar().valueChanged.connect(lambda _:self._scroll("x"))
         q.viewport().setMouseTracking(True)

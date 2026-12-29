@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "settings": {
+    "fps": "30",
+    "audio_offset_s": 0.0,
+    "face_offset_s": 0.0,
+    "cuts": [],
+    "mouth_mode": "video",
+    "intensity": 1.0,
+    "channel_controls": {}
+  },
+  "assets": {}
+}

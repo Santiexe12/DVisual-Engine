@@ -27,7 +27,7 @@ def fetch(item,folder,cache=None,progress=lambda s:None):
     if u.scheme!='https' or u.hostname not in HOSTS or u.username or u.password:raise ValueError('Origen no permitido: '+url)
     for attempt in range(3):
         try:
-            req=urllib.request.Request(url,headers={'User-Agent':'DVisualEngine/0.25 dependency installer'})
+            req=urllib.request.Request(url,headers={'User-Agent':'DVisualEngine/0.27 dependency installer'})
             with urllib.request.urlopen(req,timeout=45) as response,dest.open('wb') as out:
                 if urlparse(response.geturl()).scheme!='https':raise ValueError('Redirección insegura')
                 got=0;last=0;start=time.monotonic();h=hashlib.sha256()

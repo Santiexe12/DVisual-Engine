@@ -21,7 +21,6 @@ class Extension:
         resource_parent=hub.tables["resources"].master
         # Resource toolbar stays on the existing tab; add separate export action row.
         exportbar=ttk.Frame(resource_parent);exportbar.pack(fill="x",pady=3)
-        hub.button(exportbar,"Exportar proyecto…",self.export)
         hub.button(exportbar,"Exportar nativo…",self.export_native)
         hub.button(exportbar,"Publicar archivo independiente…",self.standalone)
     def tab(self,name,cols):
@@ -106,12 +105,19 @@ class Extension:
         h=self.h;r=h.project();rows=[h.rows[i] for i in h.tables["resources"].selection()]
         if not rows:raise HubError("INVALID_REQUEST","Selecciona uno o varios recursos.")
         if h.app.controller.active():raise HubError("LOCK_BUSY","Cierra el estudio activo.")
-        target=h.choose([t for t in TARGETS if all(compatibility(x,t)[0] for x in rows)],"Destino de publicación")
+        from .workflow import prefs,save,t
+        choices=[k for k in TARGETS if all(compatibility(x,k)[0] for x in rows)]
+        choices.sort(key=lambda k:k!=prefs().get('target'))
+        target=h.choose(choices,t("Perfil de exportación","Export profile"))
         if not target:return
         warning="\n".join(dict.fromkeys(compatibility(x,target)[1] for x in rows))
         dest=filedialog.asksaveasfilename(parent=h.w,title="Carpeta nueva de publicación")
         if not dest:return
-        if not messagebox.askyesno("Revisar publicación",f'{target}\n{len(rows)} recursos seleccionados\n{warning}\n{sum(m["bytes"] for x in rows for m in x["file_set"]):,} bytes.\n¿Copiar los artefactos finalizados?',parent=h.w):return
+        preview="\n".join(x["name"]+" · v"+str(x["revision"]) for x in rows[:8])
+        warning=t(warning,"Keep the folder structure. Check scale, materials and rigs. NPZ and JSON require custom integration.")
+        if target=="Godot":preview+="\nDVisual.tscn · Godot 4"
+        if not messagebox.askyesno(t("Revisar publicación","Review export"),f'{target} · {len(rows)}\n{preview}\n{warning}\n{sum(m["bytes"] for x in rows for m in x["file_set"]):,} bytes.\n'+t("¿Copiar los archivos?","Copy these files?"),parent=h.w):return
+        save(target=target)
         def work():
             import time
             last=[0.]

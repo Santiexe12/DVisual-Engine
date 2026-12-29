@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "project_id": "Pulso",
+  "revision": 2,
+  "cursor": 2,
+  "history": [
+    {
+      "takes": {},
+      "clips": {},
+      "target": null
+    },
+    {
+      "takes": {
+        "Nova": {
+          "path": "assets/7bb6efd516ba1d7a92e143f49763c4527dba64fd69904d10e255ce80840ad00b.npz",
+          "sha256": "7bb6efd516ba1d7a92e143f49763c4527dba64fd69904d10e255ce80840ad00b",
+          "id": "Nova",
+          "version": 1,
+          "duration_s": 4.0,
+          "origin": "canonical",
+          "cuts_s": [],
+          "origin_ns": 0,
+          "source_quality": {
+            "torso": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "legs": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "left_arm": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "left_hand": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "right_arm": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "right_hand": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            }
+          }
+        }
+      },
+      "clips": {},
+      "target": null
+    },
+    {
+      "takes": {
+        "Nova": {
+          "path": "assets/7bb6efd516ba1d7a92e143f49763c4527dba64fd69904d10e255ce80840ad00b.npz",
+          "sha256": "7bb6efd516ba1d7a92e143f49763c4527dba64fd69904d10e255ce80840ad00b",
+          "id": "Nova",
+          "version": 1,
+          "duration_s": 4.0,
+          "origin": "canonical",
+          "cuts_s": [],
+          "origin_ns": 0,
+          "source_quality": {
+            "torso": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "legs": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "left_arm": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "left_hand": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "right_arm": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            },
+            "right_hand": {
+              "measured": 1.0,
+              "estimated": 0.0,
+              "interpolated": 0.0,
+              "held": 0.0,
+              "no_data": 0.0,
+              "contact_corrected": 0.0
+            }
+          }
+        }
+      },
+      "clips": {
+        "Balance": {
+          "id": "Balance",
+          "name": "Balance",
+          "tags": [],
+          "category": "other",
+          "timeline": {
+            "kind": "source",
+            "take": "Nova"
+          },
+          "fps": 30.0,
+          "loop": false,
+          "loop_blend_s": 0.0,
+          "root_mode": "root_motion",
+          "initial_root_m": [
+            0,
+            0,
+            0
+          ],
+          "operations": [],
+          "markers": [],
+          "props": {},
+          "quality": {}
+        }
+      },
+      "target": null
+    }
+  ]
+}

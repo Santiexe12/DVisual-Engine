@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.2",
+  "project_id": "char-347a13560e05",
+  "revision": 1,
+  "backend": {
+    "id": "mpfb_blender",
+    "version": "2.0.18",
+    "commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e"
+  },
+  "source": {
+    "kind": "external_model",
+    "base_mesh_id": null,
+    "file": "Dummy_Base.gltf",
+    "files": {
+      "Dummy_Base.bin": "9e7ccba077a5c549ceb7e1e342fbca0431cd1e79b3aa7d90e9d41a3340aa66e4",
+      "Dummy_Base.gltf": "d77b0486fed203d0ddccdc05f0f0a3a9a2e7457dcc3f1ba58b22cf86123d6f0a",
+      "prototypebits_texture.png": "dec912e8cc8f8d09c29be48dda0daad90e653939c4e6fc799309ec1ae7a4cbcd"
+    },
+    "unit": "m",
+    "up": "Y",
+    "license": "CC0",
+    "author": "Kay Lousberg"
+  },
+  "controls": {
+    "body_shape": 0.5,
+    "apparent_age": 0.5,
+    "height": 0.5,
+    "build": 0.5,
+    "muscle": 0.5,
+    "proportions": 0.5,
+    "shape_african": 0.33,
+    "shape_asian": 0.33,
+    "shape_caucasian": 0.33,
+    "shoulder_width": 0.0,
+    "waist": 0.0,
+    "hips": 0.0,
+    "upper_arm_length": 0.0,
+    "forearm_length": 0.0,
+    "thigh_length": 0.0,
+    "shin_length": 0.0,
+    "neck_length": 0.0,
+    "head_width": 0.0,
+    "forehead_height": 0.0,
+    "chin_height": 0.0,
+    "chin_prominence": 0.0,
+    "chin_width": 0.0,
+    "cheek_volume": 0.0,
+    "nose_size": 0.0,
+    "nose_width": 0.0,
+    "mouth_width": 0.0,
+    "eye_size": 0.0,
+    "ear_size": 0.0,
+    "jaw_drop": 0.0,
+    "jaw_bones": 0.0,
+    "head_height": 0.0,
+    "head_oval": 0.0,
+    "head_round": 0.0,
+    "head_square": 0.0,
+    "head_diamond": 0.0,
+    "head_triangular": 0.0,
+    "head_rectangular": 0.0,
+    "brow_height": 0.0,
+    "brow_angle": 0.0,
+    "skin_tone": 0.35,
+    "skin_warmth": 0.5
+  },
+  "preset": null,
+  "seed": 42,
+  "rig_profile": null,
+  "height_target_m": null,
+  "expression": {
+    "id": "neutral",
+    "intensity": 1.0
+  },
+  "pose": "rest",
+  "asset_instances": [],
+  "part_overrides": {},
+  "part_regions": [],
+  "classification": {},
+  "material_assignments": {},
+  "units": "m",
+  "canonical_axes": "right_handed_z_up",
+  "active_snapshot": "revisions/1/character.blend",
+  "history": [
+    {
+      "revision": 1,
+      "files": {
+        "character.blend": "b2f0f544faf89a298b1db6009f7589ae281104cdcdb8dbad5985916cb26e936b",
+        "mesh.npz": "5a37314ff2ac88d5516bd78307ec6558d07a6bc7656a9d26b0e881bcfd86f297",
+        "state.json": "17609958a3d12efa9c5177350348c3bd62470935fe1c84e370e6d0ce30bbe5ea"
+      },
+      "utc": "2026-12-29T01:18:21+00:00"
+    }
+  ],
+  "created_utc": "2026-12-29T01:18:18+00:00"
+}

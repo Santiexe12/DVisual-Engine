@@ -112,7 +112,7 @@ def main():
     shutil.copy2(ROOT/"THIRD_PARTY_NOTICES.md",doc/"copyright")
     deb=stage/"DEBIAN";deb.mkdir()
     kib=sum(p.stat().st_size for p in stage.rglob("*") if p.is_file() and not p.is_symlink())//1024
-    (deb/"control").write_text("Package: dvisual-studio\nVersion: 0.25~alpha1\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: DVisual Engine\nInstalled-Size: "+str(kib)+"\nDepends: "+(SRC/"depends.txt").read_text().strip()+"\nDescription: Modular game-development toolkit (Alpha)\n Local creative tools with a private CPython and Qt runtime.\n",encoding="utf8")
+    (deb/"control").write_text("Package: dvisual-studio\nVersion: 0.27~alpha1\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: DVisual Engine\nInstalled-Size: "+str(kib)+"\nDepends: "+(SRC/"depends.txt").read_text().strip()+"\nDescription: Modular game-development toolkit (Alpha)\n Local creative tools with a private CPython and Qt runtime.\n",encoding="utf8")
     # md5sums is Debian package format metadata; SHA256 manifests above are authoritative.
     (deb/"md5sums").write_text("".join(f"{md5(p)}  {p.relative_to(stage).as_posix()}\n" for p in sorted(stage.rglob("*")) if p.is_file() and not p.is_symlink() and not p.is_relative_to(deb)),encoding="utf8")
     out.parent.mkdir(parents=True,exist_ok=True)

@@ -40,7 +40,7 @@ class App:
         self.live_client=LiveClient(core,self.q.put)
         core.subscribe(lambda e:self.q.put(('event',e)))
         w.title("D'Visual Engine — Character"); LOOK.size(w,1180,760,850,600); style(w); LOOK.style(w)
-        top=LOOK.masthead(w)
+        top=LOOK.masthead(w,self)
         self.status=tk.StringVar(value='Abre o crea un personaje'); ttk.Label(top,textvariable=self.status,foreground=MUTED).pack(side='right')
         bar=LOOK.commands(w)
         self.btn(bar,'Nuevo',self.new).configure(style='Accent.TButton'); self.btn(bar,'Abrir',self.open); self.btn(bar,'Importar modelo',self.import_model)
@@ -484,6 +484,12 @@ class App:
         self.heightbox.configure(state='disabled' if self.external or not self.rev else 'normal')
         self.update_parts(info,parts,preserve=True)
         self.status.set(f"{Path(self.project).name} · revisión {self.rev}")
+        preview=getattr(self,'_pulso_preview',None)
+        if preview and self.rev==1 and str(self.project)==preview[0]:
+            self.photo=tk.PhotoImage(file=str(preview[1]))
+            self.view.configure(image=self.photo,text='')
+            self.status.set('Nova · KayKit CC0 · PNG')
+            return
         if self.rev:
             if self.live_disabled and not self.barrier_action:self.auto_png()
             else:self.schedule_live()

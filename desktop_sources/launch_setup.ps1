@@ -131,7 +131,7 @@ $script:dvMessages['No se encuentra el motor interno de instalacion.']='The inte
 $script:dvMessages['No se encuentra la huella del payload.']='The payload fingerprint was not found.'
 $script:dvMessages['No se encuentra LOCALAPPDATA.']='LOCALAPPDATA was not found.'
 $script:dvMessages['El motor termino sin confirmar la instalacion.']='The engine ended without confirming installation.'
-$script:dvMessages['DVisual Engine Alpha 0.25 - instalacion compatible']='DVisual Engine Alpha 0.25 - compatible installation'
+$script:dvMessages['DVisual Engine Alpha 0.27 - instalacion compatible']='DVisual Engine Alpha 0.27 - compatible installation'
 $script:dvMessages['Si la carpeta esta ocupada, se usara otra carpeta.']='If the folder is in use, another folder will be used.'
 $script:dvMessages['Se conservan versiones, proyectos y entornos anteriores.']='Previous versions, projects and environments are retained.'
 $script:dvMessages['Instalar o reparar? [S/N]']='Install or repair? [Y/N]'
@@ -195,9 +195,9 @@ try {
         if($expected.Length -ne 64){throw (DV-Text 'No se encuentra la huella del payload.')}
         if(!$env:LOCALAPPDATA){throw (DV-Text 'No se encuentra LOCALAPPDATA.')}
         $parent=Join-Path $env:LOCALAPPDATA 'DVisualDesktop'
-        $dest=Join-Path $parent 'Alpha_0.25'
-        $log=Join-Path $parent 'logs/setup-0.25.log'
-        Write-Host (DV-Text 'DVisual Engine Alpha 0.25 - instalacion compatible')
+        $dest=Join-Path $parent 'Alpha_0.27'
+        $log=Join-Path $parent 'logs/setup-0.27.log'
+        Write-Host (DV-Text 'DVisual Engine Alpha 0.27 - instalacion compatible')
         Write-Host ((DV-Text "Destino previsto: ")+$dest)
         Write-Host (DV-Text 'Si la carpeta esta ocupada, se usara otra carpeta.')
         Write-Host (DV-Text 'Se conservan versiones, proyectos y entornos anteriores.')

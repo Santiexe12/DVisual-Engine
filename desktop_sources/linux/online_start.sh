@@ -37,7 +37,7 @@ dv_text(){
 }
 
 hash=$(sha256sum "$base/SUITE_MANIFEST.json"|cut -c1-64)
-dest="$state/0.25-$hash"
+dest="$state/0.27-$hash"
 log="$state/setup.log"
 stage=
 cleanup(){ if [ -n "$stage" ] && [ -d "$stage" ]; then rm -rf -- "$stage"; fi; }

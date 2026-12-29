@@ -1,0 +1,1165 @@
+{
+  "schema_version": "1.2",
+  "revision": 1,
+  "preset": null,
+  "controls": {
+    "body_shape": 0.5,
+    "apparent_age": 0.5,
+    "height": 0.5,
+    "build": 0.5,
+    "muscle": 0.5,
+    "proportions": 0.5,
+    "shape_african": 0.33,
+    "shape_asian": 0.33,
+    "shape_caucasian": 0.33,
+    "shoulder_width": 0.0,
+    "waist": 0.0,
+    "hips": 0.0,
+    "upper_arm_length": 0.0,
+    "forearm_length": 0.0,
+    "thigh_length": 0.0,
+    "shin_length": 0.0,
+    "neck_length": 0.0,
+    "head_width": 0.0,
+    "forehead_height": 0.0,
+    "chin_height": 0.0,
+    "chin_prominence": 0.0,
+    "chin_width": 0.0,
+    "cheek_volume": 0.0,
+    "nose_size": 0.0,
+    "nose_width": 0.0,
+    "mouth_width": 0.0,
+    "eye_size": 0.0,
+    "ear_size": 0.0,
+    "jaw_drop": 0.0,
+    "jaw_bones": 0.0,
+    "head_height": 0.0,
+    "head_oval": 0.0,
+    "head_round": 0.0,
+    "head_square": 0.0,
+    "head_diamond": 0.0,
+    "head_triangular": 0.0,
+    "head_rectangular": 0.0,
+    "brow_height": 0.0,
+    "brow_angle": 0.0,
+    "skin_tone": 0.35,
+    "skin_warmth": 0.5
+  },
+  "recipe": {
+    "controls": {
+      "body_shape": 0.5,
+      "apparent_age": 0.5,
+      "height": 0.5,
+      "build": 0.5,
+      "muscle": 0.5,
+      "proportions": 0.5,
+      "shape_african": 0.33,
+      "shape_asian": 0.33,
+      "shape_caucasian": 0.33,
+      "shoulder_width": 0.0,
+      "waist": 0.0,
+      "hips": 0.0,
+      "upper_arm_length": 0.0,
+      "forearm_length": 0.0,
+      "thigh_length": 0.0,
+      "shin_length": 0.0,
+      "neck_length": 0.0,
+      "head_width": 0.0,
+      "forehead_height": 0.0,
+      "chin_height": 0.0,
+      "chin_prominence": 0.0,
+      "chin_width": 0.0,
+      "cheek_volume": 0.0,
+      "nose_size": 0.0,
+      "nose_width": 0.0,
+      "mouth_width": 0.0,
+      "eye_size": 0.0,
+      "ear_size": 0.0,
+      "jaw_drop": 0.0,
+      "jaw_bones": 0.0,
+      "head_height": 0.0,
+      "head_oval": 0.0,
+      "head_round": 0.0,
+      "head_square": 0.0,
+      "head_diamond": 0.0,
+      "head_triangular": 0.0,
+      "head_rectangular": 0.0,
+      "brow_height": 0.0,
+      "brow_angle": 0.0,
+      "skin_tone": 0.35,
+      "skin_warmth": 0.5
+    },
+    "preset": null,
+    "seed": 42,
+    "rig_profile": null,
+    "height_target_m": null,
+    "expression": {
+      "id": "neutral",
+      "intensity": 1.0
+    },
+    "pose": "rest",
+    "asset_instances": [],
+    "part_regions": [],
+    "classification": {},
+    "material_assignments": {}
+  },
+  "effective": {
+    "kind": "external",
+    "source": {
+      "kind": "external_model",
+      "base_mesh_id": null,
+      "file": "Dummy_Base.gltf",
+      "files": {
+        "Dummy_Base.bin": "9e7ccba077a5c549ceb7e1e342fbca0431cd1e79b3aa7d90e9d41a3340aa66e4",
+        "Dummy_Base.gltf": "d77b0486fed203d0ddccdc05f0f0a3a9a2e7457dcc3f1ba58b22cf86123d6f0a",
+        "prototypebits_texture.png": "dec912e8cc8f8d09c29be48dda0daad90e653939c4e6fc799309ec1ae7a4cbcd"
+      },
+      "unit": "m",
+      "up": "Y",
+      "license": "CC0",
+      "author": "Kay Lousberg"
+    },
+    "regions": [],
+    "materials": [],
+    "assets": []
+  },
+  "measurements": {
+    "height_m": 2.19713,
+    "width_m": 1.94253,
+    "depth_m": 0.99345,
+    "min_z_m": 0.0,
+    "pose": "la del archivo importado, con todas sus piezas"
+  },
+  "bounding_box_m": {
+    "min": [
+      -0.9712655544281006,
+      -0.5434228777885437,
+      0.0
+    ],
+    "max": [
+      0.9712655544281006,
+      0.4500238597393036,
+      2.197127103805542
+    ]
+  },
+  "geometry": {
+    "objects": 6,
+    "vertices": 2689,
+    "polygons": 2454,
+    "topology_sha256": "ece85680adba5e1de34b49c84d00f201a678e6cec5d4aaf4ac1c0ffcdb7f862a"
+  },
+  "axes": {
+    "up": "+Z",
+    "front": "no determinado",
+    "handedness": "right",
+    "unit": "m"
+  },
+  "model": {
+    "rig": {
+      "present": false,
+      "recognized": false,
+      "bones": 0
+    },
+    "frame": {
+      "source": "assumed_z_up",
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "height_m": 2.1971,
+      "standing": true,
+      "lateral_known": false
+    },
+    "morphs": {},
+    "actions": 0,
+    "materials": 1,
+    "objects_without_uv": [],
+    "scale_warning": null
+  },
+  "materials": {},
+  "backend": {
+    "blender": "4.3.2"
+  },
+  "parts": [
+    {
+      "part_id": "p-o85ddd7341",
+      "kind": "object",
+      "parent_id": null,
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "upper_clothes",
+          "score": 0.35
+        },
+        {
+          "role": "outerwear",
+          "score": 0.3
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.448,
+            0.55
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_ArmLeft",
+      "faces": 468,
+      "vertices": 474,
+      "bounds_m": [
+        [
+          0.0889,
+          -0.1161,
+          0.9846
+        ],
+        [
+          0.9713,
+          0.1161,
+          1.2087
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.59439,
+        "meters_per_uv": 18.72871,
+        "range": [
+          0.198,
+          0.54,
+          0.45,
+          0.96
+        ]
+      },
+      "components_total": 1,
+      "geometry_ref": {
+        "object_id": "85ddd7341",
+        "material_slot": null,
+        "component": null,
+        "topology_sha256": "25cc0d3a06027f24885f438393955bb3b51b89c9830fdb9113255ae87ac9806f",
+        "faces_array": "faces_p-o85ddd7341"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-oce92fa571",
+      "kind": "object",
+      "parent_id": null,
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "upper_clothes",
+          "score": 0.35
+        },
+        {
+          "role": "outerwear",
+          "score": 0.3
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.448,
+            0.55
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_ArmRight",
+      "faces": 468,
+      "vertices": 474,
+      "bounds_m": [
+        [
+          -0.9713,
+          -0.1161,
+          0.9846
+        ],
+        [
+          -0.0889,
+          0.1161,
+          1.2087
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.59439,
+        "meters_per_uv": 18.72871,
+        "range": [
+          0.198,
+          0.54,
+          0.45,
+          0.96
+        ]
+      },
+      "components_total": 1,
+      "geometry_ref": {
+        "object_id": "ce92fa571",
+        "material_slot": null,
+        "component": null,
+        "topology_sha256": "1d9c41a29862a7caaa503948e87b36093f7ec4379e35a17b9927456d9eb19f0e",
+        "faces_array": "faces_p-oce92fa571"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-occ87957b1",
+      "kind": "object",
+      "parent_id": null,
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "footwear",
+          "score": 0.35
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.0,
+            0.229
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Base",
+      "faces": 200,
+      "vertices": 226,
+      "bounds_m": [
+        [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.5021
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.863,
+        "meters_per_uv": 6.51434,
+        "range": [
+          0.267,
+          0.769,
+          0.582,
+          0.961
+        ]
+      },
+      "components_total": 2,
+      "geometry_ref": {
+        "object_id": "cc87957b1",
+        "material_slot": null,
+        "component": null,
+        "topology_sha256": "556756c7efb0640736cc458bc125bf48f108fcff9b01c4a69b11c0d6937e1d3f",
+        "faces_array": "faces_p-occ87957b1"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-occ87957b1-c0",
+      "kind": "component",
+      "parent_id": "p-occ87957b1",
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "footwear",
+          "score": 0.35
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.0,
+            0.068
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Base",
+      "faces": 48,
+      "vertices": 52,
+      "bounds_m": [
+        [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.15
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.63392,
+        "meters_per_uv": 9.89034,
+        "range": [
+          0.267,
+          0.769,
+          0.582,
+          0.961
+        ]
+      },
+      "components_total": null,
+      "geometry_ref": {
+        "object_id": "cc87957b1",
+        "material_slot": null,
+        "component": 0,
+        "topology_sha256": "556756c7efb0640736cc458bc125bf48f108fcff9b01c4a69b11c0d6937e1d3f",
+        "faces_array": "faces_p-occ87957b1-c0"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-occ87957b1-c1",
+      "kind": "component",
+      "parent_id": "p-occ87957b1",
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "lower_clothes",
+          "score": 0.35
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.068,
+            0.229
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Base",
+      "faces": 152,
+      "vertices": 174,
+      "bounds_m": [
+        [
+          -0.1,
+          -0.1,
+          0.15
+        ],
+        [
+          0.1,
+          0.1,
+          0.5021
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.22909,
+        "meters_per_uv": 4.06616,
+        "range": [
+          0.267,
+          0.769,
+          0.582,
+          0.961
+        ]
+      },
+      "components_total": null,
+      "geometry_ref": {
+        "object_id": "cc87957b1",
+        "material_slot": null,
+        "component": 1,
+        "topology_sha256": "556756c7efb0640736cc458bc125bf48f108fcff9b01c4a69b11c0d6937e1d3f",
+        "faces_array": "faces_p-occ87957b1-c1"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-oa0de3b201",
+      "kind": "object",
+      "parent_id": null,
+      "subrole": null,
+      "declared_uv": null,
+      "role": "body_skin",
+      "source": "heuristic",
+      "score": 0.55,
+      "confidence": "medium",
+      "candidates": [
+        {
+          "role": "body_skin",
+          "score": 0.55
+        },
+        {
+          "role": "lower_clothes",
+          "score": 0.35
+        }
+      ],
+      "evidence": [
+        {
+          "type": "name_token",
+          "value": "body"
+        },
+        {
+          "type": "position",
+          "value": [
+            0.171,
+            0.568
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Body",
+      "faces": 608,
+      "vertices": 669,
+      "bounds_m": [
+        [
+          -0.3587,
+          -0.3334,
+          0.3764
+        ],
+        [
+          0.3586,
+          0.2986,
+          1.2481
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 1.95637,
+        "meters_per_uv": 20.11783,
+        "range": [
+          0.164,
+          0.512,
+          0.44,
+          0.973
+        ]
+      },
+      "components_total": 1,
+      "geometry_ref": {
+        "object_id": "a0de3b201",
+        "material_slot": null,
+        "component": null,
+        "topology_sha256": "ecb4af327410944b82175e24e80a5aa620f89c5fb18c6f2ac13e41953f06b35a",
+        "faces_array": "faces_p-oa0de3b201"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-o2b605b161",
+      "kind": "object",
+      "parent_id": null,
+      "subrole": null,
+      "declared_uv": null,
+      "role": "head_skin",
+      "source": "heuristic",
+      "score": 0.75,
+      "confidence": "medium",
+      "candidates": [
+        {
+          "role": "head_skin",
+          "score": 0.75
+        }
+      ],
+      "evidence": [
+        {
+          "type": "name_token",
+          "value": "head"
+        },
+        {
+          "type": "position",
+          "value": [
+            0.553,
+            1.0
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Head",
+      "faces": 590,
+      "vertices": 586,
+      "bounds_m": [
+        [
+          -0.4827,
+          -0.5434,
+          1.2159
+        ],
+        [
+          0.4828,
+          0.45,
+          2.1971
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 3.84494,
+        "meters_per_uv": 12.76855,
+        "range": [
+          0.139,
+          0.52,
+          0.596,
+          0.98
+        ]
+      },
+      "components_total": 3,
+      "geometry_ref": {
+        "object_id": "2b605b161",
+        "material_slot": null,
+        "component": null,
+        "topology_sha256": "571df4f292f0e3225572a9929336b37fe17599e7aca3a2b625a926c89335de94",
+        "faces_array": "faces_p-o2b605b161"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-o2b605b161-c0",
+      "kind": "component",
+      "parent_id": "p-o2b605b161",
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.0,
+      "confidence": "low",
+      "candidates": [],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.553,
+            1.0
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Head",
+      "faces": 542,
+      "vertices": 506,
+      "bounds_m": [
+        [
+          -0.46,
+          -0.5434,
+          1.2159
+        ],
+        [
+          0.46,
+          0.45,
+          2.1971
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 3.50932,
+        "meters_per_uv": 25.37887,
+        "range": [
+          0.139,
+          0.52,
+          0.596,
+          0.98
+        ]
+      },
+      "components_total": null,
+      "geometry_ref": {
+        "object_id": "2b605b161",
+        "material_slot": null,
+        "component": 0,
+        "topology_sha256": "571df4f292f0e3225572a9929336b37fe17599e7aca3a2b625a926c89335de94",
+        "faces_array": "faces_p-o2b605b161-c0"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-o2b605b161-c1",
+      "kind": "component",
+      "parent_id": "p-o2b605b161",
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "upper_clothes",
+          "score": 0.35
+        },
+        {
+          "role": "outerwear",
+          "score": 0.3
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.621,
+            0.77
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Head",
+      "faces": 24,
+      "vertices": 40,
+      "bounds_m": [
+        [
+          0.3074,
+          -0.1674,
+          1.3634
+        ],
+        [
+          0.4828,
+          0.1674,
+          1.6908
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.16781,
+        "meters_per_uv": 4.30197,
+        "range": [
+          0.139,
+          0.52,
+          0.596,
+          0.98
+        ]
+      },
+      "components_total": null,
+      "geometry_ref": {
+        "object_id": "2b605b161",
+        "material_slot": null,
+        "component": 1,
+        "topology_sha256": "571df4f292f0e3225572a9929336b37fe17599e7aca3a2b625a926c89335de94",
+        "faces_array": "faces_p-o2b605b161-c1"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-o2b605b161-c2",
+      "kind": "component",
+      "parent_id": "p-o2b605b161",
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.35,
+      "confidence": "low",
+      "candidates": [
+        {
+          "role": "upper_clothes",
+          "score": 0.35
+        },
+        {
+          "role": "outerwear",
+          "score": 0.3
+        }
+      ],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.621,
+            0.77
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Head",
+      "faces": 24,
+      "vertices": 40,
+      "bounds_m": [
+        [
+          -0.4827,
+          -0.1674,
+          1.3634
+        ],
+        [
+          -0.3074,
+          0.1674,
+          1.6908
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.16781,
+        "meters_per_uv": 4.30196,
+        "range": [
+          0.139,
+          0.52,
+          0.596,
+          0.98
+        ]
+      },
+      "components_total": null,
+      "geometry_ref": {
+        "object_id": "2b605b161",
+        "material_slot": null,
+        "component": 2,
+        "topology_sha256": "571df4f292f0e3225572a9929336b37fe17599e7aca3a2b625a926c89335de94",
+        "faces_array": "faces_p-o2b605b161-c2"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    },
+    {
+      "part_id": "p-oa52e80801",
+      "kind": "object",
+      "parent_id": null,
+      "subrole": null,
+      "declared_uv": null,
+      "role": "unknown",
+      "source": "heuristic",
+      "score": 0.0,
+      "confidence": "low",
+      "candidates": [],
+      "evidence": [
+        {
+          "type": "position",
+          "value": [
+            0.274,
+            0.536
+          ],
+          "frame": "assumed_z_up"
+        }
+      ],
+      "requires_review": true,
+      "laterality": "center",
+      "source_name": "Dummy_Target",
+      "faces": 120,
+      "vertices": 260,
+      "bounds_m": [
+        [
+          -0.2875,
+          0.1601,
+          0.6027
+        ],
+        [
+          0.2875,
+          0.2751,
+          1.1777
+        ]
+      ],
+      "uv": {
+        "present": true,
+        "layer": "UVMap",
+        "usable": true,
+        "surface_m2": 0.64455,
+        "meters_per_uv": 7.32742,
+        "range": [
+          0.145,
+          0.77,
+          0.953,
+          0.989
+        ]
+      },
+      "components_total": 1,
+      "geometry_ref": {
+        "object_id": "a52e80801",
+        "material_slot": null,
+        "component": null,
+        "topology_sha256": "f55de20d5b6e465ea4899ea2a2d5eabd6c2754c0d0ae5f3ad150724531a4419a",
+        "faces_array": "faces_p-oa52e80801"
+      },
+      "original_spec": {
+        "category": "other",
+        "base_color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "roughness": 0.4000000059604645,
+        "metallic": 0.0,
+        "alpha_mode": "OPAQUE",
+        "uv_mode": "custom",
+        "base_color_factor": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dropped": [],
+        "maps": {
+          "base_color": {}
+        }
+      },
+      "original_error": null
+    }
+  ],
+  "model_assessment": {
+    "status": "human_candidate",
+    "reason": "nombres de piezas y proporciones compatibles"
+  }
+}

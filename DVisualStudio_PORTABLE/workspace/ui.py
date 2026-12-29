@@ -8,6 +8,7 @@ from .model import Store,THEMES
 from .custom import placement
 from .media import Music,photo
 from .board import Board
+from .amateur import read_mode,choose,title,tr2
 from .guide import open_tour,auto_tour
 from .palette import contrast,readable,mix,STUDIO_ACCENTS
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,7 +36,7 @@ class Workspace:
         self.root=root;self.controller=controller;self.store=store or Store(HOME/"workspace.json")
         self.music=Music(self.store.assets);self.music.configure(self.store.state["layout"]["music"]);self.resume_music=False;self.editor=None;self.board=None;self.redraw_job=None;self.redraw_reset=False;self.closing=False
         self.page="home";self.category="all";self.settings_win=None;self.query=tk.StringVar();self.buttons=[];self.nav={};self.columns=2;self.last_active=object()
-        self.root.title("D’Visual Engine — Workspace | Alpha 0.25 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title("D’Visual Engine — Workspace | Alpha 0.27 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.root.geometry(f"{min(1320,max(840,root.winfo_screenwidth()-60))}x{min(850,max(590,root.winfo_screenheight()-100))}")
         self.root.minsize(820,590)
         self.root.protocol("WM_DELETE_WINDOW",self.close)
@@ -43,7 +44,19 @@ class Workspace:
         self.render_shell();self.tick()
         self.root.bind("<F1>",lambda e:self.guide())
         self.root.bind("<Control-f>",lambda e:self.focus_search())
-        auto_tour(self.root,"home",self.store.path.parent if hasattr(self.store,"path") else HOME,self.c,self.guide_font)
+        from .project_hub.workflow_ui import drops
+        def import_files(paths=None):
+            self.open_project_hub()
+            self.hub.guard(lambda:self.hub.flow.add(paths))
+        drops(root,import_files)
+        root.bind('<Control-i>',lambda e:import_files())
+        root.bind('<Control-p>',lambda e:self.open_project_hub())
+        self.hud_home=self.store.path.parent if hasattr(self.store,'path') else HOME
+        def welcome(mode):
+            if mode=='amateur':auto_tour(self.root,"home",self.hud_home,self.c,self.guide_font)
+        mode=read_mode(self.hud_home)
+        if mode:welcome(mode)
+        else:self.root.after_idle(lambda:choose(self.root,self.hud_home,welcome))
         if self.music.settings["autoplay"]:self.music.play()
     @property
     def c(self):
@@ -126,6 +139,7 @@ class Workspace:
         self.nav={}
         for key,title in [("home","Inicio"),("studios","Estudios"),("projects","Proyectos")]:
             b=self.button(side,title,lambda k=key:self.navigate(k),anchor="w",bg=c["sidebar"]);b.configure(pady=4,padx=10);b.pack(fill="x",padx=8,pady=1);self.nav[key]=b
+        self.button(side,tr2("Gestionar · Ctrl+P","Manage · Ctrl+P"),self.open_project_hub,primary=True).pack(fill="x",padx=8,pady=3)
         tools=tk.Frame(side,bg=c["sidebar"]);tools.pack(fill="x",padx=8,pady=2)
         self.icon(tools,"edie",c["accent"],c["sidebar"],24).pack(side="left")
         self.tools_button=self.button(tools,"Herramientas",self.open_tools,bg=c["sidebar"],anchor="w")
@@ -136,7 +150,7 @@ class Workspace:
         tk.Frame(bottom,bg=c["border"],height=1).pack(fill="x",pady=(0,5))
         self.status=self.label(bottom,"",9,color=c["green"],bg=c["sidebar"],anchor="w",wraplength=side_width-26,justify="left");self.status.pack(fill="x",padx=5,pady=(2,4))
         self.diag=self.button(bottom,"Diagnóstico",self.diagnostics,bg=c["sidebar"],anchor="w");self.diag.configure(pady=4,padx=7);self.diag.pack(fill="x")
-        self.label(bottom,"Alpha 0.25 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
+        self.label(bottom,"Alpha 0.27 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
         tk.Frame(side,bg=c["border"],height=1).pack(fill="x",padx=12,pady=(8,6))
         self.label(side,"ACCESO A ESTUDIOS",8,color=c["muted"],bold=True,bg=c["sidebar"]).pack(anchor="w",padx=13,pady=(0,3))
         studio_area=tk.Frame(side,bg=c["sidebar"]);studio_area.pack(fill="both",expand=True)
@@ -253,7 +267,7 @@ class Workspace:
         self.gallery=Gallery(self)
     def open_settings(self):
         if self.settings_win and self.settings_win.winfo_exists():self.settings_win.lift();return
-        c=self.c;w=tk.Toplevel(self.root);w.title("Ajustes de DVisual");w.transient(self.root);w.configure(bg=c["bg"]);w.geometry("440x465");self.settings_win=w
+        c=self.c;w=tk.Toplevel(self.root);w.title("Ajustes de DVisual");w.transient(self.root);w.configure(bg=c["bg"]);w.geometry("470x545");self.settings_win=w
         self.label(w,"Ajustes y herramientas",16,bold=True).pack(anchor="w",padx=16,pady=(15,8))
         self.label(w,"Idioma / Language",11,bold=True).pack(anchor="w",padx=16,pady=(4,2))
         bar=tk.Frame(w,bg=c["bg"]);bar.pack(fill="x",padx=16,pady=(1,8))
@@ -263,7 +277,7 @@ class Workspace:
         self.label(w,"Se aplica a Inicio y a los estudios que abras después.",9,color=c["muted"],wraplength=390).pack(anchor="w",padx=16,pady=(0,4))
         def action(fn):
             w.destroy();self.settings_win=None;fn()
-        rows=[("Personalizar interfaz",self.open_editor),("Diagnóstico y reparación",self.diagnostics),("Abrir registros",lambda:self.open_dir(HOME/"logs")),("Siguiente pista",self.next_music),("Primeros pasos",self.guide)]
+        rows=[(tr2("Modo de interfaz · ","Interface mode · ")+title(read_mode(self.hud_home)),lambda:choose(self.root,self.hud_home,lambda mode:self.open_settings())),("Personalizar interfaz",self.open_editor),("Diagnóstico y reparación",self.diagnostics),("Abrir registros",lambda:self.open_dir(HOME/"logs")),("Siguiente pista",self.next_music),("Primeros pasos",self.guide)]
         for label,fn in rows:
             b=self.button(w,label,lambda f=fn:action(f),anchor="w");b.pack(fill="x",padx=16,pady=3)
             if fn==self.diagnostics and self.controller.active():b.config(state="disabled")
@@ -283,7 +297,7 @@ class Workspace:
             from qtui.bridge import refresh_locale
             refresh_locale()
         window.destroy();self.settings_win=None
-        self.root.title("D’Visual Engine — Workspace | Alpha 0.25 · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title("D’Visual Engine — Workspace | Alpha 0.27 · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.render_shell()
         self.open_settings()
 

@@ -10,3 +10,7 @@ No se incluyen las dos pistas históricas del juego, el banco de 62 efectos, los
 
 ## Modelos opcionales
 Pocket TTS de Kyutai: código MIT según avisos locales, modelos oficiales sin clonación declarados CC BY 4.0 en https://huggingface.co/kyutai/pocket-tts-without-voice-cloning (catálogo exacto en docs/compliance/VOICE_MODELS.csv). No se incluyen pesos ni grabaciones originales. Los modelos y estados se descargan según revisión, no se les aplica GPL del programa. Avisos previos: Marius (donantes Unmute, CC0 declarada); Alba (Alba MacKenna, CC BY 4.0 declarada); Lola (Common Voice, edición/términos exactos pendientes). No redistribuir grabaciones ni asumir consentimiento ilimitado. Revisión individual antes de empaquetar pesos.
+
+## Pulso — Alpha 0.26
+
+The local training fixtures in DVisualStudio_PORTABLE/workspace/pulso include sample projects, synthetic motion and a character preview for the existing suite. The example environment uses KayKit Prototype Bits by Kay Lousberg (CC0), including converted assets. Source https://github.com/KayKit-Game-Assets/KayKit-Prototype-Bits-1.0 at bb159596f4f5106b663741d002c8eb45c80c0f41. See workspace/pulso/Licencias for KayKit and Godot notices. No Zombodia campaign or game data is included.

@@ -7,10 +7,11 @@ from .registry import Registry,active_project,set_active_project,KINDS,STUDIOS
 from .storage import resolve
 from .handoffs import Handoffs,targets
 from .storage import HubError
+from ..amateur import tr2
 
 class Hub:
     def __init__(self,app):
-        self.app=app;self.w=tk.Toplevel(app.root);self.w.title("Proyectos · DVisual");self.w.geometry("880x600");self.w.minsize(680,460)
+        self.app=app;self.w=tk.Toplevel(app.root);self.w.title("Proyectos · DVisual");self.w.geometry("1040x660");self.w.minsize(680,460)
         self.cancel=threading.Event();self.q=queue.Queue();self.busy=False;self.registry=None;self.rows={};self.controls=[]
         self.w.protocol("WM_DELETE_WINDOW",self.close)
         top=ttk.Frame(self.w,padding=10);top.pack(fill="x")
@@ -26,7 +27,7 @@ class Hub:
             sb=ttk.Scrollbar(tab,command=table.yview);table.configure(yscrollcommand=sb.set);sb.pack(side="right",fill="y");table.pack(fill="both",expand=True)
             self.tables[key]=table;actions=ttk.Frame(tab);actions.pack(fill="x",pady=8)
             if key=="resources":
-                for name,fn in [("Registrar",self.register),("Nueva revisión",lambda:self.register(True)),("Verificar",self.verify),("Relocalizar",self.relink),("Desvincular",self.unlink),("Enviar a…",self.send)]:self.button(actions,name,fn)
+                for name,fn in [("Registrar",self.register),("Nueva revisión",lambda:self.register(True)),("Verificar",self.verify),("Relocalizar",self.relink),("Desvincular",self.unlink)]:self.button(actions,name,fn)
             elif key=="native":
                 self.button(actions,"Vincular proyecto",self.link);self.button(actions,"Abrir estudio",self.open_native);self.button(actions,"Desvincular",self.unlink_native)
             else:self.button(actions,"Cancelar pendiente",self.cancel_handoff)
@@ -37,7 +38,10 @@ class Hub:
         except Exception as e:self.status.set(str(e))
         from .extension_ui import Extension
         self.ext=Extension(self)
+        from .workflow_ui import Flow
+        self.flow=Flow(self,top)
         self.refresh()
+        if self.registry:self.status.set("Ctrl+I · Importar   /   Ctrl+T · Enviar   /   Ctrl+E · Exportar")
     def button(self,parent,label,fn):
         b=ttk.Button(parent,text=label,command=lambda:self.guard(fn));b.pack(side="left",padx=2);self.controls.append(b);return b
     def guard(self,fn):
@@ -54,17 +58,19 @@ class Hub:
         if not self.registry:
             self.title.configure(text="Sin proyecto activo")
             if hasattr(self,"ext"):self.ext.refresh()
+            if hasattr(self,"flow"):self.flow.info()
             return
         r=self.registry;d=r.open_project();self.title.configure(text=d["display_name"]+" · "+str(r.root))
         for rec in d["resources"]:
             i=rec["resource_id"]+":"+str(rec["revision"]);self.rows[i]=rec
-            state="Sin verificar" if all(resolve(r.root,m["location"]).is_file() for m in rec["file_set"]) else "Archivo ausente"
+            state=tr2("Presente","Present") if all(resolve(r.root,m["location"]).is_file() for m in rec["file_set"]) else tr2("Archivo ausente","Missing file")
             self.tables["resources"].insert("","end",iid=i,values=(rec["name"],rec["kind"],rec["revision"],state,", ".join(targets(rec)) or "—"))
         for n in d["native_projects"]:
-            p=resolve(r.root,n["location"]);self.rows[n["id"]]=n;self.tables["native"].insert("","end",iid=n["id"],values=(n["studio_id"],str(p),n["mode"],"Presente" if p.is_dir() else "Ausente"))
+            p=resolve(r.root,n["location"]);self.rows[n["id"]]=n;self.tables["native"].insert("","end",iid=n["id"],values=(n["studio_id"],str(p),n["mode"],tr2("Presente","Present") if p.is_dir() else tr2("Ausente","Missing")))
         for h in Handoffs(r).list():
             i=h["request_id"];self.rows[i]=h;self.tables["handoffs"].insert("","end",iid=i,values=(h["receiver"],h["action"],h["state"],str(h["result"] or h["error"] or "")))
         if hasattr(self,"ext"):self.ext.refresh()
+        if hasattr(self,"flow"):self.flow.info()
     def selected(self,key):
         ids=self.tables[key].selection()
         if not ids:raise ValueError("Selecciona una fila.")
@@ -113,6 +119,7 @@ class Hub:
             if ok:
                 self.refresh()
                 if done:self.guard(lambda:done(v))
+            else:self.refresh()
         threading.Thread(target=work,daemon=True).start();self.w.after(100,poll)
     def register(self,new=False):
         r=self.project();old=self.selected("resources") if new else None;k=old["kind"] if old else self.choose(list(KINDS),"Tipo de recurso")
@@ -146,20 +153,28 @@ class Hub:
         r=self.project();x=self.selected("native")
         if self.app.controller.active():raise ValueError("Cierra primero el estudio actual.")
         self.app.controller.open(x["studio_id"],native=str(resolve(r.root,x["location"])))
-    def send(self):
+    def send(self,quick=False):
+        self.tabs.select(0)
+        if len(self.tables["resources"].selection())!=1:raise ValueError("Selecciona un recurso / Select one resource")
         r=self.project();x=self.selected("resources");options=targets(x)
         if not options:raise ValueError("No hay receptores compatibles.")
         if self.app.controller.active():raise ValueError("Guarda y cierra primero el estudio actual.")
-        receiver=self.choose(list(options),"Receptor")
+        receiver=next(iter(options)) if quick and len(options)==1 else self.choose(list(options),"Receptor")
         if not receiver:return
         native=None
         if options[receiver]!="index_asset":
             ns=[n for n in r.open_project()["native_projects"] if n["studio_id"]==receiver and n["mode"]=="managed"]
             if not ns:raise ValueError("Vincula primero un proyecto gestionado del receptor.")
-            labels={str(resolve(r.root,n["location"])):n["id"] for n in ns};choice=self.choose(list(labels),"Proyecto receptor")
+            labels={str(resolve(r.root,n["location"])):n["id"] for n in ns};choice=next(iter(labels)) if quick and len(labels)==1 else self.choose(list(labels),"Proyecto receptor")
             if not choice:return
             native=labels[choice]
-        self.run(lambda:Handoffs(r).create(x["resource_id"],x["revision"],receiver,native,self.cancel.is_set),lambda d:self.app.controller.open(receiver,handoff=d["request_id"]))
+        if quick and native and len(labels)==1 and not messagebox.askyesno("DVisual",x["name"]+" → "+receiver+" · "+choice+"\n"+options[receiver]+"?",parent=self.w):return
+        def launch(d):
+            if self.app.controller.active() or not self.app.controller.open(receiver,handoff=d["request_id"]):
+                Handoffs(r).transition(d["request_id"],d["revision"],"cancelled")
+                self.refresh()
+                raise ValueError("Cierra el estudio y vuelve a enviar. / Close the studio and send again.")
+        self.run(lambda:Handoffs(r).create(x["resource_id"],x["revision"],receiver,native,self.cancel.is_set),launch)
     def cancel_handoff(self):
         r=self.project();x=self.selected("handoffs");Handoffs(r).transition(x["request_id"],x["revision"],"cancelled");self.refresh()
     def close(self):

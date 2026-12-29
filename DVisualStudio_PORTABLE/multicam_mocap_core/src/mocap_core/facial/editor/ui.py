@@ -76,7 +76,7 @@ class App:
         return outer,content
     def build(self):
         r=self.root
-        mast=LOOK.masthead(r)
+        mast=LOOK.masthead(r,self)
         top=LOOK.commands(r)
         self.btn(top,"Nuevo",lambda:self.open(True),project=False,side="left")
         self.btn(top,"Abrir",lambda:self.open(False),project=False,side="left")

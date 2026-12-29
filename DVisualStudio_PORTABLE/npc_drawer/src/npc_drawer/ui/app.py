@@ -79,7 +79,7 @@ class Editor:
         self.status.set(label)
         if not self.worker.start(fn,done,self.fail):self.status.set("Hay una operación en curso. Cancela o espera.")
     def build(self):
-        self.look.masthead(self.root);top=self.look.commands(self.root,padx=6)
+        self.look.masthead(self.root,self);top=self.look.commands(self.root,padx=6)
         for text,fn in [("Importar",self.import_dialog),("Abrir",self.open_dialog),("Guardar",self.save),("↶",lambda:self.undo()),("↷",lambda:self.undo(True)),("Validar",self.validate),("Simular",self.toggle_play),("Exportar",self.export),("Cancelar",self.cancel)]:
             b=self.button(top,text,fn)
             if text=="Importar":b.configure(style="Accent.TButton")
@@ -153,6 +153,10 @@ class Editor:
         if not self.allow_switch():return
         src=filedialog.askopenfilename(parent=self.root,title="Mapa compatible")
         if not src:return
+        if Path(src).suffix.lower() in ('.tscn','.scn'):
+            from workspace.amateur import tr2
+            messagebox.showinfo('Godot',tr2('Abre la escena en Godot y exporta la geometría como glTF binario (.glb). Importa ese archivo aquí. Los nodos creados al ejecutar el juego requieren una exportación en ejecución.','Open the scene in Godot and export its geometry as binary glTF (.glb). Import that file here. Nodes created at runtime require a runtime export.'),parent=self.root)
+            return
         dest=filedialog.asksaveasfilename(parent=self.root,defaultextension=".dvworld",title="Nueva carpeta .dvworld")
         if not dest:return
         opts={}

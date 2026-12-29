@@ -38,7 +38,7 @@ class App:
         except Exception as e:messagebox.showerror('Voice Studio',f'{getattr(e,"code","")}: {e}',parent=self.root)
     def build(self):
         r=self.root;c=self.look.c
-        mast=self.look.masthead(r);head=self.look.commands(r)
+        mast=self.look.masthead(r,self);head=self.look.commands(r)
         for text,fn in [('Nuevo',self.new),('Abrir',self.open),('Guardar',self.save),('Exportar',self.export_all),('Preparar motor',self.prep),('Diagnóstico',self.diag)]:self.button(head,text,fn,accent=text in ('Preparar motor',))
         ttk.Label(mast,text='CPU · local',style='Muted.TLabel').pack(side='right',padx=8)
         main=ttk.Frame(r,padding=(10,4));main.pack(fill='both',expand=True)

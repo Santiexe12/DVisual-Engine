@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "project_id": "0bedd9d8-11cf-4d81-ade5-507c6232eafd",
+  "voices": [
+    {
+      "id": "e3a6edf2-7fed-499c-bf10-515071ef1a6f",
+      "label": "Nova",
+      "kind": "preset",
+      "language": "spanish",
+      "model_id": "spanish",
+      "source_ref": "lola"
+    },
+    {
+      "id": "6f16ca07-8a83-4596-97da-ef9823c7171c",
+      "label": "Atlas",
+      "kind": "preset",
+      "language": "spanish",
+      "model_id": "spanish",
+      "source_ref": "marius"
+    },
+    {
+      "id": "f45363af-cf07-4e62-8e87-60e5f8ea8b50",
+      "label": "Luz",
+      "kind": "preset",
+      "language": "english",
+      "model_id": "english",
+      "source_ref": "alba"
+    }
+  ],
+  "lines": [
+    {
+      "id": "e945a8ad-ba23-4502-8e23-393f22c2d7c6",
+      "speaker_id": "e3a6edf2-7fed-499c-bf10-515071ef1a6f",
+      "text": "Bienvenido a la arena. ¿Quieres practicar?",
+      "language": "spanish",
+      "settings": {
+        "speed": 1.0,
+        "normalize": false
+      },
+      "status": "pending",
+      "takes": []
+    },
+    {
+      "id": "20859da1-2544-4f2d-8fad-15433a0974ef",
+      "speaker_id": "e3a6edf2-7fed-499c-bf10-515071ef1a6f",
+      "text": "Sigue la luz turquesa. Cambiará cuando aciertes.",
+      "language": "spanish",
+      "settings": {
+        "speed": 1.0,
+        "normalize": false
+      },
+      "status": "pending",
+      "takes": []
+    },
+    {
+      "id": "c84ca288-a2c9-485d-b5ad-9ea6bcdd6af4",
+      "speaker_id": "6f16ca07-8a83-4596-97da-ef9823c7171c",
+      "text": "Patrulla lista. El patio está despejado.",
+      "language": "spanish",
+      "settings": {
+        "speed": 1.0,
+        "normalize": false
+      },
+      "status": "pending",
+      "takes": []
+    },
+    {
+      "id": "91ddde64-2a95-4c13-9d24-8ca088f33e79",
+      "speaker_id": "f45363af-cf07-4e62-8e87-60e5f8ea8b50",
+      "text": "Ready when you are. Follow the blue light.",
+      "language": "english",
+      "settings": {
+        "speed": 1.0,
+        "normalize": false
+      },
+      "status": "pending",
+      "takes": []
+    }
+  ]
+}

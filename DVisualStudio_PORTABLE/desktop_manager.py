@@ -281,6 +281,8 @@ class Controller(launcher.ModuleLauncher):
         if self.active() is not None:return False
         from dvisual_i18n import language
         env=dict(os.environ,DV_LANGUAGE=language());env.pop("DV_HANDOFF_ID",None);env.pop("DV_NATIVE_PROJECT",None);env.pop("DV_MANAGED_NATIVE",None)
+        from workspace.project_hub.workflow import limits
+        limits(env)
         if handoff:env["DV_HANDOFF_ID"]=handoff
         if native:env["DV_NATIVE_PROJECT"]=native
         with (LOG/(module+"-startup.log")).open("a",encoding="utf-8") as f:

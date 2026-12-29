@@ -1,6 +1,20 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
+## 0.27 Alpha — Unified Workflow
+
+- Acceso directo al gestor desde Inicio, plantillas Pulso y vacía, lotes cancelables, arrastre Qt, atajos y aviso de recuperación.
+- Transferencia rápida entre receptores compatibles. La exportación recuerda el último perfil y muestra nombres, revisiones y tamaño.
+- Escena Godot 4 incluida en el inventario de publicación. Modelos, audio, imágenes, rutas y marcadores se conservan separados del proyecto original.
+- Ahorro opcional para reducir buffers de lectura y limitar hilos de cálculo.
+
+## 0.26 Alpha — Amateur HUD (2026-12-28)
+
+- Selector inicial bilingüe y preferencia local compartida entre estudios.
+- Guía contextual, acceso a controles avanzados y ejemplos Pulso en los nueve estudios.
+- Atajos para dibujar rutas, asignar un NPC a una ruta única y analizar una carpeta tras seleccionarla.
+- Compatibilidad de estados de controles Qt con Optimization y secuencia de filtrado y análisis en Folder Optimizer.
+
 ## 0.25 Alpha — D’Visual Engine (2026-12-26)
 - Nueva identidad pública: Workspace, títulos de estudios, selector bilingüe, instaladores y documentación. El icono original aprobado para la edición pública y los nombres individuales de los estudios se conservan.
 - Identificadores de sistema y rutas de datos estables; nuevo instalador Windows DVisualEngine_Setup.exe, nombre visible de acceso directo actualizado, paquete Debian compatible con el anterior.

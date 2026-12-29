@@ -1686,7 +1686,22 @@
   "Guardado automático activado": "Autosave enabled",
   "Guardado automático desactivado": "Autosave disabled",
   "Desactivar guardado automático en proyectos gestionados compatibles?": "Disable autosave in compatible managed projects?",
-  "Activar guardado automático en proyectos gestionados compatibles?": "Enable autosave in compatible managed projects?"
+  "Activar guardado automático en proyectos gestionados compatibles?": "Enable autosave in compatible managed projects?",
+  "Ctrl+I · Importar   /   Ctrl+T · Enviar   /   Ctrl+E · Exportar": "Ctrl+I · Import   /   Ctrl+T · Send   /   Ctrl+E · Export",
+  "Gestionar proyecto DVisual": "Manage DVisual project",
+  "Proyectos · DVisual": "Projects · DVisual",
+  "Receptores": "Receivers",
+  "Revisión": "Revision",
+  "Transferencias": "Transfers",
+  "Proyectos nativos": "Native projects",
+  "Registrar": "Register",
+  "Nueva revisión": "New revision",
+  "Relocalizar": "Relink",
+  "Sin verificar": "Unchecked",
+  "Verificar": "Verify",
+  "Selecciona un proyecto existente o crea uno.": "Open an existing project or create one.",
+  "Verificando archivos…": "Verifying files…",
+  "Operación completada": "Operation complete"
  },
  "es": {
   "Language": "Idioma",

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "settings": {
+    "fps": "30",
+    "audio_offset_s": 0.0,
+    "face_offset_s": 0.0,
+    "cuts": [],
+    "mouth_mode": "video",
+    "intensity": 1.0,
+    "channel_controls": {}
+  },
+  "assets": {
+    "track": {
+      "path": "assets/71ac53aa58fa3f995355ce206e99ae1f012e763a34c4470947ae7835538b4f5f.npz",
+      "sha256": "71ac53aa58fa3f995355ce206e99ae1f012e763a34c4470947ae7835538b4f5f",
+      "bytes": 2885,
+      "name": "track.npz"
+    },
+    "edits": {
+      "path": "assets/30e972ffd190e2f8129489acd844c3d247e5a5e78647cbc5126f2e796ab463c3.json",
+      "sha256": "30e972ffd190e2f8129489acd844c3d247e5a5e78647cbc5126f2e796ab463c3",
+      "bytes": 1317,
+      "name": "keys.json"
+    }
+  }
+}

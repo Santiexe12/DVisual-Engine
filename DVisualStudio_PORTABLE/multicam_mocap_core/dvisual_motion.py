@@ -25,7 +25,7 @@ class App:
   LOOK.style(w)
   self.vars={k:tk.StringVar(value=v) for k,v in {"cam0":"","cam1":"","quality":"Ligero","posture":"De pie","format":"canonical","rig":"","profile":str(ROOT/"configs/retarget_mixamo.json"),"calibration":"","pattern":"","annotations":"","instrument":"","output":"","blender":"","offset":"","clip":"full_take","start":"0","end":"1"}.items()}
   self.accept=tk.BooleanVar(); self.loop=tk.BooleanVar()
-  top=LOOK.masthead(w)
+  top=LOOK.masthead(w,self)
   ttk.Label(top,text="ESTUDIO DE CAPTURA  •  LOCAL",foreground=MUTED).pack(side="right")
   self.status=tk.StringVar(value="Sin sesión"); ttk.Label(w,textvariable=self.status,padding=(16,0)).pack(anchor="w")
   bar=LOOK.commands(w)
