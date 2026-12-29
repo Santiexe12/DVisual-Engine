@@ -316,17 +316,22 @@ def verify_display_resource(root=ROOT):
              "SHLoadIndirectString")
     if buf.value != APP_NAME:
         raise OSError(f"Unexpected taskbar display name: {buf.value!r}")
-    icon = VOIDP()
-    # The negative index is the RT_GROUP_ICON resource ID, not an ordinal.
-    count = _api("shell32", "ExtractIconExW", c.c_uint, c.c_wchar_p, c.c_int,
-                 c.POINTER(VOIDP), c.POINTER(VOIDP), c.c_uint)(
-        str(executable(root)), -1, c.byref(icon), None, 1)
+    verify_executable_icon(executable(root))
+
+
+def verify_executable_icon(path):
+    """Use the same zero-based icon index as the installed .lnk."""
+    large, small = VOIDP(), VOIDP()
+    extract = _api("shell32", "ExtractIconExW", c.c_uint, c.c_wchar_p, c.c_int,
+                   c.POINTER(VOIDP), c.POINTER(VOIDP), c.c_uint)
+    destroy = _api("user32", "DestroyIcon", c.c_int, VOIDP)
+    count = extract(str(path), 0, c.byref(large), c.byref(small), 1)
     try:
-        if count != 1 or not icon.value:
-            raise OSError("DVisual icon resource could not be extracted")
+        if count != 1 or not large.value or not small.value:
+            raise OSError(f"DVisual icon resource could not be extracted: {Path(path).name}")
     finally:
-        if icon.value:
-            _api("user32", "DestroyIcon", c.c_int, VOIDP)(icon)
+        for handle in {large.value, small.value} - {None}:
+            destroy(VOIDP(handle))
 
 
 if __name__ == "__main__":

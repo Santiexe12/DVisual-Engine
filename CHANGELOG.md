@@ -1,5 +1,10 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
+## Beta 0.31.2 · Instalación en Windows
+
+- Usa recursos de icono DIB de 32 bits para los tamaños de Explorer y conserva el engranaje original; comprueba la extracción nativa de iconos usando el índice de los accesos directos.
+- El bloqueo temporal del indicador de progreso ya no interrumpe la preparación ni las verificaciones de bibliotecas.
+
 ## Beta 0.31.1 · Identidad visual
 
 - Restaura el logotipo original de engranaje azul en el instalador Windows, lanzadores, ventanas de la suite e integración gráfica de Linux. Conserva las funciones de Beta 0.31.

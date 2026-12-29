@@ -27,7 +27,7 @@ def fetch(item,folder,cache=None,progress=lambda s:None):
     if u.scheme!='https' or u.hostname not in HOSTS or u.username or u.password:raise ValueError('Origen no permitido: '+url)
     for attempt in range(3):
         try:
-            req=urllib.request.Request(url,headers={'User-Agent':'DVisualEngine/0.31.1 dependency installer'})
+            req=urllib.request.Request(url,headers={'User-Agent':'DVisualEngine/0.31.2 dependency installer'})
             with urllib.request.urlopen(req,timeout=45) as response,dest.open('wb') as out:
                 if urlparse(response.geturl()).scheme!='https':raise ValueError('Redirección insegura')
                 got=0;last=0;start=time.monotonic();h=hashlib.sha256()
@@ -68,6 +68,27 @@ def extract_ffmpeg(archive,folder,runtime,windows):
     result=subprocess.check_output([str(exe),'-version'],timeout=30,creationflags=0x08000000 if windows else 0)
     (media/'BUILD_CONFIGURATION.txt').write_bytes(result)
 
+def publish_status(status, text):
+    """Status is advisory. Windows readers/AV may briefly deny rename.
+    Keep the actual installation and its integrity checks independent of UI updates.
+    """
+    temp = status.with_suffix('.tmp')
+    try:
+        for delay in (0.02, 0.05, 0.1, 0.2, None):
+            try:
+                temp.write_text(text, encoding='utf8')
+                os.replace(temp, status)
+                return True
+            except OSError:
+                if delay is None:
+                    return False
+                time.sleep(delay)
+    finally:
+        try:
+            temp.unlink(missing_ok=True)
+        except OSError:
+            pass
+
 def prepare(lock,root=ROOT,cache=None,status=None):
     runtime=root/'runtime';win=sys.platform=='win32'
     if lock['platform']!=('win32' if win else 'linux') or sys.version.split()[0]!=lock['python']:raise ValueError('Intérprete o plataforma no coincidente')
@@ -76,7 +97,7 @@ def prepare(lock,root=ROOT,cache=None,status=None):
         s=message(s)
         print(s,flush=True)
         if status:
-            temp=status.with_suffix('.tmp');temp.write_text(s,encoding='utf8');os.replace(temp,status)
+            publish_status(status, s)
     flags=0x08000000 if win else 0
     with tempfile.TemporaryDirectory(prefix='dv-upstream-',dir=root) as tmp:
         tmp=Path(tmp);wheelhouse=tmp/'wheels';wheelhouse.mkdir()

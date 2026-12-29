@@ -1,4 +1,4 @@
-"""D'Visual Engine Beta 0.31.1 — workspace local de nueve módulos."""
+"""D'Visual Engine Beta 0.31.2 — workspace local de nueve módulos."""
 import os
 import sys
 import subprocess
