@@ -40,6 +40,8 @@ class Hub:
         self.ext=Extension(self)
         from .workflow_ui import Flow
         self.flow=Flow(self,top)
+        from .production_ui import Production
+        self.production=Production(self,top)
         self.refresh()
         if self.registry:self.status.set("Ctrl+I · Importar   /   Ctrl+T · Enviar   /   Ctrl+E · Exportar")
     def button(self,parent,label,fn):

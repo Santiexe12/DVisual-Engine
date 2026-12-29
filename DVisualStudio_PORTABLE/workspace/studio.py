@@ -79,6 +79,9 @@ class StudioLook:
         tk.Label(text,text=description,bg=c['sidebar'],fg=c['muted'],font=self.font(9),anchor='w').pack(fill='x')
         from .guide import open_tour,auto_tour
         root=parent.winfo_toplevel()
+        if hasattr(root,"q"):
+            from .project_hub.viewer import capture
+            capture(root.q)
         def guide_font(size,weight='normal'):
             return (self.layout['font'],max(9,round(size*min(120,self.layout['font_scale'])/100)),weight)
         def show_guide():open_tour(root,self.key,self.home,self.c,guide_font)

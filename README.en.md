@@ -1,5 +1,7 @@
 # D’Visual Engine
 
+**Beta integration branch.** [Engine Connect](docs/ENGINE_CONNECT.md) and [Production Studio](docs/PRODUCTION_STUDIO.md) are under test. The public downloads below remain at Alpha 0.27.
+
 [![D’Visual Engine — Open-source tools for game developers](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.27-alpha)
 
 **A modular local desktop toolkit for independent game developers.**

@@ -1,6 +1,11 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
+## En integración para la Beta
+
+- 0.29 · Production Studio añade comparación de mallas, perfiles de control de calidad, informes, recuperación de revisiones, ejercicios y captura local en Qt.
+- 0.28 · Engine Connect añade un complemento para Godot 4, exportación de la escena activa a GLB y patrullas con horarios, diálogo y asignación de animaciones.
+
 ## 0.27 Alpha — Unified Workflow
 
 - Acceso directo al gestor desde Inicio, plantillas Pulso y vacía, lotes cancelables, arrastre Qt, atajos y aviso de recuperación.

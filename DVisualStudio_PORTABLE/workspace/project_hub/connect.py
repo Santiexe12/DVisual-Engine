@@ -58,9 +58,13 @@ def add_runtime(stage,refs,files):
 def exchange(reg,selection,target):
     from .publication import TARGETS,compatibility
     if target not in TARGETS:raise ValueError(target)
+    return summary([reg.resolve_resource(rid,rev)[0] for rid,rev in selection],target)
+
+def summary(records,target):
+    from .publication import compatibility
     rows=[]
-    for rid,rev in selection:
-        rec,_=reg.resolve_resource(rid,rev)
+    for rec in records:
+        rid,rev=rec['resource_id'],rec['revision']
         ok,note=compatibility(rec,target)
         rows.append(dict(id=rid,revision=rev,kind=rec['kind'],name=rec['name'],supported=ok,note=note,
                          files=[{key:m[key] for key in ('name','role','bytes','sha256')} for m in rec['file_set']]))
