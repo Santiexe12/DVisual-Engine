@@ -58,3 +58,29 @@ class T3(unittest.TestCase):
             save(s,d)
             with self.assertRaises(ValueError):save(other,d)
             self.assertFalse(load(d).frames)
+
+from mocap_core.face_mapping.fit import *
+import os
+class T4(unittest.TestCase):
+    def test_fit(self):
+        import cv2
+        b=Basis(os.environ["TEST_MPFB"])
+        s=Session(20)
+        x=b.start.copy()
+        x[:6]=[.24,-.15,.48,.3,.4,-.6]
+        for k in slots(s):
+            yaw,pitch=SLOTS[k]
+            v=dict(width=960,height=720,estimated_pose_deg=(yaw,pitch),sha256=k)
+            R=cv2.Rodrigues(np.radians([pitch,yaw,0.]))[0]@np.diag([1.,-1.,-1.])
+            pose=np.r_[cv2.Rodrigues(R)[0].ravel(),0.,0.,6.]
+            pts=projection(b.shape(x if role(k)!="expression" else -x),pose,camera(v))
+            s.views[k]=dict(v,automatic=dict(zip(NAMES,pts.tolist())))
+        result=measure(s,b)
+        print(result["fit_status"],result["nme"],result["holdout_nme"],result["parameters"])
+        before=np.median([r["median"] for k,z in result["before"].items() if k!="validation" for r in z.values()])
+        print("base",before,"p95",np.percentile([r["p95"] for z in result["view_residuals"].values() for r in z.values()],95))
+        self.assertLess(result["nme"],min(.035,before*.8))
+        self.assertLess(result["holdout_nme"],.05)
+        self.assertEqual(result["fit_status"],"review")
+        self.assertLess(max(abs(result["parameters"][name]-x[i]) for i,name in enumerate(CONTROLS)),.09)
+        self.assertTrue(all(role(k)!="expression" for k in result["poses"]))
