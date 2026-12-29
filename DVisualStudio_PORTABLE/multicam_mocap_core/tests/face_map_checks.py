@@ -29,3 +29,32 @@ class T1(unittest.TestCase):
         self.assertEqual(s.points("front")["wing.R"],tips[0])
         p.arm("nose")
         self.assertEqual(p.step(1600000000,{},[],0),"LOST")
+
+from mocap_core.face_mapping.views import *
+from mocap_core.face_mapping.project import save,load,child
+import tempfile
+class T3(unittest.TestCase):
+    def test_slots(self):
+        s=Session()
+        rng=np.random.default_rng(10)
+        for n in (3,6,20):
+            upgrade(s,n)
+            for k in slots(s)[len(s.views):]:
+                a=rng.integers(30,220,(300,300,3),dtype=np.uint8)
+                v=assess(s,k,a,manual_pose=SLOTS[k])
+                self.assertTrue(v["accepted"],v)
+                accept(s,v,a)
+            self.assertEqual(len(s.views),n)
+        self.assertEqual(sum(role(k)=="expression" for k in s.views),6)
+        self.assertIn("duplicate",assess(s,"front",a,manual_pose=(0,0))["issues"])
+        self.assertIn("pose",assess(s,"front",a,manual_pose=(60,0))["issues"])
+        self.assertIn("blur",assess(s,"front",a*0,manual_pose=(0,0))["issues"])
+        with tempfile.TemporaryDirectory() as d:
+            s.edit("front",{"tip":[150,150]})
+            save(s,d,True)
+            other=load(d)
+            self.assertEqual(other.points("front"),s.points("front"))
+            self.assertEqual(len(other.frames),20)
+            save(s,d)
+            with self.assertRaises(ValueError):save(other,d)
+            self.assertFalse(load(d).frames)
