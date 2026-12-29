@@ -320,18 +320,29 @@ def verify_display_resource(root=ROOT):
 
 
 def verify_executable_icon(path):
-    """Use the same zero-based icon index as the installed .lnk."""
-    large, small = VOIDP(), VOIDP()
+    """Use the same zero-based icon index as the installed .lnk.
+    Query sizes separately: ExtractIconExW can count both icon handles
+    if both output buffers are supplied.
+    """
     extract = _api("shell32", "ExtractIconExW", c.c_uint, c.c_wchar_p, c.c_int,
                    c.POINTER(VOIDP), c.POINTER(VOIDP), c.c_uint)
     destroy = _api("user32", "DestroyIcon", c.c_int, VOIDP)
-    count = extract(str(path), 0, c.byref(large), c.byref(small), 1)
-    try:
-        if count != 1 or not large.value or not small.value:
-            raise OSError(f"DVisual icon resource could not be extracted: {Path(path).name}")
-    finally:
-        for handle in {large.value, small.value} - {None}:
-            destroy(VOIDP(handle))
+    for large in (True, False):
+        icon = VOIDP()
+        c.set_last_error(0)
+        count = extract(str(path), 0, c.byref(icon) if large else None,
+                        None if large else c.byref(icon), 1)
+        error = c.get_last_error()
+        try:
+            if count in (0, 0xffffffff) or not icon.value:
+                raise OSError(
+                    f"DVisual icon resource could not be extracted: {Path(path).name} "
+                    f"size={'large' if large else 'small'}, count={count}, "
+                    f"handle={bool(icon.value)}, WinError={error}")
+        finally:
+            if icon.value:
+                destroy(icon)
+
 
 
 if __name__ == "__main__":

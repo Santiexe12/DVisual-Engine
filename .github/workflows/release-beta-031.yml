@@ -43,7 +43,7 @@ jobs:
         with:
           name: beta-0312-packages
           path: dist
-      - name: Validate actual Windows shell icons and installer progress lock
+      - name: Validate Windows shell icons individually and installer progress lock
         run: python desktop_sources/test_windows_release.py dist/DVisual-Engine-Beta-0.31.2-Windows-x64.zip
   release:
     needs: [build, windows]
