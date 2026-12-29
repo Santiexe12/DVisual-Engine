@@ -1,32 +1,32 @@
 # D’Visual Engine
 
-**Rama de integración de la Beta.** [Engine Connect](docs/ENGINE_CONNECT.md) y [Production Studio](docs/PRODUCTION_STUDIO.md) están en pruebas. Las descargas públicas siguen en Alpha 0.27.
+[Engine Connect](docs/ENGINE_CONNECT.md) · [Production Studio](docs/PRODUCTION_STUDIO.md) · [Beta 0.30](docs/BETA_030.md)
 
-[![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.27-alpha)
+[![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta)
 
 **Suite local modular para crear, preparar y organizar recursos de videojuegos.**
 
-Alpha 0.27 · Unified Workflow · GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
+Beta 0.30 · Engine Connect + Production Studio · GPL-3.0-or-later · Windows x64 / Linux x64 · [English](README.en.md)
 
 Pulsa **Ctrl+P → Plantilla → Pulso** y elige una carpeta. Selecciona Pulso.npz y pulsa **Ctrl+T** para enviarlo a Animation. El estudio recibe una copia y crea un clip tras confirmar el destino. Cierra el estudio para continuar. Usa **Ctrl+I** o arrastra archivos a Inicio con Qt. Se admiten hasta 128 archivos por lote. Se conservan las revisiones ya registradas si cancelas. Para cambiar el tipo inferido usa Registrar con el tipo explícito.
 
-Selecciona los modelos y pulsa **Ctrl+E**. El último perfil elegido aparece primero. Para Godot 4 copia la carpeta publicada completa dentro de una copia de tu proyecto. Espera a que termine la importación y abre DVisual.tscn. Los GLB y glTF comparten origen. WAV e imágenes generan nodos. Las rutas de paquetes neutrales NPC se transfieren como curvas lineales en metros con Y vertical. Los NPC aparecen como marcadores. La lógica, los horarios y el procesamiento de NPZ quedan a cargo del juego. No se importan escenas TSCN de terceros.
+Exporta modelos y paquetes neutrales de NPC con **Ctrl+E**. Revisa el código generado antes de copiar el paquete a un proyecto de confianza. Usa **Gestionar → Instalar plugin Godot** para vincular escenas. El complemento también permite convertir una escena 3D abierta a un GLB nuevo. Las tomas NPZ requieren procesamiento aparte.
 
 Ahorro reduce el tamaño de los bloques de lectura y pide un hilo a las bibliotecas de cálculo compatibles en los estudios que abras después. Recuperación permite revisar sesiones gestionadas interrumpidas. Solo se recuperan datos ya escritos por el núcleo.
 
 Al iniciar, elige **Amateur** para ver el siguiente paso o **Profesional** para acceder directamente a las herramientas. Cambia de modo en **Ajustes → Modo de interfaz** o desde la barra del estudio. Si cierras el selector inicial, se guarda Amateur. Abre un estudio vacío y pulsa **Probar ejemplo**. Las copias de trabajo de Pulso se guardan en la carpeta Ejemplos de DVisualDesktop. La muestra de movimiento es sintética. Generar voces requiere preparar el motor.
 
-## Descargas · Alpha 0.27
+## Descargas · Beta 0.30
 
 | Plataforma | Archivo | Instalación |
 |---|---|---|
-| Windows x64 (10/11) | [Instalador ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.27-alpha/DVisual-Engine-Alpha-0.27-Windows-x64.zip) | Extrae completo el ZIP y abre `DVisualEngine_Setup.exe`. |
-| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [Instalador DEB](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.27-alpha/DVisual-Engine-Alpha-0.27-Linux-amd64.deb) | Abre el paquete en el gestor gráfico. |
-| Código fuente | [ZIP de fuentes](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.27-alpha/DVisual-Engine-Alpha-0.27.zip) | Consulta la [guía de desarrollo](docs/DEVELOPMENT.md). |
+| Windows x64 (10/11) | [Instalador ZIP](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.30-beta/DVisual-Engine-Beta-0.30-Windows-x64.zip) | Extrae completo el ZIP y abre `DVisualEngine_Setup.exe`. |
+| Linux amd64 (Ubuntu 24.04 / Mint 22.x) | [Instalador DEB](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.30-beta/DVisual-Engine-Beta-0.30-Linux-amd64.deb) | Abre el paquete en el gestor gráfico. |
+| Código fuente | [ZIP de fuentes](https://github.com/Santiexe12/DVisual-Engine/releases/download/v0.30-beta/DVisual-Engine-Beta-0.30.zip) | Consulta la [guía de desarrollo](docs/DEVELOPMENT.md). |
 
-[Notas de Alpha 0.27](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.27-alpha) · [Hoja de ruta](docs/ROADMAP.md) · [Reportar un problema](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
+[Notas de Beta 0.30](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta) · [Hoja de ruta](docs/ROADMAP.md) · [Reportar un problema](https://github.com/Santiexe12/DVisual-Engine/issues/new/choose)
 
-> **Pre-release.** Los instaladores son candidatos a pruebas nativas, no versiones estables. Ambos requieren Internet para la preparación inicial; Windows no está firmado digitalmente. Revisa las [verificaciones y límites](docs/REBRAND_VERIFICATION_025.md).
+> **Pre-release.** Los instaladores son candidatos a pruebas nativas, no versiones estables. Ambos requieren Internet para la preparación inicial; Windows no está firmado digitalmente. Revisa las [verificaciones y límites](docs/BETA_030.md).
 
 ## El proyecto
 
@@ -66,4 +66,4 @@ La edición pública **no redistribuye los runtimes de terceros**; la preparaci�
 ## Licencias
 El código propio y los recursos originales de la edición pública tienen licencia [GPL-3.0-or-later](LICENSE); véase el [alcance](LICENSE_SCOPE.md). Los recursos de terceros y bibliotecas conservan sus licencias. [Avisos](THIRD_PARTY_NOTICES.md) · [Atribuciones](ASSET_ATTRIBUTIONS.md) · [Inventario histórico y locks](docs/compliance/README.md).
 
-**Alpha:** software en desarrollo, sin garantía de estabilidad ni de compatibilidad con todos los dispositivos. Los reportes de errores y contribuciones son bienvenidos.
+**Beta** · software en desarrollo, sin garantía de estabilidad ni de compatibilidad con todos los dispositivos. Los reportes de errores y contribuciones son bienvenidos.

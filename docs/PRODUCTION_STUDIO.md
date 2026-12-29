@@ -1,6 +1,6 @@
 # Production Studio · integración de la Beta
 
-La rama de integración contiene Engine Connect y Production Studio. Los instaladores públicos continúan en 0.27. Abre Inicio → Gestionar (Ctrl+P). Para practicar, crea una copia independiente en Plantilla → Pulso.
+La Beta 0.30 incluye Engine Connect y Production Studio. Abre Inicio → Gestionar (Ctrl+P). Para practicar, crea una copia independiente en Plantilla → Pulso.
 
 ## Comparar y aprender
 

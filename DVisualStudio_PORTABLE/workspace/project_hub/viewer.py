@@ -15,7 +15,7 @@ def snapshot(widget):
 class Recorder(C.QObject):
     def __init__(self,widget):
         super().__init__(widget)
-        self.widget=widget
+        self.widget=widget;widget.installEventFilter(self)
         self.timer=C.QTimer(self);self.timer.timeout.connect(self.take)
         self.proc=C.QProcess(self);self.proc.finished.connect(self.finished)
         self.tmp=None
@@ -26,6 +26,12 @@ class Recorder(C.QObject):
         if self.proc.state()!=C.QProcess.NotRunning:
             self.proc.kill();self.proc.waitForFinished(1500)
         if self.tmp:self.tmp.cleanup();self.tmp=None
+    def eventFilter(self,obj,event):
+        if event.type()==C.QEvent.Close and self.tmp:
+            if self.timer.isActive():self.finish()
+            event.ignore()
+            return True
+        return False
     def toggle(self):
         if self.timer.isActive():self.finish();return
         if self.tmp:return
@@ -37,7 +43,9 @@ class Recorder(C.QObject):
         self.dest=Path(path)
         if self.dest.exists():
             W.QMessageBox.warning(self.widget,'MP4',t('Elige un nombre nuevo.','Choose a new filename.'));return
-        self.tmp=tempfile.TemporaryDirectory(dir=self.dest.parent)
+        try:self.tmp=tempfile.TemporaryDirectory(dir=self.dest.parent)
+        except OSError as exc:
+            W.QMessageBox.warning(self.widget,'MP4',str(exc));return
         self.output=Path(self.tmp.name)/'clip.mp4'
         self.proc.start(exe,['-nostdin','-loglevel','error','-f','image2pipe','-framerate','10','-vcodec','mjpeg','-i','pipe:0','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-an','-c:v','mpeg4','-threads','1','-q:v','4','-pix_fmt','yuv420p',str(self.output)])
         if not self.proc.waitForStarted(3000):

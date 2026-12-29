@@ -1,4 +1,4 @@
-# Engine Connect · 0.28 · rama Beta
+# Engine Connect · 0.28 · integrado en Beta 0.30
 
 Pulsa Ctrl+P y elige Instalar plugin Godot en una copia de un proyecto de confianza. Activa D’Visual en Proyecto → Ajustes del proyecto → Plugins. La instalación crea addons/dvisual y conserva cualquier instalación existente.
 

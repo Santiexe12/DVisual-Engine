@@ -1,7 +1,13 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
-## En integración para la Beta
+## Beta 0.30
+
+- Evita cerrar Inicio durante operaciones del gestor y permite terminar la grabación antes de cerrar la ventana.
+- Corrige la selección del día en patrullas semanales que cruzan la medianoche.
+- Valida tipos de perfiles, limita la biblioteca a 32 perfiles y aplica el máximo de 128 recursos por lote.
+- [Guía y verificación](docs/BETA_030.md)
+
 
 - 0.29 · Production Studio añade comparación de mallas, perfiles de control de calidad, informes, recuperación de revisiones, ejercicios y captura local en Qt.
 - 0.28 · Engine Connect añade un complemento para Godot 4, exportación de la escena activa a GLB y patrullas con horarios, diálogo y asignación de animaciones.

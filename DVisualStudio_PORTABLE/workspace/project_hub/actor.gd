@@ -63,10 +63,16 @@ func _process(delta: float):
     seconds = fposmod(seconds,86400.0)
     var target: String = spec.path
     for slot in spec.slots:
-        if float(day) in slot.days and seconds >= slot.start and seconds < slot.end:
+        var match_day := day
+        var active: bool = seconds >= slot.start and seconds < slot.end
+        if slot.start > slot.end:
+            active = seconds >= slot.start or seconds < slot.end
+            if seconds < slot.end: match_day = (day + 6) % 7
+        if active and float(match_day) in slot.days:
             target = slot.path
             break
     wait_left -= delta
+    if is_instance_valid(route) and route.name != target: wait_left = 0.0
     if paused or not spec.enabled or target.is_empty() or wait_left > 0:
         _clip(idle_clip)
         return

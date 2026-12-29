@@ -37,6 +37,7 @@ with tempfile.TemporaryDirectory() as temp:
     def pump(seconds):
         end=time.monotonic()+seconds
         while time.monotonic()<end:bridge.app().processEvents();time.sleep(.012)
+    h.busy=True;app.close();assert w.winfo_exists();h.busy=False
     pump(.2);h.production.exercise(2);assert h.selected("resources")["kind"]=="motion_take"
     h.production.exercise(0)
     for i in range(60):
@@ -47,7 +48,7 @@ with tempfile.TemporaryDirectory() as temp:
     snapshot(view);assert (root/'image.png').stat().st_size>3000
     if shutil.which('ffmpeg'):
         W.QFileDialog.getSaveFileName=lambda *_:(str(root/'test.mp4'),'')
-        view.dv_rec.toggle();pump(1.0);view.dv_rec.finish();pump(1)
+        view.dv_rec.toggle();pump(1.0);view.close();pump(1)
         assert (root/'test.mp4').stat().st_size>1000
         subprocess.run(['ffmpeg','-loglevel','error','-i',str(root/'test.mp4'),'-f','null','-'],check=True)
         print('Video PASS')

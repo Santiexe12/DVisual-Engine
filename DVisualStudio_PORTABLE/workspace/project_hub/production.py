@@ -11,15 +11,17 @@ ROOT=Path(__file__).resolve().parents[2]
 def profile(obj):
     if not isinstance(obj,dict) or set(obj)!={'name','target','formats','max_mib','report','export'}:
         raise ValueError('Invalid profile fields')
-    if type(obj['name'])!=str or not 1<=len(obj['name'])<=50 or obj['target'] not in TARGETS:raise ValueError('Invalid name or target')
+    if type(obj['name'])!=str or not 1<=len(obj['name'])<=50 or type(obj['target'])!=str or obj['target'] not in TARGETS:raise ValueError('Invalid name or target')
     fmt=obj['formats']
-    if not isinstance(fmt,list) or len(fmt)>20 or any(x not in TARGETS[obj['target']] for x in fmt):raise ValueError('Invalid formats')
+    if not isinstance(fmt,list) or len(fmt)>20 or any(type(x)!=str or x not in TARGETS[obj['target']] for x in fmt):raise ValueError('Invalid formats')
     if type(obj['max_mib'])!=int or not 1<=obj['max_mib']<=4096 or any(type(obj[k])!=bool for k in ('report','export')):raise ValueError('Invalid limits')
     return obj
 
 def profiles():
     path=home()/'recipes.json'
-    return [profile(x) for x in read(path)] if path.exists() else []
+    data=read(path) if path.exists() else []
+    if not isinstance(data,list) or len(data)>32:raise ValueError('Invalid profile library')
+    return [profile(x) for x in data]
 
 def remember(obj):
     profile(obj)
@@ -28,6 +30,7 @@ def remember(obj):
 def run(reg,rows,recipe,dest,cancel):
     from .publication import compatibility
     cfg=profile(recipe)
+    if len(rows)>128:raise ValueError(t('Máximo 128 recursos por lote.','Up to 128 resources per batch.'))
     if not rows:raise ValueError(t('Selecciona recursos.','Select resources.'))
     results=[];selection=[];records=[];size=0
     for row in rows:
