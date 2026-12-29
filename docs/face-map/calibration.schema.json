@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "calibration_id": {
+      "type": "string"
+    },
+    "identity_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "neutral": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "ranges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "hand_sides": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "L",
+          "R"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "schema_version",
+    "calibration_id",
+    "identity_revision",
+    "channels",
+    "neutral",
+    "ranges",
+    "hand_sides"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

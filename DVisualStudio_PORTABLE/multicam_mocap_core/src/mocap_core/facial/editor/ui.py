@@ -87,6 +87,8 @@ class App:
         split=ttk.Panedwindow(r,orient="horizontal");split.pack(fill="both",expand=True,padx=8,pady=(0,5))
         left_outer,left=self.scroll_panel(split,280);center=ttk.Frame(split,padding=5,width=550);right_outer,right=self.scroll_panel(split,292)
         split.add(left_outer,weight=0);split.add(center,weight=1);split.add(right_outer,weight=0);LOOK.panels(split)
+        from workspace.face_map import launch
+        self.btn(left,"Face Map",launch,project=False).pack(fill="x",pady=3)
         self.section(left,"Origen y captura")
         self.monitor=tk.Canvas(left,width=240,height=156,bg=BG,highlightthickness=0);self.monitor.pack(fill="x")
         self.label(left,var=self.video_status,wraplength=245).pack(anchor="w")

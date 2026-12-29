@@ -1,5 +1,10 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
+## Face Map · desarrollo local sin publicar
+
+- FF1–FF5 añaden anotaciones, vistas progresivas, ajuste hm08, pistas de actuación, integración con tres estudios y exportación GLB.
+- [Guía](FACE_MAP.md) · [English](docs/face-map/EN.md) · [Pruebas y límites](docs/face-map/QA.md)
+
 
 ## Beta 0.30
 

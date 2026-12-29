@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "rig_fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mapped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "bones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "format": {
+      "enum": [
+        "GLB"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "rig_fingerprint",
+    "sha256",
+    "revision",
+    "mapped",
+    "unsupported",
+    "bones",
+    "frames",
+    "format"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

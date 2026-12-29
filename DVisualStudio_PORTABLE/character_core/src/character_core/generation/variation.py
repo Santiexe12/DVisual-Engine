@@ -20,6 +20,7 @@ def randomize(current: dict, seed: int, strength: float = 0.6, groups: list[str]
     head = rng.choice(_HEADS) if rng.random() < 0.5 else None
     changes = {}
     for cid, control in CONTROLS.items():
+        if control.get("catalog_version"):continue  # preserve prior seeds and authored asymmetry
         # el generador se consume igual aunque se filtren grupos
         a, b = rng.random(), rng.random()
         if control["category"] not in groups:

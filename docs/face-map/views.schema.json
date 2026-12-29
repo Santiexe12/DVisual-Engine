@@ -1,0 +1,225 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "views": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "front",
+          "left",
+          "right",
+          "threeLeft",
+          "threeRight",
+          "down",
+          "nearLeft",
+          "nearRight",
+          "farLeft",
+          "farRight",
+          "upLeft",
+          "upRight",
+          "up",
+          "validation",
+          "smile",
+          "open",
+          "pucker",
+          "brows",
+          "blink",
+          "frown"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "slot_id": {
+            "enum": [
+              "front",
+              "left",
+              "right",
+              "threeLeft",
+              "threeRight",
+              "down",
+              "nearLeft",
+              "nearRight",
+              "farLeft",
+              "farRight",
+              "upLeft",
+              "upRight",
+              "up",
+              "validation",
+              "smile",
+              "open",
+              "pucker",
+              "brows",
+              "blink",
+              "frown"
+            ]
+          },
+          "role": {
+            "enum": [
+              "neutral",
+              "expression",
+              "holdout"
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "accepted": {
+            "enum": [
+              true
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0,
+            "maxItems": 0
+          },
+          "automatic": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "forehead",
+                "hairline",
+                "temple.L",
+                "temple.R",
+                "innerBrow.L",
+                "arch.L",
+                "outerBrow.L",
+                "innerBrow.R",
+                "arch.R",
+                "outerBrow.R",
+                "innerEye.L",
+                "outerEye.L",
+                "lid.L",
+                "lowerLid.L",
+                "innerEye.R",
+                "outerEye.R",
+                "lid.R",
+                "lowerLid.R",
+                "root",
+                "bridge",
+                "tip",
+                "wing.L",
+                "wing.R",
+                "base",
+                "cheek.L",
+                "cheek.R",
+                "malar.L",
+                "malar.R",
+                "corner.L",
+                "corner.R",
+                "upperLip",
+                "lowerLip",
+                "bow.L",
+                "bow.R",
+                "jaw.L",
+                "jaw.R",
+                "chin",
+                "chin.L",
+                "chin.R",
+                "earTop.L",
+                "earTop.R",
+                "earBase.L",
+                "earBase.R",
+                "earEdge.L",
+                "earEdge.R"
+              ]
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "quality": {
+            "type": "object",
+            "properties": {
+              "sharpness": {
+                "type": "number"
+              },
+              "clipping": {
+                "type": "number"
+              },
+              "luma": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sharpness",
+              "clipping",
+              "luma"
+            ]
+          },
+          "intended_pose_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "estimated_pose_deg": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "relative_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "slot_id",
+          "role",
+          "width",
+          "height",
+          "sha256",
+          "accepted",
+          "issues",
+          "automatic",
+          "quality",
+          "intended_pose_deg",
+          "estimated_pose_deg",
+          "relative_path"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "views"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

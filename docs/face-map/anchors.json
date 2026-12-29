@@ -1,0 +1,272 @@
+{
+  "forehead": {
+    "region": "forehead",
+    "media_pipe": 10,
+    "hm08": 983,
+    "manual": false
+  },
+  "hairline": {
+    "region": "forehead",
+    "media_pipe": null,
+    "hm08": null,
+    "manual": true
+  },
+  "temple.L": {
+    "region": "forehead",
+    "media_pipe": null,
+    "hm08": 12160,
+    "manual": true
+  },
+  "temple.R": {
+    "region": "forehead",
+    "media_pipe": null,
+    "hm08": 5563,
+    "manual": true
+  },
+  "innerBrow.L": {
+    "region": "brow",
+    "media_pipe": 336,
+    "hm08": 6956,
+    "manual": false
+  },
+  "arch.L": {
+    "region": "brow",
+    "media_pipe": 334,
+    "hm08": 6998,
+    "manual": false
+  },
+  "outerBrow.L": {
+    "region": "brow",
+    "media_pipe": 300,
+    "hm08": 7031,
+    "manual": false
+  },
+  "innerBrow.R": {
+    "region": "brow",
+    "media_pipe": 107,
+    "hm08": 180,
+    "manual": false
+  },
+  "arch.R": {
+    "region": "brow",
+    "media_pipe": 105,
+    "hm08": 224,
+    "manual": false
+  },
+  "outerBrow.R": {
+    "region": "brow",
+    "media_pipe": 70,
+    "hm08": 262,
+    "manual": false
+  },
+  "innerEye.L": {
+    "region": "eyes",
+    "media_pipe": 362,
+    "hm08": 11486,
+    "manual": false
+  },
+  "outerEye.L": {
+    "region": "eyes",
+    "media_pipe": 263,
+    "hm08": 7807,
+    "manual": false
+  },
+  "lid.L": {
+    "region": "eyes",
+    "media_pipe": 386,
+    "hm08": 6785,
+    "manual": false
+  },
+  "lowerLid.L": {
+    "region": "eyes",
+    "media_pipe": 374,
+    "hm08": 6826,
+    "manual": false
+  },
+  "innerEye.R": {
+    "region": "eyes",
+    "media_pipe": 133,
+    "hm08": 4868,
+    "manual": false
+  },
+  "outerEye.R": {
+    "region": "eyes",
+    "media_pipe": 33,
+    "hm08": 1115,
+    "manual": false
+  },
+  "lid.R": {
+    "region": "eyes",
+    "media_pipe": 159,
+    "hm08": 1,
+    "manual": false
+  },
+  "lowerLid.R": {
+    "region": "eyes",
+    "media_pipe": 145,
+    "hm08": 42,
+    "manual": false
+  },
+  "root": {
+    "region": "nose",
+    "media_pipe": 168,
+    "hm08": 136,
+    "manual": false
+  },
+  "bridge": {
+    "region": "nose",
+    "media_pipe": 6,
+    "hm08": 131,
+    "manual": false
+  },
+  "tip": {
+    "region": "nose",
+    "media_pipe": 1,
+    "hm08": 294,
+    "manual": false
+  },
+  "wing.L": {
+    "region": "nose",
+    "media_pipe": 358,
+    "hm08": 7099,
+    "manual": false
+  },
+  "wing.R": {
+    "region": "nose",
+    "media_pipe": 129,
+    "hm08": 337,
+    "manual": false
+  },
+  "base": {
+    "region": "nose",
+    "media_pipe": 2,
+    "hm08": 317,
+    "manual": false
+  },
+  "cheek.L": {
+    "region": "cheeks",
+    "media_pipe": 454,
+    "hm08": 7573,
+    "manual": false
+  },
+  "cheek.R": {
+    "region": "cheeks",
+    "media_pipe": 234,
+    "hm08": 868,
+    "manual": false
+  },
+  "malar.L": {
+    "region": "cheeks",
+    "media_pipe": 352,
+    "hm08": 6988,
+    "manual": false
+  },
+  "malar.R": {
+    "region": "cheeks",
+    "media_pipe": 123,
+    "hm08": 213,
+    "manual": false
+  },
+  "corner.L": {
+    "region": "mouth",
+    "media_pipe": 291,
+    "hm08": 10396,
+    "manual": false
+  },
+  "corner.R": {
+    "region": "mouth",
+    "media_pipe": 61,
+    "hm08": 3728,
+    "manual": false
+  },
+  "upperLip": {
+    "region": "mouth",
+    "media_pipe": 0,
+    "hm08": 5342,
+    "manual": false
+  },
+  "lowerLip": {
+    "region": "mouth",
+    "media_pipe": 17,
+    "hm08": 494,
+    "manual": false
+  },
+  "bow.L": {
+    "region": "mouth",
+    "media_pipe": 267,
+    "hm08": 11947,
+    "manual": false
+  },
+  "bow.R": {
+    "region": "mouth",
+    "media_pipe": 37,
+    "hm08": 5345,
+    "manual": false
+  },
+  "jaw.L": {
+    "region": "jaw",
+    "media_pipe": 397,
+    "hm08": 7691,
+    "manual": false
+  },
+  "jaw.R": {
+    "region": "jaw",
+    "media_pipe": 172,
+    "hm08": 997,
+    "manual": false
+  },
+  "chin": {
+    "region": "jaw",
+    "media_pipe": 152,
+    "hm08": 747,
+    "manual": false
+  },
+  "chin.L": {
+    "region": "jaw",
+    "media_pipe": 377,
+    "hm08": 7620,
+    "manual": false
+  },
+  "chin.R": {
+    "region": "jaw",
+    "media_pipe": 148,
+    "hm08": 918,
+    "manual": false
+  },
+  "earTop.L": {
+    "region": "ears",
+    "media_pipe": null,
+    "hm08": 12012,
+    "manual": true
+  },
+  "earTop.R": {
+    "region": "ears",
+    "media_pipe": null,
+    "hm08": 5413,
+    "manual": true
+  },
+  "earBase.L": {
+    "region": "ears",
+    "media_pipe": null,
+    "hm08": 12027,
+    "manual": true
+  },
+  "earBase.R": {
+    "region": "ears",
+    "media_pipe": null,
+    "hm08": 5428,
+    "manual": true
+  },
+  "earEdge.L": {
+    "region": "ears",
+    "media_pipe": null,
+    "hm08": 12104,
+    "manual": true
+  },
+  "earEdge.R": {
+    "region": "ears",
+    "media_pipe": null,
+    "hm08": 5505,
+    "manual": true
+  }
+}

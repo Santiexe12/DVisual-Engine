@@ -118,7 +118,7 @@ class CharacterCore(PartsMixin, ExportMixin, ToolsMixin):
     def list_controls(self, project_ref: str | Path | None = None, locale: str = "es") -> list[dict]:
         values = self._project(project_ref).data["controls"] if project_ref else defaults()
         return [{**{k: v for k, v in c.items() if k != "backend"}, "label": c["labels"].get(locale, c["labels"]["en"]),
-                 "value": values[cid]} for cid, c in CONTROLS.items()]
+                 "value": values.get(cid,c["default"])} for cid, c in CONTROLS.items()]
 
     def measure_character(self, project_ref: str | Path) -> dict:
         project = self._project(project_ref)

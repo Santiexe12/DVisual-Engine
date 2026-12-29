@@ -12,7 +12,9 @@ VERTICES=read_json(CAT)
 NAMES=list(VERTICES)
 IDS=np.array(list(VERTICES.values()))
 CONTROLS=("head_width","head_height","nose_width","nose_size","eye_size","mouth_width",
-          "brow_height","chin_width","chin_height","chin_prominence","jaw_bones","cheek_volume","ear_size")
+          "brow_height","chin_width","chin_height","chin_prominence","jaw_bones","cheek_volume","ear_size",
+          "nose_depth","eye_vertical_left","eye_spacing_left","ear_vertical_left",
+          "eye_vertical_right","eye_spacing_right","ear_vertical_right")
 
 class Basis:
     def __init__(self,root,master=None,values=None):
@@ -26,6 +28,7 @@ class Basis:
             with obj.open() as stream:
                 master=np.array([line.split()[1:4] for line in stream if line.startswith("v ")],float)
         require(master.shape==(19158,3) and np.isfinite(master).all(),"RIG_MISMATCH")
+        self.master=master
         self.base=master[IDS]-master[IDS].mean(0)
         self.start=np.array([(values or {}).get(k,0.) for k in CONTROLS])
         self.targets={}
@@ -97,6 +100,8 @@ def measure(session,basis,partial=False,cancel=lambda:False,progress=lambda n:No
     require(np.ptp(yaw)>=15,"FIT_UNDERCONSTRAINED")
     seen=np.unique(np.concatenate([r[1] for r in train]))
     active=[i for i,k in enumerate(CONTROLS) if k not in basis.missing and np.any(basis.delta[:,i,seen])]
+    if np.ptp(yaw)<35:
+        active=[i for i in active if CONTROLS[i] not in ("nose_depth","chin_prominence")]
     require(active,"TARGET_MISSING")
     x=basis.start.copy()
     def residual(xx,rows):
@@ -220,6 +225,9 @@ def character_basis(core,ref):
 def fit_character(session,core,ref,partial=False,cancel=lambda:False,progress=lambda n:None):
     basis,doc=character_basis(core,ref)
     report=measure(session,basis,partial,cancel,progress)
+    from .mesh import prepare
+    from character_core.backend.discovery import mpfb_dir
+    basis.preview=prepare(mpfb_dir(),basis.master,basis.start)
     report.update(character_id=doc["project_id"],expected_revision=doc["revision"])
     session.fit=report
     session.meta.update(state="review",topology_fingerprint=basis.sha)

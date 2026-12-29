@@ -55,6 +55,8 @@ class App:
         controls=ttk.Frame(left); controls.pack(fill='x')
         ttk.Button(controls,text='Cuerpo',command=lambda:self.fit('body')).pack(side='left')
         ttk.Button(controls,text='Rostro',command=lambda:self.fit('head')).pack(side='left')
+        from workspace.face_map import launch
+        self.btn(controls,"Face Map",lambda:launch(self.project))
         self.btn(controls,'PNG',lambda:self.preview(self.view_mode))
         self.btn(controls,'Carpeta del proyecto',self.folder)
         ttk.Label(left,text='Arrastre: orbitar · Rueda: zoom · Central/derecho: desplazar',foreground=MUTED).pack(anchor='w')

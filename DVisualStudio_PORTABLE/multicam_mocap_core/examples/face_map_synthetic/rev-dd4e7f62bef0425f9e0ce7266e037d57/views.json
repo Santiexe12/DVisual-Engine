@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "views": {
+    "front": {
+      "slot_id": "front",
+      "role": "neutral",
+      "width": 960,
+      "height": 720,
+      "sha256": "9d55eb8eeced104600a2ec6030d70bf85f1245555d61e2973bfc8c0db9b1a783",
+      "orientation": 1,
+      "intended_pose_deg": [
+        0,
+        0
+      ],
+      "estimated_pose_deg": [
+        0,
+        0
+      ],
+      "manual_pose": true,
+      "quality": {
+        "sharpness": 3.6762310093255666,
+        "clipping": 0.0,
+        "luma": 90.710925
+      },
+      "issues": [],
+      "accepted": true,
+      "automatic": {},
+      "relative_path": null,
+      "timestamp_ns": null,
+      "annotation_refs": []
+    },
+    "left": {
+      "slot_id": "left",
+      "role": "neutral",
+      "width": 960,
+      "height": 720,
+      "sha256": "ea6c49893c48950ab83bdcab2bf5fc6e3d76dddfc53a569f68a8c1d78e75b18a",
+      "orientation": 1,
+      "intended_pose_deg": [
+        -80,
+        0
+      ],
+      "estimated_pose_deg": [
+        -80,
+        0
+      ],
+      "manual_pose": true,
+      "quality": {
+        "sharpness": 3.1475323039912855,
+        "clipping": 0.0,
+        "luma": 90.6441
+      },
+      "issues": [],
+      "accepted": true,
+      "automatic": {},
+      "relative_path": null,
+      "timestamp_ns": null,
+      "annotation_refs": []
+    },
+    "right": {
+      "slot_id": "right",
+      "role": "neutral",
+      "width": 960,
+      "height": 720,
+      "sha256": "e619ea0f02f3c000ce856591b1805cfa4cf52f0ea3ae2532fc8720bed7e9c136",
+      "orientation": 1,
+      "intended_pose_deg": [
+        80,
+        0
+      ],
+      "estimated_pose_deg": [
+        80,
+        0
+      ],
+      "manual_pose": true,
+      "quality": {
+        "sharpness": 3.1475323039912855,
+        "clipping": 0.0,
+        "luma": 90.6441
+      },
+      "issues": [],
+      "accepted": true,
+      "automatic": {},
+      "relative_path": null,
+      "timestamp_ns": null,
+      "annotation_refs": []
+    }
+  }
+}

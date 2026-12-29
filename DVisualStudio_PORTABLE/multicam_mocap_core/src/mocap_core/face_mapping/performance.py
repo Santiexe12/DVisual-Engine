@@ -24,18 +24,20 @@ def finger_angles(world):
     return angles,spread
 
 class Take:
-    def __init__(self,revision,rig=None,models=None):
-        self.rows=[]
+    def __init__(self,revision,rig=None,models=None,anatomical=False):
+        from .spool import Rows
+        self.rows=Rows()
         self.revision=revision
         self.fingerprint=sha256_json(rig) if rig else None
         self.models=models or {}
         self.assoc=None
+        self.anatomical=anatomical
 
     def record(self,p):
         require(len(self.rows)<36000,"RESOURCE_LIMIT")
         require(not self.rows or p.t_ns>self.rows[-1][0],"Invalid PTS")
         size=p.rgb.shape[1::-1]
-        if self.assoc is None:self.assoc=HandAssociator(size,False,True)
+        if self.assoc is None:self.assoc=HandAssociator(size,self.anatomical,True)
         require(np.array_equal(self.assoc.size,size),"Resolution changed")
         t=p.t_ns/1e9
         det=self.assoc.deduplicate(p.hands) if p.count<=1 else []
@@ -59,11 +61,22 @@ class Take:
 
     def finish(self,neutral=2):
         require(self.rows and 2<=neutral<=3,"Need 2–3 seconds of neutral")
-        times=np.array([r[0]-self.rows[0][0] for r in self.rows],np.int64)
-        names=tuple(dict.fromkeys(k for r in self.rows for k in (r[1] or {})))
+        count=len(self.rows)
+        times=np.empty(count,np.int64)
+        channels={}
+        skipped=0
+        for i,row in enumerate(self.rows):
+            times[i]=row[0]-self.rows[0][0]
+            for channel in row[1] or {}:channels[channel]=True
+            skipped+=row[6]
+        names=tuple(channels)
         require(names,"No facial channels")
         raw=empty_track(times,names)
-        for i,(_,scores,quat,*_) in enumerate(self.rows):
+        xy=np.empty((count,2,21,2),np.float32)
+        world=np.empty((count,2,21,3),np.float32)
+        q=np.empty((count,2),np.float32)
+        for i,(_,scores,quat,x,w,quality,_) in enumerate(self.rows):
+            xy[i],world[i],q[i]=x,w,quality
             if not scores:
                 raw.flags[i]=NO_FACE
                 continue
@@ -76,7 +89,7 @@ class Take:
                 raw.head_quat_xyzw[i]=quat
                 raw.head_valid[i]=True
         raw.metadata=dict(models=self.models,calibrated=False,resolution=self.assoc.size.tolist(),
-                          skipped=sum(r[6] for r in self.rows),source_mirrored=False)
+                          skipped=skipped,source_mirrored=False)
         track=calibrate_filter(copy.deepcopy(raw),neutral)
         peaks={}
         mask=times<=neutral*1e9
@@ -87,7 +100,7 @@ class Take:
             if peak>=.12:
                 peaks[name]=peak
                 track.weights[:,j]=np.clip(track.weights[:,j]/peak,0,1)
-        xy,world,q=[np.stack([r[j] for r in self.rows]) for j in (3,4,5)]
+        self.rows.close()
         valid=q>0
         angles,spread=finger_angles(world)
         flex=np.zeros_like(angles)
@@ -107,7 +120,7 @@ class Take:
                     for arr in (flex,abduction):
                         arr[i,side]=arr[i-1,side]*(1-a)+a*arr[i,side]
         self.calibration=dict(schema_version=1,calibration_id=str(uuid.uuid4()),identity_revision=self.revision,
-            rig_fingerprint=self.fingerprint,models=self.models,channels=list(names),ranges=peaks,
+            anatomical_labels=self.anatomical,rig_fingerprint=self.fingerprint,models=self.models,channels=list(names),ranges=peaks,
             neutral=track.metadata["neutral_baseline"],hand_sides=mapped,neutral_samples=int(mask.sum()),
             lost=int((raw.flags==NO_FACE).sum()),head_space=track.metadata["head_space"])
         track.metadata.update(calibrated=True,calibration_id=self.calibration["calibration_id"])

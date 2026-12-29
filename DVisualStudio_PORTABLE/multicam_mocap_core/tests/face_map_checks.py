@@ -93,6 +93,7 @@ from mocap_core.reconstruction.skeleton import NAMES as JOINTS,pack
 from mocap_core.animation.data import canonical
 def synthetic_take(rig=None,revision=1):
     take=Take(revision,rig)
+    take.rows.block=32  # exercise temporary chunks in one short fixture
     for i in range(81):
         t=i*50000000
         a=max(0,np.sin((i-40)*np.pi/40)) if i>40 else 0
@@ -124,3 +125,40 @@ class T7(unittest.TestCase):
         edited=canonical(t.animate(body))
         self.assertTrue(np.array_equal(edited["root_position_m"],body["root_position_m"]))
         self.assertGreater(np.abs(edited["local_quat_xyzw"][:,:,:3]).max(),.1)
+
+from mocap_core.face_mapping.project import verify_arrays
+from mocap_core.facial.detector import verify_model
+from mocap_core.face_mapping.export import bake
+class T8(unittest.TestCase):
+    def test_rejections(self):
+        from character_core.project import migrate_1_0,migrate_1_1
+        from mocap_core.face_mapping.texture import layer
+        old=dict(controls={"nose_width":.3})
+        self.assertEqual(migrate_1_1(migrate_1_0(old))["controls"]["nose_width"],.3)
+        self.assertNotIn("schema_version",old)
+        with tempfile.TemporaryDirectory() as d:
+            d=Path(d)
+            for value in ('{"a":0,"a":1}','{"a":NaN}','{"a":1e500}'):
+                (d/"bad.json").write_text(value)
+                with self.assertRaises(ValueError):read_json(d/"bad.json")
+            with self.assertRaises(ValueError):child(d,"../source")
+            with self.assertRaises(ValueError):child(d,"..")
+            if os.name!="nt":
+                (d/"link").symlink_to(d.parent)
+                with self.assertRaises(ValueError):child(d,"link")
+            np.savez(d/"bad.npz",x=np.array([object()]))
+            with self.assertRaises(ValueError):verify_arrays(d/"bad.npz",{"x":np.zeros(1)})
+            with (d/"oversized.png").open("wb") as stream:stream.truncate(32*1024**2+1)
+            with self.assertRaises(ValueError):decode(d/"oversized.png")
+            (d/"model.json").write_text('{}')
+            with self.assertRaises(ValueError):verify_model(d)
+            s=Session()
+            save(s,d)
+            self.assertEqual(load(d).version,1)
+            with self.assertRaises(ValueError):bake(d,d,synthetic_take(),{"different":1})
+            with self.assertRaisesRegex(ValueError,"CANCELLED"):wait(FakeJob(),"job",lambda:True)
+            self.assertFalse(any(d.rglob("*.jpg")))
+
+class FakeJob:
+    def wait_job(self,*args):return {"state":"running"}
+    def cancel_job(self,*args):raise ValueError("CANCELLED")

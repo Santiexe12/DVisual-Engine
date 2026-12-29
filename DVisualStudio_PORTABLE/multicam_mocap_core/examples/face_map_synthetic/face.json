@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "session_id": "fceb97d8-ca65-4fd1-8d4a-d8acda813ad9",
+  "version": 1,
+  "revision": "rev-dd4e7f62bef0425f9e0ce7266e037d57",
+  "files": {
+    "views.json": "06a79fad984f0a8e9075c422f444bd49f681bc2edc24cc08f3fcee1a45657df9",
+    "observations.npz": "f6e67670bf72db48741c244b342f1a490b0555a24c11572e678f213b9f811f17",
+    "face_session.json": "76b99bdc6f02d759b2b41b0fc259762a7f85bd8fee76ebd0a9d798cd132b918d",
+    "anchors.json": "057bee74bf1a90d194c571897fa656e81124dbec1112c2067a5e0725c37fd854"
+  }
+}

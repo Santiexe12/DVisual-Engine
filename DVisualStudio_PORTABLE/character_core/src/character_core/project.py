@@ -81,6 +81,8 @@ class Project:
             jsonschema.validate(data, _SCHEMA)
         except jsonschema.ValidationError as exc:
             raise CoreError("PROJECT_CORRUPT", f"project.json inválido: {exc.message}") from exc
+        from .generation.controls import FACE_MAP_V1
+        for key in FACE_MAP_V1:data["controls"].setdefault(key,0.0)
         return data
 
     def save(self, data: dict) -> None:

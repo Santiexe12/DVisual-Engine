@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "base": "72db6caf339673bb25c18cdc05e2afbdd998a148",
+  "license": "GPL-3.0-or-later",
+  "backend": {
+    "id": "mpfb_blender",
+    "mpfb": {
+      "name": "MPFB2",
+      "version": "2.0.18",
+      "tag": "v2.0.18",
+      "commit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+      "repository": "https://github.com/makehumancommunity/mpfb2",
+      "archive_url": "https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip",
+      "archive_bytes_observed": 45601989,
+      "tree_path": "src/mpfb",
+      "tree_sha256": "96cd588c45e47c94a47ea7fbdd15f9fe4efdd5615953956cc7cfd8338c85df4c",
+      "tree_files": 2422,
+      "tree_bytes": 76173024,
+      "base_obj_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+      "license_code": "GPL-3.0-or-later",
+      "license_assets": "CC0-1.0",
+      "local_changes": "ninguno"
+    },
+    "blender": {
+      "minimum": "4.2.0",
+      "tested": [
+        "4.5.18",
+        "5.0.1"
+      ],
+      "license": "GPL-2.0-or-later (se instala aparte)"
+    }
+  },
+  "worker": "Blender 4.3.2",
+  "validation": "Godot 4.8",
+  "locks": {
+    "multicam_mocap_core/requirements-tracking.lock": "021acdd1147a6aa537ce52623fbacf29815df1074382a0b25309675d36daf3c5",
+    "character_core/requirements.lock": "08bddfe74cff2e01028d420b824e3c57e42815997274f924f7e3e8745de60ee0",
+    "character_core/upstream.lock.json": "8af5426cfa6f4361f55b40a7152e3cabe420421525f8b320dacb9d5be86e3fae"
+  },
+  "packages": {
+    "numpy": {
+      "version": "2.4.6",
+      "license": "BSD-3-Clause"
+    },
+    "opencv-contrib-python": {
+      "version": "4.14.0.94",
+      "license": "Apache-2.0, third-party notices apply"
+    },
+    "Pillow": {
+      "version": "13.0.0",
+      "license": "MIT-CMU"
+    },
+    "mediapipe": {
+      "version": "0.10.32",
+      "license": "Apache-2.0 (SDK only)"
+    },
+    "PySide6-Essentials": {
+      "version": "6.8.3",
+      "license": "LGPL-3.0 / GPL-3.0 / commercial"
+    },
+    "jsonschema": {
+      "version": "4.26.0",
+      "license": "MIT"
+    }
+  },
+  "weights": [
+    {
+      "kind": "face",
+      "source": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "sha256": null,
+      "license": null,
+      "redistributed": false,
+      "status": "Verify license and hash locally before use"
+    },
+    {
+      "kind": "hands",
+      "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "sha256": null,
+      "license": null,
+      "redistributed": false,
+      "status": "Verify license and hash locally before use"
+    }
+  ],
+  "target_hashes": {
+    "head/head-scale-horiz-decr.target.gz": "ddec139b27d1f9b7a90f6474450c56897a4e417334af083e87e988fdf94ca343",
+    "head/head-scale-horiz-incr.target.gz": "671542640aec14d1740c1263deb0e274f3044edec761e6d4171329f0419be084",
+    "head/head-scale-vert-decr.target.gz": "64e86d59a469eeeb0201026880bcd6ebb0cbd590a74b179f58efa879b3772f6c",
+    "head/head-scale-vert-incr.target.gz": "be8b270ec67817578128396433d6e8ab9d530c9d81ea21db92cd1b9627a8110b",
+    "nose/nose-scale-horiz-decr.target.gz": "95d8dc4a3589bbb6105191abc6e3cae47c3c424ce189b5f0a611dc098806060d",
+    "nose/nose-scale-horiz-incr.target.gz": "ba550cc15c894a4412bb368acc92bd6ad94bbb63d0135c561fe30230ef6344bd",
+    "nose/nose-volume-decr.target.gz": "7ef86294767b4813388c409541475684d6dec94711dde063154b49c9520a57bd",
+    "nose/nose-volume-incr.target.gz": "52c8b7528e3a817a21a17c6d5f9a0fb1c3a1b980d685024f90489386c037cc21",
+    "eyes/l-eye-scale-decr.target.gz": "ef7be84caabecc9c0e4d937b68b4438ce3719f4a197a7ec3298f67faea7c5dbc",
+    "eyes/r-eye-scale-decr.target.gz": "2ea82bce144a084c7c86c3e2b6b23b0c3f45293f6762fec4afba53e5c3684675",
+    "eyes/l-eye-scale-incr.target.gz": "2d2d2d088931ce206eb6dad91e26318f045c7e4e6b6580acc812750b0f18f4bc",
+    "eyes/r-eye-scale-incr.target.gz": "af556b9a6f930ce74f86d64f32b2f801bb5f4bb91f49c3ed37225b7d0413c5af",
+    "mouth/mouth-scale-horiz-decr.target.gz": "aed1a3c27224d12828de1ffc3fe9c2895f4389417d016016dd4f1fefccdbc6c9",
+    "mouth/mouth-scale-horiz-incr.target.gz": "3bd6ff8195f77f0bcb586f3efec0eea1ae615eecba516e4d121025e40ed0ead2",
+    "eyebrows/eyebrows-trans-down.target.gz": "9f5bbb848e40d3a320492dd08ef8d1a926b50c7fd1ca279cf8f573e0f0cdd589",
+    "eyebrows/eyebrows-trans-up.target.gz": "fdaf3fb2ee5d1790202ede605d097e7666567237f1ab62a90729f72df0c16c52",
+    "chin/chin-width-decr.target.gz": "6c3aaca074630e89951184130a4a158b6f62c9d0cf57cf8eb828c445ff40c21a",
+    "chin/chin-width-incr.target.gz": "68764b6ec7c923597beaaf643f71c41f00c93639d9bb522c169c279db2ad299e",
+    "chin/chin-height-decr.target.gz": "1f4196d330b418d576e9400a754cb99d7e60b069ee8fdef645713f84db984e0c",
+    "chin/chin-height-incr.target.gz": "4f05b61b39266801b0a333c208d274ff109250fe9e4512c486a455806878e15c",
+    "chin/chin-prominent-decr.target.gz": "4ed14cb51e7ea7b3ecd469a537733924353c683f3cfe545be182d18a220dcb4e",
+    "chin/chin-prominent-incr.target.gz": "e0d5ec5e213b88719def0f43ddaa7107796fc02f7447e2b2f140d9fe513a6ac8",
+    "chin/chin-bones-decr.target.gz": "88613903c211706f31de1868318bfb88d51bd23791a11e1a4488266a88083396",
+    "chin/chin-bones-incr.target.gz": "72c76aeb7956fb083aaf0d5efa00b2cdfa0f328eefc01d5e28f4610719de50c3",
+    "cheek/l-cheek-volume-decr.target.gz": "202ff036e39abea154e0896ad34641184c5e8b77610dca9e1e8e4ce4a5db1bc4",
+    "cheek/r-cheek-volume-decr.target.gz": "ea12455c7a85e7b3b5e6e4882b4b68823a00bcaef4ea048cc49be452a139c1bc",
+    "cheek/l-cheek-volume-incr.target.gz": "75bf330b96d0036c46f779ed003782c7380c77dd06c14fd80f1fa20a5093fee1",
+    "cheek/r-cheek-volume-incr.target.gz": "4df3e61e843c2d3381ef534e90d347b6b8ea763428d69eba8ef2ed5ab0affb8c",
+    "ears/l-ear-scale-decr.target.gz": "109583d573fa8bb334b5c21488b66019665d977fe8fec9917568ad1a0a199500",
+    "ears/r-ear-scale-decr.target.gz": "692fbd18e31098b8dbb2373e6010c80c8b01e64ac10c62f2c36a2884eee80d90",
+    "ears/l-ear-scale-incr.target.gz": "6c49a5db6e24e7d026dc109292daf38414b90d9e52ed97c81e84f40cd47f107a",
+    "ears/r-ear-scale-incr.target.gz": "a3d8c08e86449d1c9c03bc00e58418e0d633a5f7f4ad745c2b9eacf88e6bcd50",
+    "nose/nose-scale-depth-decr.target.gz": "0842aa0f4265fef85b6e708cdd0b0665e9a951c08a1c768dc285206f0ae4c7ad",
+    "nose/nose-scale-depth-incr.target.gz": "49f63b72f04f637ed38061acce579c0948d29175d949bf21e6bfed354c0a10bf",
+    "eyes/l-eye-trans-down.target.gz": "d4c5c982b6a62a357b155d8475475e1d2b0b8ff031d4a687993d525be8cdb9d9",
+    "eyes/l-eye-trans-up.target.gz": "47b00a443ae2783774a56e8a5065b9f210377ac3e3e0afdecdfe87b156f0a575",
+    "eyes/l-eye-trans-in.target.gz": "2129b8e5ea7b3875f32f7a50733eb4f61ea313f7dcc7e38491573b0cbd2cddc0",
+    "eyes/l-eye-trans-out.target.gz": "b74b2e4266f3db6122baaad9a4f793b81285cb2ac405f9fa4163bc72e72e56fc",
+    "ears/l-ear-trans-down.target.gz": "a651b757703b84c62996e1a23ed4deffbf27a9e98473ea7a3320610ceffbe591",
+    "ears/l-ear-trans-up.target.gz": "19fcfde5a127237a9dc968e62b36e0fd39f21d4e507f1f2de02ef897b17e9706",
+    "eyes/r-eye-trans-down.target.gz": "f71785746b3cf2d171cb7f024d944d05af707e839908768425c66edd294c3318",
+    "eyes/r-eye-trans-up.target.gz": "7fa48e3d1790d148347629beca6a6a1087c3c804625a8bf853ad66bf52efde5d",
+    "eyes/r-eye-trans-in.target.gz": "5c0fbc8e74ac1450aa517a98f5522855a73d67dad2b759ebc2f9a3001bb7d5af",
+    "eyes/r-eye-trans-out.target.gz": "1fc70679c7c086d10adc405b57be80d757417e925f1884625d6bc24b6a9fd05d",
+    "ears/r-ear-trans-down.target.gz": "58b04c658eb85b473492ff46f211181aa45d83921b2ff25429e074131b98683c",
+    "ears/r-ear-trans-up.target.gz": "8bd15cc1df940431b5ae179468bb168af7215fc2e07b753afbc4bc55e8e14b58"
+  },
+  "catalog_sha256": "2a462fc07d2557b5deb48caef23264c04a45500671bb285bf08137f4e79d651f",
+  "controls": {
+    "head_width": {
+      "-1": [
+        [
+          "head/head-scale-horiz-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "head/head-scale-horiz-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "head_height": {
+      "-1": [
+        [
+          "head/head-scale-vert-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "head/head-scale-vert-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "nose_width": {
+      "-1": [
+        [
+          "nose/nose-scale-horiz-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "nose/nose-scale-horiz-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "nose_size": {
+      "-1": [
+        [
+          "nose/nose-volume-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "nose/nose-volume-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "eye_size": {
+      "-1": [
+        [
+          "eyes/l-eye-scale-decr.target.gz",
+          1
+        ],
+        [
+          "eyes/r-eye-scale-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "eyes/l-eye-scale-incr.target.gz",
+          1
+        ],
+        [
+          "eyes/r-eye-scale-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "mouth_width": {
+      "-1": [
+        [
+          "mouth/mouth-scale-horiz-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "mouth/mouth-scale-horiz-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "brow_height": {
+      "-1": [
+        [
+          "eyebrows/eyebrows-trans-down.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "eyebrows/eyebrows-trans-up.target.gz",
+          1
+        ]
+      ]
+    },
+    "chin_width": {
+      "-1": [
+        [
+          "chin/chin-width-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "chin/chin-width-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "chin_height": {
+      "-1": [
+        [
+          "chin/chin-height-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "chin/chin-height-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "chin_prominence": {
+      "-1": [
+        [
+          "chin/chin-prominent-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "chin/chin-prominent-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "jaw_bones": {
+      "-1": [
+        [
+          "chin/chin-bones-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "chin/chin-bones-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "cheek_volume": {
+      "-1": [
+        [
+          "cheek/l-cheek-volume-decr.target.gz",
+          1
+        ],
+        [
+          "cheek/r-cheek-volume-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "cheek/l-cheek-volume-incr.target.gz",
+          1
+        ],
+        [
+          "cheek/r-cheek-volume-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "ear_size": {
+      "-1": [
+        [
+          "ears/l-ear-scale-decr.target.gz",
+          1
+        ],
+        [
+          "ears/r-ear-scale-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "ears/l-ear-scale-incr.target.gz",
+          1
+        ],
+        [
+          "ears/r-ear-scale-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "nose_depth": {
+      "-1": [
+        [
+          "nose/nose-scale-depth-decr.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "nose/nose-scale-depth-incr.target.gz",
+          1
+        ]
+      ]
+    },
+    "eye_vertical_left": {
+      "-1": [
+        [
+          "eyes/l-eye-trans-down.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "eyes/l-eye-trans-up.target.gz",
+          1
+        ]
+      ]
+    },
+    "eye_spacing_left": {
+      "-1": [
+        [
+          "eyes/l-eye-trans-in.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "eyes/l-eye-trans-out.target.gz",
+          1
+        ]
+      ]
+    },
+    "ear_vertical_left": {
+      "-1": [
+        [
+          "ears/l-ear-trans-down.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "ears/l-ear-trans-up.target.gz",
+          1
+        ]
+      ]
+    },
+    "eye_vertical_right": {
+      "-1": [
+        [
+          "eyes/r-eye-trans-down.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "eyes/r-eye-trans-up.target.gz",
+          1
+        ]
+      ]
+    },
+    "eye_spacing_right": {
+      "-1": [
+        [
+          "eyes/r-eye-trans-in.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "eyes/r-eye-trans-out.target.gz",
+          1
+        ]
+      ]
+    },
+    "ear_vertical_right": {
+      "-1": [
+        [
+          "ears/r-ear-trans-down.target.gz",
+          1
+        ]
+      ],
+      "1": [
+        [
+          "ears/r-ear-trans-up.target.gz",
+          1
+        ]
+      ]
+    }
+  }
+}

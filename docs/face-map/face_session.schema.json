@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "camera_id": {
+      "type": "string"
+    },
+    "profile": {
+      "enum": [
+        3,
+        6,
+        20
+      ]
+    },
+    "state": {
+      "type": "string"
+    },
+    "neutral_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "consent_scope": {
+      "enum": [
+        "geometry",
+        "photos"
+      ]
+    },
+    "reference_scale": {
+      "enum": [
+        "relative"
+      ]
+    },
+    "model_id": {
+      "type": "object"
+    },
+    "asset_refs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "front",
+          "left",
+          "right",
+          "threeLeft",
+          "threeRight",
+          "down",
+          "nearLeft",
+          "nearRight",
+          "farLeft",
+          "farRight",
+          "upLeft",
+          "upRight",
+          "up",
+          "validation",
+          "smile",
+          "open",
+          "pucker",
+          "brows",
+          "blink",
+          "frown"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "target_catalog_version": {
+      "enum": [
+        1
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "created_utc",
+    "camera_id",
+    "profile",
+    "state",
+    "neutral_revision",
+    "consent_scope",
+    "reference_scale",
+    "model_id",
+    "asset_refs",
+    "target_catalog_version"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

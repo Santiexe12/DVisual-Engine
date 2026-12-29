@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "base_mesh_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "parameters": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "head_width",
+          "head_height",
+          "nose_width",
+          "nose_size",
+          "eye_size",
+          "mouth_width",
+          "brow_height",
+          "chin_width",
+          "chin_height",
+          "chin_prominence",
+          "jaw_bones",
+          "cheek_volume",
+          "ear_size",
+          "nose_depth",
+          "eye_vertical_left",
+          "eye_spacing_left",
+          "ear_vertical_left",
+          "eye_vertical_right",
+          "eye_spacing_right",
+          "ear_vertical_right"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      }
+    },
+    "fit_status": {
+      "enum": [
+        "unresolved",
+        "review",
+        "applied"
+      ]
+    },
+    "source_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nme": {
+      "type": "number"
+    },
+    "iterations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scale_status": {
+      "enum": [
+        "relative"
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    }
+  },
+  "required": [
+    "schema_version",
+    "base_mesh_sha256",
+    "catalog_sha256",
+    "parameters",
+    "fit_status",
+    "source_revision",
+    "nme",
+    "iterations",
+    "scale_status",
+    "warnings"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

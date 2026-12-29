@@ -72,6 +72,14 @@ class Session:
             self.cursor+=delta
             self.touch()
 
+    def status(self,slot):
+        view=self.views[slot]
+        states={k:("AUTOMATIC" if k in view["automatic"] else "MISSING") for k in ANCHORS}
+        for e in self.edits[:self.cursor]:
+            if e["slot"]==slot and e["sha256"]==view["sha256"]:
+                for k,p in e["points"].items():states[k]="CONFIRMED" if p is not None else "REJECTED"
+        return states
+
     def coverage(self,slot):
         pts=self.points(slot)
         return {r:(len(pts.keys() & group.keys()),len(group)) for r,group in REGIONS.items()}

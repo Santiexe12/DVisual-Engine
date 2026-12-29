@@ -43,9 +43,12 @@ def verify_arrays(path,expected):
 def save(s,root,photos=False):
     root=Path(root)
     root.mkdir(parents=True,exist_ok=True)
-    lock=child(root,".face.lock")
-    try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
-    except FileExistsError:raise ValueError("PROJECT_CONFLICT")
+    from ..paths import session_lock
+    child(child(root,"logs"),"session.lock")
+    with session_lock(root):
+        _save(s,root,photos)
+
+def _save(s,root,photos):
     tmp=child(root,"tmp-"+uuid.uuid4().hex)
     try:
         head=child(root,"face.json")
@@ -57,7 +60,7 @@ def save(s,root,photos=False):
             require(k in slots(s),"Bad slot")
             name=k+".png" if photos and k in s.frames else None
             if name:Image.fromarray(s.frames[k]).save(tmp/name)
-            views[k]=dict(v,relative_path=name)
+            views[k]=dict(v,relative_path=name,anchor_status=s.status(k))
         write_json(tmp/"face_session.json",dict(s.meta,consent_scope="photos" if photos else "geometry",asset_refs=list(views)))
         write_json(tmp/"views.json",dict(schema_version=1,views=views))
         write_json(tmp/"anchors.json",dict(schema_version=1,edits=s.edits,cursor=s.cursor,ids=list(ANCHORS)))
@@ -71,11 +74,13 @@ def save(s,root,photos=False):
         s.version+=1
     finally:
         if tmp.exists():shutil.rmtree(tmp)
-        os.close(fd)
-        lock.unlink()
+
 
 def load(root):
     head=read_json(child(root,"face.json"))
+    import re
+    require(re.fullmatch("rev-[a-f0-9]{32}",head["revision"]) and
+            str(uuid.UUID(head["session_id"]))==head["session_id"],"Invalid revision")
     folder=child(root,head["revision"])
     require(head["schema_version"]==1 and folder.is_dir(),"Invalid project")
     def file(name):
@@ -86,19 +91,24 @@ def load(root):
     require(meta["schema_version"]==1 and meta["session_id"]==head["session_id"],"Schema mismatch")
     s=Session(meta["profile"])
     s.version=head["version"]
-    s.views=read_json(file("views.json"))["views"]
+    views_doc=read_json(file("views.json"))
+    require(views_doc["schema_version"]==1,"Invalid version")
+    s.views=views_doc["views"]
+    require(set(s.views)==set(meta["asset_refs"]) and len({v["sha256"] for v in s.views.values()})==len(s.views),"Invalid views")
     for k,v in s.views.items():
         require(k in slots(s) and k==v["slot_id"] and v["role"]==role(k) and v["accepted"] and
-                0<v["width"]*v["height"]<=2000000 and np.shape(v["estimated_pose_deg"])==(2,),"Invalid view")
+                0<v["width"]*v["height"]<=2000000 and v["width"]>0 and v["height"]>0 and
+                np.shape(v["estimated_pose_deg"])==(2,) and np.isfinite(v["estimated_pose_deg"]).all()
+                and re.fullmatch("[0-9a-f]{64}",v["sha256"]) and not v["issues"],"Invalid view")
         for key,p in v["automatic"].items():
-            require(key in ANCHORS and np.shape(p)==(2,) and np.isfinite(p).all(),"Invalid anchor")
+            require(key in ANCHORS and np.shape(p)==(2,) and np.isfinite(p).all() and 0<=p[0]<v["width"] and 0<=p[1]<v["height"],"Invalid anchor")
         if v["relative_path"]:
             require(v["relative_path"]==k+".png","Invalid reference")
             rgb,_=decode(file(k+".png"))
             require(digest(rgb)==v["sha256"],"Photo mismatch")
             s.frames[k]=rgb
     a=read_json(file("anchors.json"))
-    require(a["ids"]==list(ANCHORS) and 0<=a["cursor"]<=len(a["edits"])<=10000,"Invalid history")
+    require(a["schema_version"]==1 and a["ids"]==list(ANCHORS) and 0<=a["cursor"]<=len(a["edits"])<=10000,"Invalid history")
     for e in a["edits"]:
         require(e["slot"] in s.views and e["source"] in ("finger","manual"),"Invalid edit")
         for k,p in e["points"].items():
@@ -107,4 +117,31 @@ def load(root):
     verify_arrays(file("observations.npz"),observations(s))
     for name in ("fit","calibration"):
         if name+".json" in head["files"]:setattr(s,name,read_json(file(name+".json")))
+    if s.fit:
+        from .fit import CONTROLS
+        require(s.fit["schema_version"]==1 and s.fit["source_revision"]==s.meta["neutral_revision"]
+            and s.fit["parameters"].keys()<=set(CONTROLS)
+            and all(type(v) in (int,float) and -1<=v<=1 for v in s.fit["parameters"].values())
+            and s.fit["poses"].keys()<=s.views.keys() and all(np.shape(p)==(6,) and np.isfinite(p).all()
+            for p in s.fit["poses"].values()),"Invalid fit")
+    if s.calibration:
+        require(s.calibration["schema_version"]==1 and s.calibration["calibration_id"]==s.meta["calibration_id"],"RIG_MISMATCH")
     return s
+
+def motion_source(path):
+    """Check NPY sizes before loading user-selected Motion data."""
+    import math
+    from ..animation.data import load_npz
+    with zipfile.ZipFile(path) as z:
+        files=z.infolist()
+        require(0<len(files)<=100 and len(set(z.namelist()))==len(files)
+            and sum(x.file_size for x in files)<=256*1024**2,"RESOURCE_LIMIT")
+        for entry in files:
+            with z.open(entry) as f:
+                version=np.lib.format.read_magic(f)
+                require(version in ((1,0),(2,0)),"Invalid NPY")
+                reader=np.lib.format.read_array_header_1_0 if version==(1,0) else np.lib.format.read_array_header_2_0
+                shape,_,dtype=reader(f,max_header_size=8192)
+                require(not dtype.hasobject and len(shape)<=4 and dtype.kind in "fiubU" and
+                        math.prod(shape)*dtype.itemsize==entry.file_size-f.tell(),"Invalid array")
+    return load_npz(path)

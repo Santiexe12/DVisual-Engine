@@ -1,5 +1,8 @@
 # D’Visual Engine
 
+**Copia privada de desarrollo con Face Map.** [Inicio y pruebas](FACE_MAP.md) · [Límites conocidos](docs/face-map/QA.md)
+
+
 [Engine Connect](docs/ENGINE_CONNECT.md) · [Production Studio](docs/PRODUCTION_STUDIO.md) · [Beta 0.30](docs/BETA_030.md)
 
 [![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta)

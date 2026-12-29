@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "session_id": "fceb97d8-ca65-4fd1-8d4a-d8acda813ad9",
+  "created_utc": "2026-12-29T16:56:41.681242+00:00",
+  "camera_id": "9170b928-b6de-4ed4-a0b0-83e544295699",
+  "profile": 3,
+  "state": "annotating",
+  "neutral_revision": 6,
+  "consent_scope": "geometry",
+  "reference_scale": "relative",
+  "model_id": {},
+  "asset_refs": [
+    "front",
+    "left",
+    "right"
+  ],
+  "calibration_id": null,
+  "topology_fingerprint": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+  "target_catalog_version": 1
+}

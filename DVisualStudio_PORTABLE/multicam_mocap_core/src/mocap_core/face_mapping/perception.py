@@ -34,6 +34,7 @@ class Coordinator:
         self.face=Detector(face_dir,max_faces=2)
         try:
             data,meta=resolve(model_dir(hand_dir),"hands")
+            self.anatomical=bool(meta.get("handedness_verified",False))
             self.hands=HandsAdapter(data,.5)
             self.models=dict(face=self.face.model["sha256"],hands=meta["sha256"])
         except Exception:
@@ -70,7 +71,7 @@ class Coordinator:
                 mat=result.facial_transformation_matrixes[0]
                 packet.quat=matrix_quat(mat)
                 pitch,yaw,_=cv2.RQDecomp3x3(np.array(mat[:3,:3],dtype=float))[0]
-                packet.angles=(-yaw,-pitch)
+                packet.angles=(yaw,pitch)
         return packet
 
 class Camera:

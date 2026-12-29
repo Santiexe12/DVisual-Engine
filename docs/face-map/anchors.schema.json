@@ -1,0 +1,269 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "forehead",
+          "hairline",
+          "temple.L",
+          "temple.R",
+          "innerBrow.L",
+          "arch.L",
+          "outerBrow.L",
+          "innerBrow.R",
+          "arch.R",
+          "outerBrow.R",
+          "innerEye.L",
+          "outerEye.L",
+          "lid.L",
+          "lowerLid.L",
+          "innerEye.R",
+          "outerEye.R",
+          "lid.R",
+          "lowerLid.R",
+          "root",
+          "bridge",
+          "tip",
+          "wing.L",
+          "wing.R",
+          "base",
+          "cheek.L",
+          "cheek.R",
+          "malar.L",
+          "malar.R",
+          "corner.L",
+          "corner.R",
+          "upperLip",
+          "lowerLip",
+          "bow.L",
+          "bow.R",
+          "jaw.L",
+          "jaw.R",
+          "chin",
+          "chin.L",
+          "chin.R",
+          "earTop.L",
+          "earTop.R",
+          "earBase.L",
+          "earBase.R",
+          "earEdge.L",
+          "earEdge.R"
+        ]
+      },
+      "minItems": 45,
+      "maxItems": 45
+    },
+    "cursor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "enum": [
+              "front",
+              "left",
+              "right",
+              "threeLeft",
+              "threeRight",
+              "down",
+              "nearLeft",
+              "nearRight",
+              "farLeft",
+              "farRight",
+              "upLeft",
+              "upRight",
+              "up",
+              "validation",
+              "smile",
+              "open",
+              "pucker",
+              "brows",
+              "blink",
+              "frown"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "enum": [
+              "manual",
+              "finger"
+            ]
+          },
+          "points": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "forehead",
+                "hairline",
+                "temple.L",
+                "temple.R",
+                "innerBrow.L",
+                "arch.L",
+                "outerBrow.L",
+                "innerBrow.R",
+                "arch.R",
+                "outerBrow.R",
+                "innerEye.L",
+                "outerEye.L",
+                "lid.L",
+                "lowerLid.L",
+                "innerEye.R",
+                "outerEye.R",
+                "lid.R",
+                "lowerLid.R",
+                "root",
+                "bridge",
+                "tip",
+                "wing.L",
+                "wing.R",
+                "base",
+                "cheek.L",
+                "cheek.R",
+                "malar.L",
+                "malar.R",
+                "corner.L",
+                "corner.R",
+                "upperLip",
+                "lowerLip",
+                "bow.L",
+                "bow.R",
+                "jaw.L",
+                "jaw.R",
+                "chin",
+                "chin.L",
+                "chin.R",
+                "earTop.L",
+                "earTop.R",
+                "earBase.L",
+                "earBase.R",
+                "earEdge.L",
+                "earEdge.R"
+              ]
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "operator": {
+            "type": "string"
+          },
+          "previous": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "forehead",
+                "hairline",
+                "temple.L",
+                "temple.R",
+                "innerBrow.L",
+                "arch.L",
+                "outerBrow.L",
+                "innerBrow.R",
+                "arch.R",
+                "outerBrow.R",
+                "innerEye.L",
+                "outerEye.L",
+                "lid.L",
+                "lowerLid.L",
+                "innerEye.R",
+                "outerEye.R",
+                "lid.R",
+                "lowerLid.R",
+                "root",
+                "bridge",
+                "tip",
+                "wing.L",
+                "wing.R",
+                "base",
+                "cheek.L",
+                "cheek.R",
+                "malar.L",
+                "malar.R",
+                "corner.L",
+                "corner.R",
+                "upperLip",
+                "lowerLip",
+                "bow.L",
+                "bow.R",
+                "jaw.L",
+                "jaw.R",
+                "chin",
+                "chin.L",
+                "chin.R",
+                "earTop.L",
+                "earTop.R",
+                "earBase.L",
+                "earBase.R",
+                "earEdge.L",
+                "earEdge.R"
+              ]
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "slot",
+          "sha256",
+          "source",
+          "points",
+          "operator",
+          "previous",
+          "revision"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 10000
+    }
+  },
+  "required": [
+    "schema_version",
+    "ids",
+    "cursor",
+    "edits"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

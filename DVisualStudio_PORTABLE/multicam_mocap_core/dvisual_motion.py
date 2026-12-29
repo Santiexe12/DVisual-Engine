@@ -30,6 +30,8 @@ class App:
   self.status=tk.StringVar(value="Sin sesión"); ttk.Label(w,textvariable=self.status,padding=(16,0)).pack(anchor="w")
   bar=LOOK.commands(w)
   self.btn(bar,"Abrir sesión",self.open_session); self.btn(bar,"Carpeta de sesión",self.open_folder); self.btn(bar,"Diagnóstico",lambda:self.work("Diagnóstico",self.core.capabilities,self.show_result)); self.btn(bar,"Instalar modelos",self.models); self.btn(bar,"Animation",self.open_animation)
+  from workspace.face_map import launch
+  self.btn(bar,"Face Map",launch)
   self.tabs=ttk.Notebook(w); self.tabs.pack(fill="both",expand=True,padx=16,pady=8)
   self.capture=ttk.Frame(self.tabs,padding=12); self.process=ttk.Frame(self.tabs,padding=12); self.review=ttk.Frame(self.tabs,padding=12); self.export=ttk.Frame(self.tabs,padding=12)
   for tab,title in [(self.capture,"01  Capturar"),(self.process,"02  Procesar"),(self.review,"03  Revisar"),(self.export,"04  Exportar")]: self.tabs.add(tab,text=title)

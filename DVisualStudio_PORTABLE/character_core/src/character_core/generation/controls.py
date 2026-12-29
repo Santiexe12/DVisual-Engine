@@ -86,6 +86,20 @@ for _id, _es, _en, _def in _APPEARANCE:
     CONTROLS[_id] = _control(_id, "appearance", _es, _en, 0.0, 1.0, _def, {"material": _id},
                              "Color de material plano; no modifica la geometría.")
 
+# Face Map v1. Optional, neutral on existing recipes. Only use checked MPFB pairs.
+FACE_MAP_V1 = {"nose_depth": ("Profundidad nasal","Nose depth",{"pairs":["nose/nose-scale-depth"]})}
+for _side,_letter,_es_side,_en_side in (("left","l","izq.","left"),("right","r","der.","right")):
+    for _key,_es,_en,_path,_neg,_pos in (
+        ("eye_vertical","Altura ojo","Eye height","eyes/{}-eye-trans","down","up"),
+        ("eye_spacing","Separación ojo","Eye spacing","eyes/{}-eye-trans","in","out"),
+        ("ear_vertical","Altura oreja","Ear height","ears/{}-ear-trans","down","up")):
+        _stem=_path.format(_letter)
+        FACE_MAP_V1[_key+"_"+_side]=(f"{_es} {_es_side}",f"{_en} {_en_side}",
+            {"opposites":[_stem+"-"+_neg,_stem+"-"+_pos]})
+for _id,(_es,_en,_backend) in FACE_MAP_V1.items():
+    CONTROLS[_id]=_control(_id,"face",_es,_en,-1.,1.,0.,_backend,"Face Map v1 · MPFB2 hm08")
+    CONTROLS[_id]["catalog_version"]=1
+
 GROUPS = sorted({c["category"] for c in CONTROLS.values()})
 
 
@@ -116,6 +130,7 @@ def recipe(values: dict) -> dict:
     macro: dict = {"cupsize": 0.5, "firmness": 0.5, "race": {}}
     targets: list[list] = []
     for cid, control in CONTROLS.items():
+        if cid in FACE_MAP_V1 and cid not in values:continue
         value, backend = values[cid], control["backend"]
         if "macro" in backend:
             name = backend["macro"]

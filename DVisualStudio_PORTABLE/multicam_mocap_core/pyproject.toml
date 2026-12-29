@@ -26,7 +26,7 @@ mocap-core = "mocap_core.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-mocap_core = ["schemas/*.json", "tracking/*.json", "blender/*.py"]
+mocap_core = ["schemas/*.json", "tracking/*.json", "face_mapping/*.json", "blender/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
