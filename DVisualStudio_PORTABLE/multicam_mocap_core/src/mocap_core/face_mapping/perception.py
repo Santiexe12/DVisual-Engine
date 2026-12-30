@@ -74,6 +74,17 @@ class Coordinator:
                 packet.angles=(yaw,pitch)
         return packet
 
+def _camera_rgb(frame):
+    """Return an owned RGB8 image or skip an incomplete/unsupported camera read."""
+    import cv2
+    if not isinstance(frame,np.ndarray) or not frame.size or frame.dtype!=np.uint8:
+        return None
+    if frame.ndim==2 or (frame.ndim==3 and frame.shape[2]==1):
+        return cv2.cvtColor(frame,cv2.COLOR_GRAY2RGB)
+    if frame.ndim==3 and frame.shape[2] in (3,4):
+        return cv2.cvtColor(frame,cv2.COLOR_BGR2RGB if frame.shape[2]==3 else cv2.COLOR_BGRA2RGB)
+    return None
+
 class Camera:
     def __init__(self,index=0,low=True):
         self.queue=Queue(1)
@@ -82,20 +93,34 @@ class Camera:
         self.thread.start()
 
     def run(self,index,low):
+        import cv2
         from ..capture.backend import OpenCVCameraSource,default_backends
         source=OpenCVCameraSource("local",default_backends()[0],index,
             dict(width=640 if low else 1280,height=480 if low else 720,fps=24,fourcc="MJPG",lock_controls=False))
         try:
             source.open()
-            n=0
+            misses=0
+            n=last=-1
+            shape=None
             while not self.stop.is_set():
-                frame,_=source.read()
-                if frame is None:raise RuntimeError("CAMERA_LOST")
-                t=time.monotonic_ns()
+                try:
+                    frame,_=source.read()
+                    # Windows 3.11 monotonic_ns can repeat on buffered camera reads.
+                    t=time.perf_counter_ns()
+                    rgb=_camera_rgb(frame)
+                except cv2.error:
+                    rgb=None
+                n+=1
+                if rgb is None or t<=last or (shape is not None and rgb.shape!=shape):
+                    misses+=1
+                    if misses>=20:raise RuntimeError("CAMERA_LOST")
+                    self.stop.wait(.03)
+                    continue
+                misses=0
+                shape,last=rgb.shape,t
                 try:self.queue.get_nowait()
                 except Empty:pass
-                self.queue.put((np.ascontiguousarray(frame[:,:,::-1]),n,t))
-                n+=1
+                self.queue.put((rgb,n,t))
         except Exception as exc:
             try:self.queue.get_nowait()
             except Empty:pass

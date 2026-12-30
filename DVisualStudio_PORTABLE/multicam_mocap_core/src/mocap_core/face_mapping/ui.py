@@ -18,6 +18,7 @@ from .performance import Take
 from .perception import Camera,Coordinator
 from .export import export
 from .labels import label as caption
+from ..quick import models as auto
 
 def tr(es,en):
     return en if language()=="en" else es
@@ -178,6 +179,7 @@ class Window(W.QMainWindow):
             return item
         label(a,tr("Usa referencias autorizadas. Las fotos quedan en memoria salvo que elijas guardarlas.",
                    "Use authorized references. Photos stay in memory unless you save them."))
+        a.addWidget(pick(tr("Abrir carpeta de tomas","Open takes folder"),lambda:G.QDesktopServices.openUrl(C.QUrl.fromLocalFile(str(auto.outputs())))))
         self.manual=W.QCheckBox(tr("Importar sin detectores","Import without detectors"))
         a.addWidget(self.manual)
         self.camid=W.QSpinBox()
@@ -187,7 +189,7 @@ class Window(W.QMainWindow):
         self.original_flip=W.QCheckBox(tr("Fuente ya reflejada","Already mirrored source"))
         a.addWidget(self.original_flip)
         a.addLayout(row(W.QLabel(tr("Cámara","Camera")),self.camid,self.low))
-        a.addWidget(pick(tr("Elegir modelo facial registrado","Choose registered face model"),self.models))
+        a.addWidget(pick(tr("Preparar detectores","Set up detectors"),self.models))
         self.region=W.QComboBox()
         for r in REGIONS:self.region.addItem(caption(r),r)
         self.anchor=W.QComboBox()
@@ -333,7 +335,9 @@ class Window(W.QMainWindow):
                 if interrupted:
                     self.record.setText(tr("Grabar toma","Record take"))
                     self.safe(lambda:setattr(self,"take",interrupted.finish()))
-                self.status.setText(str(frame))
+                self.status.setText(tr("La cámara dejó de enviar imágenes válidas. Revisa la conexión y pulsa Cámara para reintentar.",
+                                       "The camera stopped sending usable images. Check the connection and press Camera to retry.")
+                                    if str(frame)=="CAMERA_LOST" else str(frame))
                 return
             rgb,self.next_index,t=frame
             self.infer=self.pool.submit(self.detector.infer,rgb,self.next_index,t,self.original_flip.isChecked())
@@ -348,6 +352,7 @@ class Window(W.QMainWindow):
         self.monitor.clear()
         self.original_flip.setEnabled(True)
         self.ptr.reset("LOST")
+        self.stable_since=None
         self.packet=self.shot=self.infer=None
         self.live.setText(tr("Cámara","Camera"))
         if self.recording:
@@ -370,20 +375,26 @@ class Window(W.QMainWindow):
         self.pool.shutdown(wait=False)
         event.accept()
 
+    def authorize(self):
+        missing=auto.missing(auto.PAIR)
+        if missing and not self.ask(auto.QUESTION):return None
+        return bool(missing)
+
     def models(self):
-        path=W.QFileDialog.getExistingDirectory(self,tr("Carpeta de model.json de Facial","Facial model.json folder"))
-        if path:
-            self.model=Path(path)
-            self.model_info=path
-            self.status.setText(self.model.name)
+        allowed=self.authorize()
+        if allowed is None:return
+        def ready(path):
+            self.model=path
+            self.status.setText(tr("Detectores listos. Ya puedes activar la cámara.","Ready to start the camera."))
+        self.job(lambda:auto.ensure(auto.PAIR,allowed,self.cancel.is_set),ready)
 
     def toggle_camera(self):
         if self.camera:
             if self.recording:self.toggle_record()
             else:self.stop_camera()
             return
-        if not self.model:self.models()
-        if not self.model:return
+        allowed=self.authorize()
+        if allowed is None:return
         def start(detector):
             self.detector=detector
             self.s.meta["model_id"]=detector.models
@@ -398,7 +409,7 @@ class Window(W.QMainWindow):
             self.latency.clear()
             self.frame_times.clear()
         self.initial_rss=resources.memory()[0]
-        self.job(lambda:Coordinator(self.model),start)
+        self.job(lambda:Coordinator(auto.ensure(auto.PAIR,allowed,self.cancel.is_set)),start)
 
     def update_packet(self,p):
         self.packet=p
@@ -447,7 +458,7 @@ class Window(W.QMainWindow):
                 if p.count==1 and slot==self.slot():self.evaluate(slot,p.rgb,p)
                 else:self.status.setText(tr("Repite con una cara visible","Retry with one visible face"))
         self.redraw()
-        self.latency.append((time.monotonic_ns()-p.t_ns)/1e6)
+        self.latency.append((time.perf_counter_ns()-p.t_ns)/1e6)
 
     def timer_shot(self):
         if self.camera and not self.recording:
@@ -571,13 +582,15 @@ class Window(W.QMainWindow):
         if not path:return
         k=self.slot()
         flipped=self.original_flip.isChecked()
-        use_model=self.model and not self.manual.isChecked()
+        use_model=not self.manual.isChecked()
+        allowed=self.authorize() if use_model else False
+        if allowed is None:return
         def read():
             rgb,o=views.decode(path)
             if flipped:rgb=np.ascontiguousarray(rgb[:,::-1])
             p=None
             if use_model:
-                detector=Coordinator(self.model)
+                detector=Coordinator(auto.ensure(auto.PAIR,allowed,self.cancel.is_set))
                 try:p=detector.infer(rgb,0,0)
                 finally:detector.close()
             return rgb,p,o
@@ -613,17 +626,14 @@ class Window(W.QMainWindow):
 
     def save(self):
         if self.task or self.recording:return
-        if not self.folder:
-            d=W.QFileDialog.getExistingDirectory(self,"Face Map")
-            if not d:return
-            self.folder=Path(d)/("FaceMap-"+self.s.meta["session_id"])
+        if not self.folder:self.folder=auto.outputs()/("FaceMap-"+self.s.meta["session_id"])
         photos=self.photos.isChecked()
         if not self.ask(tr("Se guardará geometría personal. Las revisiones anteriores conservan sus referencias. ¿Continuar?",
                            "This saves personal geometry. Older revisions retain their references. Continue?")):return
         self.job(lambda:project.save(self.s,self.folder,photos),lambda _:self.status.setText(str(self.folder)))
 
     def character(self,new):
-        d=W.QFileDialog.getExistingDirectory(self,"Character")
+        d=auto.outputs() if new else W.QFileDialog.getExistingDirectory(self,"Character")
         if not d:return
         def link():
             path=Path(d)
@@ -746,7 +756,7 @@ class Window(W.QMainWindow):
         if self.take is None:
             self.status.setText(tr("Graba una toma primero.","Record a take first."))
             return
-        folder=W.QFileDialog.getExistingDirectory(self,"Facial")
+        folder=auto.outputs()
         if folder:
             dest=Path(folder)/("Take-"+uuid.uuid4().hex[:10])
             self.job(lambda:self.take.save(dest),lambda p:self.status.setText(str(p.root)))
@@ -764,7 +774,7 @@ class Window(W.QMainWindow):
         if not self.ref or (self.use_take.isChecked() and not self.take):
             self.status.setText(tr("Revisa el personaje y la toma.","Check character and take."))
             return
-        folder=W.QFileDialog.getExistingDirectory(self,"GLB")
+        folder=auto.outputs()
         if not folder:return
         dest=Path(folder)/("Export-"+uuid.uuid4().hex[:10])
         take=self.take if self.use_take.isChecked() else None
@@ -792,7 +802,7 @@ class Window(W.QMainWindow):
         if not self.ref or not self.s.fit:return
         if not self.ask(tr("¿Crear una capa UV privada con las fotos? Puede contener sombras o pelo. Usa el material base debajo.",
                            "Create a private UV layer from photos? It may include shadows or hair. Keep the base material underneath.")):return
-        d=W.QFileDialog.getExistingDirectory(self,"UV")
+        d=auto.outputs()
         if not d:return
         from .texture import layer
         out=Path(d)/("UV-"+uuid.uuid4().hex[:10]+".png")

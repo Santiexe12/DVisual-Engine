@@ -33,11 +33,34 @@ def choose(root,home,callback):
     bg='#101a2b';w.configure(bg=bg)
     width=min(700,root.winfo_screenwidth()-28);height=min(310,root.winfo_screenheight()-32)
     w.geometry(f'{width}x{height}+{(root.winfo_screenwidth()-width)//2}+{(root.winfo_screenheight()-height)//2}')
+    qt=bool(getattr(tk,'_DV_QT',False))
+    selecting=False
     def select(mode):
+        nonlocal selecting
+        if selecting or not w.winfo_exists():return
+        selecting=True
         try:save_mode(home,mode)
         except OSError as exc:
-            messagebox.showerror('D’Visual',str(exc),parent=w);return
-        w.grab_release();w.destroy();callback(mode)
+            try:messagebox.showerror('D’Visual',str(exc),parent=w)
+            finally:selecting=False
+            return
+        # Hide before destruction; Qt must never keep the owner blocked by
+        # a native modal window. Delay the callback until the click/close
+        # event has returned, especially when it opens Settings or a guide.
+        if not qt:w.grab_release()
+        w.withdraw()
+        w.destroy()
+        root._mode_dialog=None
+        def complete():
+            if not root.winfo_exists():return
+            if qt and root.q.isVisible():
+                root.q.raise_()
+                root.q.activateWindow()
+            callback(mode)
+        if root.winfo_exists():root.after_idle(complete)
+    def select_key(event,mode):
+        select(mode)
+        return 'break'
     def line(label,size,fg):
         tk.Label(w,text=label,bg=bg,fg=fg,font=('Segoe UI',size,'bold')).pack(pady=4)
     line('D’VISUAL ENGINE',10,'#a6bdf6')
@@ -52,11 +75,13 @@ def choose(root,home,callback):
         b=tk.Button(cards,text=text,command=lambda k=key:select(k),font=('Segoe UI',12,'bold'),bg=color,fg='white',activebackground=hover,activeforeground='white',relief='flat',bd=0,highlightthickness=2,highlightbackground=bg,highlightcolor='white',cursor='hand2',width=1)
         b.pack(side='left',fill='both',expand=True,padx=6)
         if getattr(tk,'_DV_QT',False):b.q.setMinimumHeight(135)
-        b.bind('<Return>',lambda e,k=key:select(k));w.choices[key]=b
+        b.bind('<Return>',lambda e,k=key:select_key(e,k));w.choices[key]=b
     w.protocol('WM_DELETE_WINDOW',lambda:select(read_mode(home) or 'amateur'))
-    w.grab_set() if getattr(tk,'_DV_QT',False) else None
+    # Like the first-run guide, this is a transient, non-blocking Qt
+    # dialog. A mode is a presentation preference, not a required action.
+    # Retain the conventional grab for the native Tk implementation.
     w.deiconify();w.lift()
-    if not getattr(tk,'_DV_QT',False):w.grab_set()
+    if not qt:w.grab_set()
     w.choices[read_mode(home) or 'amateur'].focus_set()
 
 # Commands delegate to the editor, retaining its original checks and confirmations.

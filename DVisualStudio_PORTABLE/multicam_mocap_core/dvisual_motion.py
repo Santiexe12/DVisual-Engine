@@ -32,6 +32,7 @@ class App:
   self.btn(bar,"Abrir sesión",self.open_session); self.btn(bar,"Carpeta de sesión",self.open_folder); self.btn(bar,"Diagnóstico",lambda:self.work("Diagnóstico",self.core.capabilities,self.show_result)); self.btn(bar,"Instalar modelos",self.models); self.btn(bar,"Animation",self.open_animation)
   from workspace.face_map import launch
   self.btn(bar,"Face Map",launch)
+  if getattr(w,'quick',None):self.btn(bar,"Captura rápida",self.quick_mode)
   self.tabs=ttk.Notebook(w); self.tabs.pack(fill="both",expand=True,padx=16,pady=8)
   self.capture=ttk.Frame(self.tabs,padding=12); self.process=ttk.Frame(self.tabs,padding=12); self.review=ttk.Frame(self.tabs,padding=12); self.export=ttk.Frame(self.tabs,padding=12)
   for tab,title in [(self.capture,"01  Capturar"),(self.process,"02  Procesar"),(self.review,"03  Revisar"),(self.export,"04  Exportar")]: self.tabs.add(tab,text=title)
@@ -243,9 +244,14 @@ class App:
    self.w.withdraw()
   except Exception as exc:
    editor_root.destroy();back();messagebox.showerror("Animation",str(exc),parent=self.w)
+ def quick_mode(self):
+  if self.busy or self.job or self.animation_window is not None:
+   messagebox.showinfo('Motion','Finaliza el trabajo actual antes de cambiar de modo.');return
+  self.play=False;self.w.withdraw();self.w.quick.show();self.w.quick.raise_()
  def close(self):
   if self.animation_window is not None:self.animation_window.lift();return
   if self.job or self.busy:messagebox.showinfo("Trabajo activo","Detén o espera el trabajo antes de cerrar.");return
+  if getattr(self.w,'quick',None) and not self.w.quick.replace_ok():return
   self.review_view.close()
   self.w.destroy()
 def main():
@@ -263,8 +269,19 @@ def main():
   core=MocapCore(Path.home()/"DVisual"/"sessions")
  except Exception as e:
   messagebox.showerror("Instalación incompleta",str(e)+"\nEjecuta instalar_windows.bat primero.");w.destroy();return
- app=App(w,core)
  import os
- if os.environ.get("DV_NATIVE_PROJECT"):app.work("Abriendo sesión",lambda:core.inspect_session(os.environ["DV_NATIVE_PROJECT"]),app.set_session)
+ if getattr(tk,'_DV_QT',False) and not os.environ.get('DV_NATIVE_PROJECT'):
+  from mocap_core.quick.ui import Quick
+  w.withdraw()
+  def advanced():
+   if not hasattr(w,'editor'):w.editor=App(w,core)
+   w.deiconify();w.lift()
+  def finished():
+   if hasattr(w,'editor'):w.editor.review_view.close()
+   w.destroy()
+  w.quick=Quick(advanced,finished);w.quick.show()
+ else:
+  app=App(w,core)
+  if os.environ.get("DV_NATIVE_PROJECT"):app.work("Abriendo sesión",lambda:core.inspect_session(os.environ["DV_NATIVE_PROJECT"]),app.set_session)
  w.mainloop()
 if __name__=="__main__":main()

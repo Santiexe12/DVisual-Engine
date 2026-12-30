@@ -6,6 +6,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk,filedialog as fd,messagebox as mb,simpledialog as sd
 from .. import api,audio,detector,edits,media,rig
+from ...quick import models as auto
 from ..contracts import require
 from .session import Session,Jobs,FileVideo,AudioPlayer
 from .preview import nearest
@@ -35,7 +36,7 @@ class App:
         self.audio_status=tk.StringVar(value="Sin audio");self.video_status=tk.StringVar(value="Sin vídeo")
         self.quality=tk.StringVar(value="Sin detección");self.cover=tk.StringVar(value="Sin rig");self.view_status=tk.StringVar(value="Malla 3D o datos")
         self.project_label=tk.StringVar(value="Sin proyecto");self.time_label=tk.StringVar(value="0.00 / 0.00 s")
-        self.buttons=[];self.widgets=[];self.play_btn=None;self.model=tk.StringVar();self.device=tk.StringVar();self.devices={}
+        self.buttons=[];self.widgets=[];self.play_btn=None;self.model=tk.StringVar(value=str(auto.face_dir()) if auto.ready("face") else "");self.device=tk.StringVar();self.devices={}
         self.profile=tk.StringVar(value="low_cpu");self.neutral=tk.StringVar(value="2");self.seconds=tk.StringVar(value="8")
         self.landmarks=tk.BooleanVar(value=False);self.mirror=tk.BooleanVar(value=False);self.source_mirrored=tk.BooleanVar(value=False)
         self.clip=tk.StringVar();self.original=tk.BooleanVar(value=False);self.channel=tk.StringVar(value="jawOpen")
@@ -89,6 +90,10 @@ class App:
         split.add(left_outer,weight=0);split.add(center,weight=1);split.add(right_outer,weight=0);LOOK.panels(split)
         from workspace.face_map import launch
         self.btn(left,"Face Map",launch,project=False).pack(fill="x",pady=3)
+        def open_dir():
+            from qtui.binding import G,C
+            G.QDesktopServices.openUrl(C.QUrl.fromLocalFile(str(auto.outputs())))
+        if getattr(tk,"_DV_QT",False):self.btn(left,"Carpeta de tomas",open_dir,project=False).pack(fill="x")
         self.section(left,"Origen y captura")
         self.monitor=tk.Canvas(left,width=240,height=156,bg=BG,highlightthickness=0);self.monitor.pack(fill="x")
         self.label(left,var=self.video_status,wraplength=245).pack(anchor="w")
@@ -97,6 +102,7 @@ class App:
         self.device_combo=self.combo(left,self.device,[])
         self.edit(left,"Grabación (s)",self.seconds);self.btn(left,"Grabar cámara",self.capture).pack(fill="x",pady=2)
         self.section(left,"Tracking local")
+        self.btn(left,"Preparar detector",self.prepare_model,project=False).pack(fill="x")
         f=self.row(left);self.btn(f,"Modelo local",self.choose_model,project=False,side="left");self.btn(f,"Registrar",self.register_model,project=False,side="left")
         self.label(left,var=self.model,wraplength=245).pack(anchor="w")
         self.combo(left,self.profile,tuple(detector.PROFILES))
@@ -166,7 +172,8 @@ class App:
         self.jobs.start(task);self.update_enabled()
     def open(self,create):
         require(not self.jobs.busy,"Trabajo en curso")
-        p=fd.askdirectory(parent=self.root,title="Carpeta vacía" if create else "Carpeta con project.json")
+        import uuid
+        p=auto.outputs()/("Facial-"+uuid.uuid4().hex[:10]) if create else fd.askdirectory(parent=self.root,title="Abrir proyecto Facial")
         if p:self.run("Abrir proyecto",lambda j:self.session.open(p,create))
     def refresh(self,s):
         self.snap=s;self.project_label.set(f"{self.session.project.root.name} · {s.cursor+1}/{s.history}")
@@ -262,9 +269,13 @@ class App:
         if self.t>=self.snap.duration:self.seek(0)
         self.playing=True;self.clock=time.monotonic()-self.t;self.audio_status.set(self.player.start(self.snap.audio_path,self.t));self.play_btn.configure(text="Pausa")
     def undo(self,delta):self.run("Historial",lambda j:self.session.project.move(delta))
+    def prepare_model(self):
+        missing=not auto.ready('face')
+        if missing and not mb.askyesno("MediaPipe",auto.QUESTION,parent=self.root):return
+        self.run("Preparando detector",lambda j:auto.ensure(('face',),missing,j.cancelled),False,lambda d:self.model.set(str(d)))
     def choose_model(self):
         p=fd.askdirectory(parent=self.root,title="Directorio del modelo registrado")
-        if p:detector.verify_model(p);self.model.set(p)
+        if p:self.model.set(auto.remember(p))
     def register_model(self):
         p=fd.askopenfilename(parent=self.root,filetypes=[("MediaPipe task","*.task")])
         if not p:return
@@ -274,7 +285,7 @@ class App:
         if not provenance or not license_note:return
         digest=sd.askstring("Modelo","SHA-256 esperado (opcional):",parent=self.root)
         if digest is None:return
-        self.run("Registrar modelo",lambda j:detector.install_model(p,d,provenance=provenance,license_note=license_note,expected_sha256=digest or None),False,lambda _:self.model.set(d))
+        self.run("Registrar modelo",lambda j:detector.install_model(p,d,provenance=provenance,license_note=license_note,expected_sha256=digest or None),False,lambda _:self.model.set(auto.remember(d)))
     def enumerate(self):
         from ...capture.devices import list_devices
         def done(ds):
@@ -291,9 +302,14 @@ class App:
         device=self.devices.get(self.device.get());require(device,"Seleccione cámara enumerada");sec=float(self.seconds.get());model=self.model.get() or None;mirror=self.source_mirrored.get()
         self.run("Grabar cámara",lambda j:media.capture(self.session.project,device,sec,job=j,model_dir=model,source_mirrored=mirror))
     def track(self):
-        model=self.model.get();require(model,"Seleccione directorio de modelo registrado")
+        missing=not auto.ready('face')
+        if missing and not mb.askyesno('MediaPipe',auto.QUESTION,parent=self.root):return
         opts={"profile":self.profile.get(),"neutral_s":float(self.neutral.get()),"store_landmarks":self.landmarks.get(),"source_mirrored":self.source_mirrored.get()}
-        self.run("Tracking",lambda j:api.track(self.session.project,model,job=j,**opts))
+        def track_auto(j):
+            model=auto.ensure(('face',),missing,j.cancelled)
+            api.track(self.session.project,model,job=j,**opts)
+            return model
+        self.run("Tracking",track_auto,done=lambda model:self.model.set(str(model)))
     def neutral_track(self):
         if self.snap.raw is not None and not mb.askyesno("Pista manual","¿Reemplazar pista en una nueva revisión?",parent=self.root):return
         d=sd.askfloat("Pista manual","Duración (s)",initialvalue=max(1,self.snap.duration),minvalue=.1,maxvalue=3600,parent=self.root)
