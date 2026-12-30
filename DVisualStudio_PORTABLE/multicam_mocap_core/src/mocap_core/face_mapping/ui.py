@@ -573,7 +573,7 @@ class Window(PaintPanel,W.QMainWindow):
         p=self.packet
         target=views.SLOTS[k]
         self.update_paint()
-        role_name={"neutral":tr("Rostro relajado","Relaxed face"),"expression":tr("Expresión","Expression"),
+        role_name={"neutral":tr("Foto neutra","Neutral photo"),"expression":tr("Expresión","Expression"),
                    "holdout":tr("Comprobación","Validation")}[views.role(k)]
         angles=f"   ·   yaw {target[0]}°   pitch {target[1]}°" if self.pro.isChecked() else ""
         self.hint.setText(f"{len(self.s.views)}/{self.s.meta['profile']}   ·   {caption(k)}   /   {role_name}"+angles)
@@ -617,8 +617,17 @@ class Window(PaintPanel,W.QMainWindow):
             self.basis=None
 
     def arm(self):
-        if self.recording or not self.camera or self.slot()!="front" or "front" not in self.s.views:
-            self.status.setText(tr("Acepta la frontal y activa la cámara.","Accept the front view and start the camera."))
+        if self.slot()!="front":
+            self.status.setText(tr("Selecciona Frontal para usar el puntero de puntos.",
+                                   "Select Front to use the landmark pointer."))
+            return
+        if "front" not in self.s.views:
+            self.status.setText(tr("Toma o importa una foto de frente primero.",
+                                   "Capture or import a front photo first."))
+            return
+        if self.recording or not self.camera:
+            self.status.setText(tr("Activa la cámara fuera de una grabación.",
+                                   "Start the camera outside a recording."))
             return
         if not {"tip","cheek.L","cheek.R"}<=self.s.points("front").keys():
             self.status.setText(tr("Marca primero tip y cheek.L/R.","Mark tip and cheek.L/R first."))
@@ -682,6 +691,21 @@ class Window(PaintPanel,W.QMainWindow):
             return rgb,p,o
         self.job(read,lambda result:self.evaluate(k,*result))
 
+    def confirm_neutral_photo(self,rgb):
+        dialog=W.QMessageBox(self)
+        dialog.setWindowTitle("Face Map")
+        dialog.setText(tr("El detector marcó una posible expresión. Si tienes el rostro relajado, puedes usar esta foto.",
+                          "The detector flagged a possible expression. If your face is relaxed, you can use this photo."))
+        height,width=rgb.shape[:2]
+        image=G.QImage(rgb.data,width,height,rgb.strides[0],G.QImage.Format_RGB888)
+        dialog.setIconPixmap(G.QPixmap.fromImage(image).scaled(280,220,C.Qt.KeepAspectRatio,C.Qt.SmoothTransformation))
+        use=dialog.addButton(tr("Usar esta foto","Use this photo"),W.QMessageBox.AcceptRole)
+        retry=dialog.addButton(tr("Repetir","Retake"),W.QMessageBox.RejectRole)
+        dialog.setDefaultButton(retry)
+        dialog.setEscapeButton(retry)
+        dialog.exec()
+        return dialog.clickedButton()==use
+
     def evaluate(self,k,rgb,p=None,o=1):
         pose=None
         if not p or not p.count or p.quat is None:
@@ -689,9 +713,15 @@ class Window(PaintPanel,W.QMainWindow):
                                "No automatic pose. Confirm the requested angle and no hands? Mark the points manually.")):return
             pose=views.SLOTS[k]
         v=views.assess(self.s,k,rgb,p,pose,o,self.low.isChecked())
-        if v["issues"]:
-            self.status.setText(tr("Repite la foto","Retake photo")+" · "+", ".join(map(caption,v["issues"])))
+        blocking=[issue for issue in v["issues"] if issue!="neutral"]
+        if blocking:
+            self.status.setText(tr("Repite la foto","Retake photo")+" · "+", ".join(map(caption,blocking)))
             return
+        if v["issues"]==["neutral"]:
+            self.status.setText(tr("Revisa la última foto.","Review the last photo."))
+            if not self.confirm_neutral_photo(rgb):
+                return
+            v=dict(v,issues=[],accepted=True)
         views.accept(self.s,v,rgb)
         self.status.setText(tr("Vista aceptada","View accepted")+" · "+caption(k))
         self.refresh(k)
