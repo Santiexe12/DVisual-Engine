@@ -109,8 +109,17 @@ def load(root):
             s.frames[k]=rgb
     a=read_json(file("anchors.json"))
     require(a["schema_version"]==1 and a["ids"]==list(ANCHORS) and 0<=a["cursor"]<=len(a["edits"])<=10000,"Invalid history")
+    from .paint import validate,MAX_STROKES
+    counts={}
     for e in a["edits"]:
         require(e["slot"] in s.views and e["source"] in ("finger","manual"),"Invalid edit")
+        if "paint" in e:
+            view=s.views[e["slot"]]
+            if e["sha256"]==view["sha256"]:
+                validate(e,view)
+                key=e["slot"]
+                counts[key]=counts.get(key,0)+1
+                require(counts[key]<=MAX_STROKES,"Too many strokes")
         for k,p in e["points"].items():
             require(k in ANCHORS and (p is None or (np.shape(p)==(2,) and np.isfinite(p).all())),"Invalid point")
     s.cursor,s.edits,s.meta=a["cursor"],a["edits"],meta

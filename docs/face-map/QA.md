@@ -46,3 +46,23 @@ Para la comprobación Godot usa una carpeta de proyecto de prueba con project.go
 - La monitorización muestra una nube de puntos deformada y trazos de dedos. La calibración usa una toma temporal y su percentil 98. Los seis retratos expresivos se conservan separados, sin inicialización automática de rangos. Faltan el ajuste fino individual de pinza y torsión, la revisión exhaustiva de ejes y los registros de movimiento físico. Los morphs compuestos no dan control ocular independiente. No se exporta audio aquí. Límite actual de 36.000 muestras. El spool acota la captura, pero la finalización y exportación aún materializan matrices en memoria.
 - La UI muestra RSS y pico del proceso en plataformas compatibles y estima latencia hasta dibujar. Faltan presupuesto agregado con procesos hijos, pruebas físicas de 4 GB, validación de Windows, instaladores y recuperación tras fallos externos. No se ha certificado ninguna cifra de rendimiento. Los modelos de Google requieren verificar individualmente licencias y huellas antes de distribuirlos.
 - **English**. The tests use synthetic observations with real MPFB2/Blender generation and Godot editor import. Camera inference, human accuracy, occlusion, handedness, real pinch and gaze, physical performance on 4 GB, Windows and installers remain unverified. The live view is a deformed point cloud with hand lines. Expression photos are separate from timed calibration. UV output requires review. Some targets are compound. The direct exporter uses the in-memory take. No biometric recognition or automatic upload is involved.
+
+
+## Regional brush
+
+The reference stores one edit per accepted stroke in the existing revision history.
+Each optional paint record identifies the region, radius and up to 160 unmirrored pixel coordinates.
+The limit is 128 accepted strokes per view. When a reference is replaced the old strokes
+are filtered by its image digest. No brush data is sent to an external service.
+
+- `tests/face_paint_checks.py` exercises local edits, mirrored-side isolation, undo/redo,
+  geometry-only reload, transformed synthetic hand input, interruption and wrong-zone rejection.
+  Pass an isolated neutral Character project path for the optional integration test.
+  This test creates a real revision in that project.
+- `tests/face_paint_ui.py` drives Qt pointer events in mirror mode, plus review, mode changes,
+  switching views and access to the individual point editor.
+- Linux checks used Qt 6.8.3 offscreen, OpenCV 4.14, Blender 4.3.2 and verified MPFB2 2.0.18.
+  The synthetic reference changed mouth_width by 0.02912 and the generated character
+  advanced from revision 1 to 2. A separate Qt walkthrough checked creation plus automatic
+  fitting and reopening saved geometry from Motion. The real desktop camera, device-specific
+  lag, lighting, Windows and 4 GB memory behavior remain unverified.

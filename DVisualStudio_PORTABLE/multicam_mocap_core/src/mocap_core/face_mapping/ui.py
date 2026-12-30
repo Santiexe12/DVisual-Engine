@@ -12,7 +12,8 @@ from workspace.amateur import read_mode
 from character_core.api import CharacterCore
 from ..facial.contracts import require
 from ..animation.data import load_npz,save_npz
-from . import project,fit,views,resources
+from . import project,fit,views,resources,paint
+from .paint_ui import PaintPanel,overlay
 from .gestures import Session,REGIONS,Pointer,automatic,mirror,REGION
 from .performance import Take
 from .perception import Camera,Coordinator
@@ -39,6 +40,8 @@ def row(*buttons):
 
 class Preview(W.QLabel):
     clicked=C.Signal(float,float)
+    drag=C.Signal(str,float,float)
+    paint_mode=False
     def __init__(self):
         super().__init__()
         self.setAlignment(C.Qt.AlignCenter)
@@ -48,14 +51,26 @@ class Preview(W.QLabel):
         self.setWordWrap(True)
         self.rect_image=None
 
-    def mousePressEvent(self,event):
+    def position_event(self,event,kind):
         if self.rect_image:
             x,y,w,h=self.rect_image
             u=(event.position().x()-x)/w
             v=(event.position().y()-y)/h
-            if 0<=u<1 and 0<=v<1:self.clicked.emit(u,v)
+            if 0<=u<1 and 0<=v<1:
+                if self.paint_mode:self.drag.emit(kind,u,v)
+                elif kind=="start":self.clicked.emit(u,v)
+            elif self.paint_mode:self.drag.emit("cancel",0.,0.)
 
-    def display(self,rgb,points,selected,confirmed,tips=(),flip=False,pending=None):
+    def mousePressEvent(self,event):
+        if event.button()==C.Qt.LeftButton:self.position_event(event,"start")
+
+    def mouseMoveEvent(self,event):
+        if self.paint_mode and event.buttons() & C.Qt.LeftButton:self.position_event(event,"move")
+
+    def mouseReleaseEvent(self,event):
+        if self.paint_mode and event.button()==C.Qt.LeftButton:self.position_event(event,"end")
+
+    def display(self,rgb,points,selected,confirmed,tips=(),flip=False,pending=None,layer=None):
         rgb=np.ascontiguousarray(rgb[:,::-1] if flip else rgb)
         h,w=rgb.shape[:2]
         image=G.QImage(rgb.data,w,h,3*w,G.QImage.Format_RGB888)
@@ -65,6 +80,10 @@ class Preview(W.QLabel):
         def at(p):
             x,y=mirror(p,w,flip)
             return C.QPointF(x*pix.width()/w,y*pix.height()/h)
+        if layer is not None:
+            overlay(painter,at,pix.width()/w,layer)
+            points={k:v for k,v in points.items() if k in REGIONS.get(layer[1],{}) and k not in layer[4]}
+            selected=None
         for k,pt in points.items():
             center=at(pt)
             painter.setPen(G.QPen(G.QColor("#101820"),2))
@@ -84,7 +103,7 @@ class Preview(W.QLabel):
         self.rect_image=((self.width()-pix.width())/2,(self.height()-pix.height())/2,pix.width(),pix.height())
         self.setPixmap(pix)
 
-class Window(W.QMainWindow):
+class Window(PaintPanel,W.QMainWindow):
     def __init__(self,ref=None):
         super().__init__()
         self.setWindowTitle("D’Visual Engine  /  Face Map")
@@ -150,7 +169,7 @@ class Window(W.QMainWindow):
         self.hint.setWordWrap(True)
         middle.addWidget(self.hint)
         self.preview=Preview()
-        self.preview.clicked.connect(self.mark)
+        self.preview.clicked.connect(lambda u,v:self.mark(u,v) if self.precision.isChecked() else None)
         self.preview.setFocusPolicy(C.Qt.StrongFocus)
         middle.addWidget(self.preview,1)
         self.info=W.QLabel()
@@ -179,6 +198,20 @@ class Window(W.QMainWindow):
             return item
         label(a,tr("Usa referencias autorizadas. Las fotos quedan en memoria salvo que elijas guardarlas.",
                    "Use authorized references. Photos stay in memory unless you save them."))
+        self.build_paint(a)
+        a.addLayout(row(pick(tr("Deshacer","Undo"),lambda:self.undo(-1)),pick(tr("Rehacer","Redo"),lambda:self.undo(1))))
+        self.auto=W.QCheckBox(tr("Captura automática estable","Auto capture when stable"))
+        a.addWidget(self.auto)
+        self.precision=W.QCheckBox(tr("Editar puntos y ajustes","Point editor and settings"))
+        a.addWidget(self.precision)
+        self.details=W.QWidget()
+        a.addWidget(self.details)
+        a.addStretch()
+        a=W.QVBoxLayout(self.details)
+        a.setContentsMargins(0,0,0,0)
+        self.details.hide()
+        self.precision.toggled.connect(self.details.setVisible)
+        self.precision.toggled.connect(lambda:self.choose_region(None))
         a.addWidget(pick(tr("Abrir carpeta de tomas","Open takes folder"),lambda:G.QDesktopServices.openUrl(C.QUrl.fromLocalFile(str(auto.outputs())))))
         self.manual=W.QCheckBox(tr("Importar sin detectores","Import without detectors"))
         a.addWidget(self.manual)
@@ -189,7 +222,6 @@ class Window(W.QMainWindow):
         self.original_flip=W.QCheckBox(tr("Fuente ya reflejada","Already mirrored source"))
         a.addWidget(self.original_flip)
         a.addLayout(row(W.QLabel(tr("Cámara","Camera")),self.camid,self.low))
-        a.addWidget(pick(tr("Preparar detectores","Set up detectors"),self.models))
         self.region=W.QComboBox()
         for r in REGIONS:self.region.addItem(caption(r),r)
         self.anchor=W.QComboBox()
@@ -198,8 +230,6 @@ class Window(W.QMainWindow):
         a.addLayout(row(self.region,self.anchor))
         label(a,tr("Haz clic en la foto para corregir un punto. Para señalar, selecciona la frontal y activa el puntero. No toques los ojos.",
                    "Click the photo to correct a point. To point, select the front view and arm. Keep clear of your eyes."))
-        self.auto=W.QCheckBox(tr("Captura automática estable","Auto capture when stable"))
-        a.addWidget(self.auto)
         self.action=W.QComboBox()
         self.action.addItems([tr("Un índice","One index"),tr("Dos índices","Two indices"),tr("Contorno","Trace")])
         a.addWidget(self.action)
@@ -208,19 +238,26 @@ class Window(W.QMainWindow):
         self.confirm=pick(tr("Confirmar punto","Confirm point"),self.commit)
         self.confirm.setProperty("primary",True)
         a.addLayout(row(self.confirm,pick(tr("Cancelar","Cancel"),lambda:self.ptr.reset())))
-        a.addLayout(row(pick(tr("Deshacer","Undo"),lambda:self.undo(-1)),pick(tr("Rehacer","Redo"),lambda:self.undo(1))))
         a.addWidget(pick(tr("Excluir punto oculto","Exclude hidden point"),self.exclude))
         self.cover=label(a,"")
         a.addStretch()
         b=tab(tr("Personaje","Character"))
+        label(b,tr("MakeHuman usa los puntos corregidos al ajustar las vistas neutras.","MakeHuman uses corrected points when fitting neutral views."))
         self.actor=label(b,str(Path(ref).name) if ref else tr("Selecciona un proyecto de Character en reposo.","Select a neutral Character project."))
-        b.addLayout(row(pick(tr("Crear","Create"),lambda:self.character(True)),pick(tr("Abrir","Open"),lambda:self.character(False))))
+        create=pick(tr("Crear en reposo","Create neutral"),lambda:self.character(True))
+        create.setVisible(self.pro.isChecked())
+        self.pro.toggled.connect(create.setVisible)
+        b.addLayout(row(create,pick(tr("Abrir personaje","Open character"),lambda:self.character(False))))
         self.partial=W.QCheckBox(tr("Permitir cobertura parcial","Allow partial coverage"))
         b.addWidget(self.partial)
-        solve=pick(tr("Ajustar mi rostro","Fit my face"),self.solve)
-        solve.setProperty("primary",True)
-        b.addWidget(solve)
+        self.solve_button=pick("",self.solve)
+        self.solve_button.setProperty("primary",True)
+        self.update_character_action()
+        b.addWidget(self.solve_button)
         self.metric_label=label(b,"")
+        self.show_regions=W.QCheckBox(tr("Ver zonas corregidas en 3D","Show corrected regions in 3D"))
+        self.show_regions.toggled.connect(self.compare)
+        b.addWidget(self.show_regions)
         self.param=W.QComboBox()
         self.param.currentTextChanged.connect(self.show_value)
         self.value=W.QDoubleSpinBox()
@@ -229,13 +266,20 @@ class Window(W.QMainWindow):
         self.value.setSingleStep(.025)
         self.value.valueChanged.connect(self.edit_value)
         b.addLayout(row(self.param,self.value))
+        for advanced in (self.param,self.value,self.partial):
+            advanced.setVisible(self.pro.isChecked())
+            self.pro.toggled.connect(advanced.setVisible)
+        self.pro.toggled.connect(lambda enabled:self.partial.setChecked(enabled and self.partial.isChecked()))
         self.yaw=W.QSlider(C.Qt.Horizontal)
         self.yaw.setRange(-90,90)
         self.yaw.sliderReleased.connect(self.compare)
         b.addWidget(self.yaw)
-        b.addWidget(pick(tr("Comparar malla 3D","Compare 3D mesh"),self.compare))
-        b.addWidget(pick(tr("Aplicar en nueva revisión","Apply in new revision"),self.apply))
-        b.addWidget(pick(tr("Capa UV privada · 20 fotos","Private UV layer · 20 photos"),self.texture))
+        # Fit and rotation already refresh the comparison.
+
+        self.apply_button=pick(tr("Aplicar en nueva revisión","Apply in new revision"),self.apply)
+        b.addWidget(self.apply_button)
+        self.uv_button=pick(tr("Capa UV privada · 20 fotos","Private UV layer · 20 photos"),self.texture)
+        b.addWidget(self.uv_button)
         b.addStretch()
         d=tab(tr("Movimiento","Motion"))
         label(d,tr("Con cámara activa, mantén rostro neutro y manos abiertas 2 s. Después sonríe, parpadea, mueve la cabeza y haz puño y pinza.",
@@ -262,18 +306,26 @@ class Window(W.QMainWindow):
         self.status.setWordWrap(True)
         self.status.setMinimumWidth(200)
         self.status.setSizePolicy(W.QSizePolicy.Ignored,W.QSizePolicy.Preferred)
-        layout.addLayout(row(self.status,self.progress,pick(tr("Cancelar trabajo","Cancel job"),self.cancel.set)))
+        self.cancel_job=pick(tr("Cancelar trabajo","Cancel job"),self.cancel.set)
+        self.cancel_job.hide()
+        layout.addLayout(row(self.status,self.progress,self.cancel_job))
         self.pro.toggled.connect(self.redraw)
         self.pro.toggled.connect(lambda:self.show_fit())
+        self.tabs.currentChanged.connect(self.change_tab)
         self.set_anchors()
         self.refresh()
         self.preview.installEventFilter(self)
+        self.preview.setMouseTracking(False)
         self.timer=C.QTimer(self)
         self.timer.timeout.connect(self.poll)
         self.timer.start(33)
         self.shortcuts=[]
-        for code,fn in (("Ctrl+Z",lambda:self.undo(-1)),("Ctrl+Y",lambda:self.undo(1)),("Escape",lambda:self.ptr.reset()),("Ctrl+Return",self.commit)):
+        for code,fn in (("Ctrl+Z",lambda:self.undo(-1)),("Ctrl+Y",lambda:self.undo(1)),("Escape",lambda:self.choose_region(None)),("Ctrl+Return",lambda:self.apply_paint() if self.brush.pending else self.commit())):
             self.shortcuts.append(G.QShortcut(G.QKeySequence(code),self,activated=fn))
+
+    def change_tab(self,index):
+        self.choose_region(None)
+        if index==1:self.compare()
 
     def safe(self,fn):
         try:return fn()
@@ -296,6 +348,7 @@ class Window(W.QMainWindow):
         self.fraction=None
         self.progress.setRange(0,0)
         self.progress.show()
+        self.cancel_job.show()
         self.task=self.pool.submit(fn),done
 
     def poll(self):
@@ -307,6 +360,7 @@ class Window(W.QMainWindow):
             if future.done():
                 self.task=None
                 self.progress.hide()
+                self.cancel_job.hide()
                 self.pane.setEnabled(True)
                 self.profile.setEnabled(True)
                 self.pro.setEnabled(True)
@@ -343,6 +397,8 @@ class Window(W.QMainWindow):
             self.infer=self.pool.submit(self.detector.infer,rgb,self.next_index,t,self.original_flip.isChecked())
 
     def stop_camera(self):
+        self.brush.reset()
+        self.paint_state=None
         if self.camera:
             self.camera.close()
             self.camera=None
@@ -413,6 +469,9 @@ class Window(W.QMainWindow):
 
     def update_packet(self,p):
         self.packet=p
+        if self.active_region and self.paint_enabled():
+            live_pts=automatic(p.face) if p.face is not None else {}
+            self.paint_state=self.brush.feed(self.s,self.slot(),self.active_region,p,live_pts)
         if self.avatar is not None and self.tabs.currentIndex()==2:
             img=self.avatar.draw(p)
             self.monitor.setPixmap(G.QPixmap.fromImage(G.QImage(img.data,285,230,855,G.QImage.Format_RGB888)))
@@ -462,6 +521,7 @@ class Window(W.QMainWindow):
 
     def timer_shot(self):
         if self.camera and not self.recording:
+            self.choose_region(None)
             self.ptr.reset()
             self.shot=(time.monotonic()+2,self.slot())
             self.status.setText(tr("Retira las manos · 2 s","Hands away · 2 s"))
@@ -471,11 +531,20 @@ class Window(W.QMainWindow):
         return views.slots(self.s)[max(0,self.list.currentRow())]
 
     def select(self,*_):
+        if self.sender() is self.list:
+            self.active_region=None
+            self.brush.reset()
+            self.paint_state=None
+            self.dragging=False
         self.ptr.reset()
         self.stable_since=None
         self.redraw()
 
     def refresh(self,slot=None):
+        self.active_region=None
+        self.brush.reset()
+        self.dragging=False
+        self.paint_state=None
         slot=slot or self.slot()
         self.list.blockSignals(True)
         self.list.clear()
@@ -503,13 +572,19 @@ class Window(W.QMainWindow):
         k=self.slot()
         p=self.packet
         target=views.SLOTS[k]
-        self.hint.setText(f"{len(self.s.views)}/{self.s.meta['profile']}   ·   {caption(k)}   /   {caption(views.role(k))}   ·   yaw {target[0]}°   pitch {target[1]}°")
+        self.update_paint()
+        role_name={"neutral":tr("Rostro relajado","Relaxed face"),"expression":tr("Expresión","Expression"),
+                   "holdout":tr("Comprobación","Validation")}[views.role(k)]
+        angles=f"   ·   yaw {target[0]}°   pitch {target[1]}°" if self.pro.isChecked() else ""
+        self.hint.setText(f"{len(self.s.views)}/{self.s.meta['profile']}   ·   {caption(k)}   /   {role_name}"+angles)
         self.confirm.setEnabled(self.ptr.state=="REVIEW" and p is not None and not p.hands and p.count==1)
         if p:
             pts=automatic(p.face) if p.face is not None else {}
             preview=self.ptr.project(pts) if self.ptr.pending and pts else {}
-            self.preview.display(p.rgb,pts,self.anchor.currentData(),set(),list(p.tips()),self.flip.isChecked(),preview)
-            text=f"{caption(self.ptr.state)}   ·   {p.angles[0]:.0f}° / {p.angles[1]:.0f}°"
+            self.preview.display(p.rgb,pts,self.anchor.currentData(),set(),list(p.tips()),self.flip.isChecked(),preview,self.paint_layer(pts))
+            text=(f"{caption(self.ptr.state)}   ·   {p.angles[0]:.0f}° / {p.angles[1]:.0f}°"
+                  if self.precision.isChecked() or self.pro.isChecked() else
+                  (tr("Un rostro visible","One face visible") if p.count==1 else tr("Centra un solo rostro","Center one face")))
             if self.pro.isChecked() and len(self.latency)>1:
                 fps=(len(self.frame_times)-1)*1e9/(self.frame_times[-1]-self.frame_times[0])
                 text+=f"   ·   {fps:.1f} fps   p95 {np.percentile(self.latency,95):.0f} ms"
@@ -518,17 +593,28 @@ class Window(W.QMainWindow):
             if self.recording and self.recording.rows:
                 text+="   "+" ".join("LR"[i] for i,q in enumerate(self.recording.rows[-1][5]) if q>0)
             self.info.setText(text)
-        elif k in self.s.frames:
+        elif k in self.s.views:
             pts=self.s.points(k)
             manual={key for key in pts if self.s.views[k]["automatic"].get(key)!=pts[key]}
-            self.preview.display(self.s.frames[k],pts,self.anchor.currentData(),manual,flip=self.flip.isChecked())
-            self.info.setText(tr("○ Automático   □ Corregido   ◉ Selección","○ Automatic   □ Edited   ◉ Selected"))
+            rgb=self.s.frames.get(k)
+            if rgb is None:
+                v=self.s.views[k]
+                rgb=np.full((v["height"],v["width"],3),[19,31,46],np.uint8)
+            layer=self.paint_layer()
+            self.preview.display(rgb,pts,self.anchor.currentData(),manual,flip=self.flip.isChecked(),layer=layer)
+            if k not in self.s.frames:self.info.setText(tr("Solo geometría guardada. Activa la cámara para ver tu cara.","Geometry only. Start the camera to see your face."))
+            elif layer:self.info.setText(tr("Los colores son guías. Solo se guardan los cambios que apliques.","Colors are guides. Only applied edits are saved."))
+            else:self.info.setText(tr("○ Automático   □ Corregido   ◉ Selección","○ Automatic   □ Edited   ◉ Selected"))
         else:
             self.preview.rect_image=None
             self.preview.setText(tr("Importa una foto o activa la cámara.","Import a photo or start the camera."))
             self.info.setText(tr("Sin imagen guardada","No saved image") if k in self.s.views else "")
         self.cover.setText("   ".join(f"{caption(r)} {x}/{n}" for r,(x,n) in self.s.coverage(k).items()) if k in self.s.views else "")
-        if not self.s.fit:self.metric_label.clear()
+        self.fit_controls()
+        if not self.s.fit:
+            self.metric_label.clear()
+            self.value.setEnabled(False)
+            self.basis=None
 
     def arm(self):
         if self.recording or not self.camera or self.slot()!="front" or "front" not in self.s.views:
@@ -547,7 +633,7 @@ class Window(W.QMainWindow):
             self.redraw()
 
     def eventFilter(self,obj,event):
-        if obj is self.preview and event.type()==C.QEvent.KeyPress and not self.camera and not self.task:
+        if obj is self.preview and event.type()==C.QEvent.KeyPress and self.precision.isChecked() and not self.camera and not self.task:
             dxdy={C.Qt.Key_Left:(-1,0),C.Qt.Key_Right:(1,0),C.Qt.Key_Up:(0,-1),C.Qt.Key_Down:(0,1)}
             key=self.anchor.currentData()
             k=self.slot()
@@ -560,9 +646,9 @@ class Window(W.QMainWindow):
         return super().eventFilter(obj,event)
 
     def mark(self,u,v):
-        if self.camera or self.task or self.slot() not in self.s.frames or not self.anchor.currentData():return
+        if self.camera or self.task or self.slot() not in self.s.views or not self.anchor.currentData():return
         k=self.slot()
-        h,w=self.s.frames[k].shape[:2]
+        h,w=self.s.views[k]["height"],self.s.views[k]["width"]
         xy=mirror([round(u*(w-1)),round(v*(h-1))],w,self.flip.isChecked())
         self.s.edit(k,{self.anchor.currentData():xy})
         self.redraw()
@@ -575,7 +661,7 @@ class Window(W.QMainWindow):
     def undo(self,n):
         if not self.task and not self.recording:
             self.s.undo(n)
-            self.redraw()
+            self.reset_paint()
 
     def import_photo(self):
         path=W.QFileDialog.getOpenFileName(self,"RGB","","JPEG / PNG / WebP (*.jpg *.jpeg *.png *.webp)")[0]
@@ -635,9 +721,16 @@ class Window(W.QMainWindow):
         photos=self.photos.isChecked()
         if not self.ask(tr("Se guardará geometría personal. Las revisiones anteriores conservan sus referencias. ¿Continuar?",
                            "This saves personal geometry. Older revisions retain their references. Continue?")):return
-        self.job(lambda:project.save(self.s,self.folder,photos),lambda _:self.status.setText(str(self.folder)))
+        def saved(_):
+            self.status.setText(tr("Mapa guardado en ","Map saved in ")+str(self.folder))
+            if self.tabs.currentIndex()==1:self.compare()
+        self.job(lambda:project.save(self.s,self.folder,photos),saved)
 
-    def character(self,new):
+    def update_character_action(self):
+        self.solve_button.setText(tr("Ajustar mi rostro","Fit my face") if self.ref else
+                                  tr("Crear y ajustar rostro","Create and fit face"))
+
+    def character(self,new,fit_after=False):
         d=auto.outputs() if new else W.QFileDialog.getExistingDirectory(self,"Character")
         if not d:return
         def link():
@@ -650,6 +743,7 @@ class Window(W.QMainWindow):
             return path,doc
         def ready(result):
             self.ref,doc=result
+            self.update_character_action()
             self.avatar=None
             self.monitor.clear()
             self.actor.setText(f"{self.ref.name} · r{doc['revision']}")
@@ -660,27 +754,47 @@ class Window(W.QMainWindow):
             if (self.s.fit or {}).get("character_id")!=doc["project_id"]:
                 self.s.fit=self.s.calibration=self.basis=None
                 self.show_fit()
+            if fit_after:self.solve()
         self.job(link,ready)
 
     def solve(self):
-        if not self.ref:
-            self.status.setText(tr("Abre o crea un personaje.","Open or create a character."))
-            return
         partial=self.partial.isChecked()
+        pending=[k for k in views.slots(self.s) if k not in self.s.views]
+        if pending and not partial:
+            self.status.setText(tr("Completa la vista ","Complete the view ")+caption(pending[0]))
+            self.tabs.setCurrentIndex(0)
+            self.list.setCurrentRow(views.slots(self.s).index(pending[0]))
+            return
+        if sum(views.role(k)=="neutral" and len(self.s.points(k))>=6 for k in self.s.views)<2:
+            self.status.setText(tr("Marca seis puntos en al menos dos vistas neutras.","Mark six points on at least two neutral views."))
+            return
+        if not self.ref:
+            self.character(True,fit_after=True)
+            return
         def ready(basis):
             self.basis=basis
             self.show_fit()
             self.compare()
         self.job(lambda:fit.fit_character(self.s,self.core,self.ref,partial,self.cancel.is_set,lambda f:setattr(self,"fraction",f)),ready)
 
+    def fit_controls(self):
+        review=bool(self.s.fit and self.basis)
+        self.show_regions.setVisible(review and any("paint" in e for e in self.s.edits[:self.s.cursor]))
+        self.yaw.setVisible(review)
+        self.uv_button.setVisible(bool(self.s.fit and self.s.meta["profile"]==20 and self.s.frames))
+        self.apply_button.setEnabled(bool(self.s.fit and self.s.fit.get("fit_status")=="review" and self.ref))
+
     def show_fit(self):
         self.param.clear()
+        self.fit_controls()
         result=self.s.fit
         if not result:
             self.metric_label.clear()
             return
         self.param.addItems(list(result["parameters"]))
-        text=f"{caption(result['fit_status'])} · NME {result['nme']:.5f}\n"+", ".join(result["warnings"])
+        text=caption(result["fit_status"])
+        if self.pro.isChecked():text+=f" · NME {result['nme']:.5f}"
+        if result["warnings"]:text+="\n"+", ".join(result["warnings"])
         if self.pro.isChecked():
             text+=f"\n{result['iterations']} iter · {result['duration_ms']} ms"
             for key,group in result["view_residuals"].get(self.slot(),{}).items():
@@ -706,7 +820,11 @@ class Window(W.QMainWindow):
         a=self.basis
         x=np.array([self.s.fit["parameters"].get(k,a.start[i]) for i,k in enumerate(fit.CONTROLS)])
         from .mesh import render
-        canvas=render(a.preview,x,self.yaw.value())
+        zones=set()
+        if self.show_regions.isChecked():
+            zones={stroke["region"] for key in self.s.views if views.role(key)=="neutral"
+                   for stroke in paint.strokes(self.s,key)}
+        canvas=render(a.preview,x,self.yaw.value(),zones,a.shape(x))
         self.preview.display(canvas,{},"",set())
         self.preview.rect_image=None
         self.info.setText(tr("Izquierda · antes     Derecha · después     Desliza para girar","Left · before     Right · after     Slide to rotate"))

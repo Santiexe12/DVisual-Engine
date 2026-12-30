@@ -128,6 +128,7 @@ class Quick(W.QMainWindow):
         top=line(box);label(top,"Motion Studio",name="title");top.addStretch()
         self.avatar=button(top,"Cargar personaje","Load character",self.select)
         self.reset=button(top,"Maniquí","Mannequin",self.clear_target)
+        self.face_map=button(top,"Face Map","Face Map",self.open_face_map)
         self.pro=W.QCheckBox(tr("Profesional","Professional"));top.addWidget(self.pro)
         try:
             from workspace.studio import StudioLook
@@ -201,7 +202,6 @@ class Quick(W.QMainWindow):
         self.profile.currentTextChanged.connect(self.reference_slots)
         self.reference_slots()
         self.ref_capture=button(references,"Guardar referencia","Save reference",self.reference_capture)
-        self.face_map=button(references,"Face Map clásico","Classic Face Map",self.open_face_map)
         self.more=button(references,"Multicámara","Multicamera",self.open_advanced)
         self.animation_button=button(references,"Editar animación","Edit animation",self.open_animation)
         self.extra.setVisible(self.pro.isChecked())

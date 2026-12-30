@@ -243,6 +243,50 @@
           "revision": {
             "type": "integer",
             "minimum": 0
+          },
+          "paint": {
+            "type": "object",
+            "required": [
+              "v",
+              "region",
+              "path",
+              "radius"
+            ],
+            "properties": {
+              "v": {
+                "const": 1
+              },
+              "region": {
+                "enum": [
+                  "forehead",
+                  "brow",
+                  "eyes",
+                  "nose",
+                  "cheeks",
+                  "mouth",
+                  "jaw",
+                  "ears"
+                ]
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 1
+              },
+              "path": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 160,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
           }
         },
         "required": [

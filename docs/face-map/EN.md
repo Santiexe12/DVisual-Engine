@@ -1,5 +1,14 @@
 # Face Map · Experimental Beta 0.31.0
 
+## Paint a correction
+
+Open **Motion → Face Map** or start from Character with a neutral project. Capture an unobstructed reference. **Assisted** flags missing or unusual landmarks with ! using geometry and comparable neutral views. **Automatic** hides the brush. **Manual** lets you choose the order.
+
+Select a colored region. Hold one index finger briefly in the air over it, move along the feature, then withdraw your hand. Keep clear of your eyes and skin. With the camera stopped, drag on the reference photo. Click missing landmarks first if prompted. Check white points, then choose **Apply stroke** or **Retry**. Undo and redo operate on each stroke. Save to retain changes. Photo storage is optional. Treat saved geometry and stroke paths as personal data.
+
+Complete the views, then choose **Character → Create and fit face** or open an existing neutral character. Inspect the comparison and toggle **Show corrected regions in 3D** before applying a new revision. These are visual guides. Fitting uses corrected neutral landmarks and available hm08 controls. The reference overlay follows visible landmarks near the captured angle. Individual controls remain under **Point editor and settings**.
+
+
 [Español](../../FACE_MAP.md) · [QA](QA.md) · [Dependencies and targets](manifest.json)
 
 ![Synthetic head comparison, before on the left and after on the right](../assets/face-map-review.png)
