@@ -19,21 +19,36 @@ Los archivos se bajan por HTTPS desde la rama del repositorio y se comprueban co
 El alcance actual comprende archivos Python y JSON en rutas de aplicación admitidas. Las eliminaciones de archivos y los cambios de empaquetado o dependencias requieren una entrega compatible aparte.
 
 
-## D’Visual Guide · 31.3 (actualización interna)
+## D’Visual Guide · 31.3.1 provisional
 
-Desde Motion Studio o Face Map, pulsa **Guía visual** con el seguimiento detenido.
-La primera vez descarga los vídeos desde la rama interna (~8,3 MiB); los archivos se
-verifican con SHA-256 y se conservan en los datos locales del usuario. No se necesita
-seleccionar ni importar archivos. Elige una demostración y su idioma. Face Map
-preselecciona la pose que se está consultando. La guía funciona sin conexión tras
-la descarga y no inicia la cámara ni modifica los datos de captura. Si Qt Multimedia
-no está disponible, se abre el MP4 local en el reproductor del sistema.
+En **Principiante**, Motion Studio y Face Map muestran automáticamente un
+panel compacto de 16:9 junto a la captura. En Profesional queda oculto al
+entrar y se abre con **Guía visual**. La guía sigue la pose seleccionada,
+los avisos de encuadre y calidad tras comprobar una foto, el pintado y las
+etapas de movimiento; cada demostración se reproduce una sola vez por
+sesión de ventana. Puedes elegir un vídeo manualmente, volver a Auto,
+pausar, repetir, silenciar u ocultar el panel.
 
-El catálogo conserva el formato compatible con 31.1/31.2: solo código y JSON.
-Los medios se distribuyen separadamente en `guide-media/31.3/`. El índice del
-paquete registra sus partes, los tamaños y las huellas de los 64 MP4.
-Las 32 demostraciones originales conservan su imagen y narración inglesa. Las
-32 españolas usan los siete MP3 del propietario, alineados con el guion por
-pausas y similitud acústica. No hubo validación auditiva humana de la pronunciación.
-Se conserva la atribución y las licencias en el paquete; la licencia del proveedor
-de los MP3 nuevos no fue identificada y debe confirmarse antes de una release pública.
+El primer uso prepara automáticamente los 64 MP4 (paquete existente 31.3,
+8,3 MiB) en un trabajador separado; se comprueba SHA-256 de cada parte y vídeo
+y se reutiliza sin conexión. No se piden archivos ni se abre una ventana
+externa. Si no hay conexión se permite reintentar sin bloquear la captura.
+La descarga se cancela durante grabación o trabajos pesados y se reintenta
+cuando el estado lo permite. El reproductor detiene la voz durante una toma
+real y conserva la imagen. Ningún tutorial decide, valida o modifica una toma.
+
+El decodificador reutiliza FFmpeg del runtime privado incluido en los
+instaladores, con vídeo RGB a 320×180 / 12 fps y PCM16 mono a 24 kHz.
+Los fotogramas se dibujan con Qt Essentials dentro de la misma ventana.
+El audio usa WinMM (WaveOut ya usado por Voice Studio) en Windows y el
+sistema de audio nativo PulseAudio/PipeWire o ALSA en Linux; si no existe un
+dispositivo de sonido, se conserva la demostración visual con texto. No se
+necesitan Qt Multimedia, ffplay, nuevos paquetes ni códecs del usuario.
+En una copia de desarrollo sin runtime se admite FFmpeg local instalado.
+
+El catálogo sigue siendo compatible con 31.1/31.2: solo código y JSON;
+los medios permanecen en `guide-media/31.3/`. La imagen y las voces de
+los MP4 no se sustituyeron en 31.3.1. Se mantiene la atribución de los
+siete audios españoles del propietario y la licencia de su proveedor
+de síntesis debe confirmarse antes de una release pública. No se modifican
+main, los instaladores ni las Releases públicas.

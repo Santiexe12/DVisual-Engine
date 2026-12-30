@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "channel": "internal",
-  "version": "31.3",
+  "version": "31.3.1",
   "files": [
     {
       "path": "desktop/internal-version.json",
-      "sha256": "39ffe6ea4c69396fe5f6bef1c89279e31f84640bb858e0c4dc5d42d069392ec7",
-      "bytes": 19
+      "sha256": "5b925d29ffde26dba3f8eee708f0bf060352fab89457af7e2f4aa72da5c5f77b",
+      "bytes": 21
     },
     {
       "path": "desktop/internal_update.py",
@@ -60,8 +60,8 @@
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/ui.py",
-      "sha256": "229fea85f0d1e9a06c8ccc117052b662d2fd7689bcd26f18342261ec37172732",
-      "bytes": 49081
+      "sha256": "7ba7558b670ade94bef4fc5690d4e578b592867d85baf5aa89ba47c125a02578",
+      "bytes": 50502
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/views.py",
@@ -110,8 +110,8 @@
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/quick/ui.py",
-      "sha256": "3c8ed970df2fa8d9e877fbaf63a5b635420bd9547e55bcda9a15b164590e308b",
-      "bytes": 31728
+      "sha256": "c2cf4c87d914a12b64c1372538ecb5d4573e312d60f741c97542378ede8f2ab6",
+      "bytes": 32691
     },
     {
       "path": "workspace/amateur.py",
@@ -129,6 +129,16 @@
       "bytes": 6649
     },
     {
+      "path": "workspace/guide_context.py",
+      "sha256": "1906d96f84cc7c15c86749aa62c6db51e7977cb11edbe1f8e324aacdcfe1f79b",
+      "bytes": 1995
+    },
+    {
+      "path": "workspace/guide_player.py",
+      "sha256": "a1a9c0ff3551ee8f151bc1df04b5625e92e0a2517a38181548c8564c1f1d334c",
+      "bytes": 10269
+    },
+    {
       "path": "workspace/ui.py",
       "sha256": "4234612c70fcd6e103abb38664a7d25b4d3ad9da09a9f6def5c430c59aa7abe6",
       "bytes": 28892
@@ -140,8 +150,8 @@
     },
     {
       "path": "workspace/visual_guide.py",
-      "sha256": "71a840adcb9ba6d1331cdec44236669f52bede287ea2d780d8fa15a3aaa759e5",
-      "bytes": 10523
+      "sha256": "0d64ca25084500688ef91efef3977c8613b802215780631dead3bb2bc752b8a1",
+      "bytes": 17730
     }
   ]
 }

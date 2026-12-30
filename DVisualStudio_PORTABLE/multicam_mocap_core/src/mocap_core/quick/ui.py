@@ -155,7 +155,6 @@ class Quick(W.QMainWindow):
         self.image.setStyleSheet("background:#0b1420;border:1px solid #253b50")
         pane.addWidget(self.image)
         self.viewer=Viewport();pane.addWidget(self.viewer)
-        pane.setSizes([450,550])
         self.signals=label(box,"Cuerpo —   Rostro —   Manos —","Body —   Face —   Hands —")
         actions=line(box)
         self.record=button(actions,"Grabar","Record",self.record_take,True)
@@ -206,6 +205,16 @@ class Quick(W.QMainWindow):
         self.more=button(references,"Multicámara","Multicamera",self.open_advanced)
         self.animation_button=button(references,"Editar animación","Edit animation",self.open_animation)
         self.extra.setVisible(self.pro.isChecked())
+        self._guide_stats={}
+        self._guide_reference=None
+        self._guide_ref_until=0.
+        self.slot.activated.connect(self.reference_guide)
+        from workspace.visual_guide import GuidePanel
+        self.guide_panel=GuidePanel(self.visual_context,"quick_motion",tr("es","en"),not self.pro.isChecked(),pane)
+        pane.addWidget(self.guide_panel)
+        pane.setSizes([370,440,270])
+        pane.setCollapsible(2,False)
+        self.pro.toggled.connect(self.guide_panel.professional)
         self.setAcceptDrops(True)
         self.timer=C.QTimer(self);self.timer.timeout.connect(self.poll);self.timer.start(80)
         self.update_formats();self.refresh_takes();self.refresh()
@@ -291,6 +300,7 @@ class Quick(W.QMainWindow):
         from .capture import unified_track
         high=self.high.isChecked();face=self.with_face.isChecked();hands=self.with_hands.isChecked()
         self.output=None
+        self._guide_stats={}
         def task():return unified_track(source,allowed,self.cancel,self.status_from_worker,self.post,self.controller,high,enable_face=face,enable_hands=hands)
         self.begin(task,self.capture_done,tr("Preparando seguimiento…","Preparing tracking…"))
 
@@ -487,7 +497,7 @@ class Quick(W.QMainWindow):
         self.playing=True;self.play.setText(tr("Pausa","Pause"));self.epoch=time.monotonic()-self.take["times_s"][self.slider.value()]
     def refresh(self):
         state=self.controller.state;busy=self.future is not None;active=state in (State.PREPARING,State.LIVE,State.RECORDING,State.PAUSED,State.FINALIZING)
-        for b in (self.avatar,self.reset,self.video,self.demo,self.cam,self.devices,self.takes,self.more,self.face_map,self.video_guide,self.high,self.with_face,self.with_hands):b.setEnabled(not busy)
+        for b in (self.avatar,self.reset,self.video,self.demo,self.cam,self.devices,self.takes,self.more,self.face_map,self.high,self.with_face,self.with_hands):b.setEnabled(not busy)
         self.activate.setEnabled(not busy or active and not self.cancel.is_set())
         self.activate.setText(tr("Detener seguimiento","Stop tracking") if active else tr("Activar cámara","Enable camera"))
         self.ref_capture.setEnabled(state in (State.LIVE,State.RECORDING,State.PAUSED) and self.controller.source=="camera" and self.with_face.isChecked())
@@ -508,6 +518,7 @@ class Quick(W.QMainWindow):
             if msg:self.status.setText(msg)
             if packet:
                 rgb,data,stats=packet
+                self._guide_stats=stats
                 if self.mirror.isChecked():rgb=np.ascontiguousarray(rgb[:,::-1])
                 q=G.QImage(rgb.data,rgb.shape[1],rgb.shape[0],rgb.strides[0],G.QImage.Format_RGB888).copy()
                 self.image.setPixmap(G.QPixmap.fromImage(q).scaled(self.image.size(),C.Qt.KeepAspectRatio,C.Qt.SmoothTransformation))
@@ -527,14 +538,24 @@ class Quick(W.QMainWindow):
             t=(time.monotonic()-self.epoch)%self.take["times_s"][-1]
             self.slider.setValue(int(np.searchsorted(self.take["times_s"],t,side="right")-1))
 
+    def reference_guide(self,*_):
+        self._guide_reference=self.slot.currentText()
+        self._guide_ref_until=time.monotonic()+6.
+
+    def visual_context(self):
+        from workspace.guide_context import motion_cue
+        state=self.controller.state
+        stats=self._guide_stats
+        reference=self._guide_reference if time.monotonic()<self._guide_ref_until else None
+        elapsed=float(stats.get("elapsed",0.))
+        recording=state in (State.RECORDING,State.PAUSED)
+        cue=motion_cue(state.value,reference=reference,elapsed=elapsed,
+                       body=stats.get("body"),hands=stats.get("hands"))
+        suspended=state in (State.PREPARING,State.FINALIZING,State.EXPORTING) or (self.future is not None and state not in (State.LIVE,State.RECORDING,State.PAUSED))
+        return cue,recording,not (recording or suspended),suspended
+
     def open_visual_guide(self):
-        if self.future or self.controller.state in (State.PREPARING,State.LIVE,State.RECORDING,State.PAUSED,State.FINALIZING,State.EXPORTING):
-            self.status.setText(tr("Detén el seguimiento y espera a que termine la tarea para ver la guía.",
-                                   "Stop tracking and wait for the task before opening the guide."))
-            return
-        self.pause()
-        from workspace.visual_guide import show
-        show(self,"quick_motion",locale=tr("es","en"))
+        self.guide_panel.toggle_visible()
 
     def closeEvent(self,e):
         if self.face_window is not None:
@@ -542,5 +563,5 @@ class Quick(W.QMainWindow):
         if self.future:
             self.closing=True;self.cancel.set();self.controller.stop()
             self.status.setText(tr("Cerrando y guardando…","Closing and saving…"));e.ignore();return
-        self.timer.stop();self.pool.shutdown(wait=False);e.accept();self.finish()
+        self.guide_panel.shutdown();self.timer.stop();self.pool.shutdown(wait=False);e.accept();self.finish()
 

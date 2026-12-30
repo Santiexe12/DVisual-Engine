@@ -153,10 +153,9 @@ class Window(PaintPanel,W.QMainWindow):
         self.title=W.QLabel("Face Map")
         self.title.setStyleSheet("font-size:21px;font-weight:bold")
         self.photos=W.QCheckBox(tr("Incluir fotos al guardar","Include photos on save"))
-        layout.addLayout(row(self.title,W.QLabel(tr("Fotos","Photos")),self.profile,self.pro,
-            pick(tr("Abrir sesión","Open session"),self.open_session),self.photos,pick(tr("Guardar","Save"),self.save)))
         self.video_guide=pick(tr("Guía visual","Visual guide"),self.open_visual_guide)
-        layout.addWidget(self.video_guide)
+        layout.addLayout(row(self.title,W.QLabel(tr("Fotos","Photos")),self.profile,self.pro,
+            pick(tr("Abrir sesión","Open session"),self.open_session),self.photos,pick(tr("Guardar","Save"),self.save),self.video_guide))
         self.pane=W.QWidget()
         layout.addWidget(self.pane,1)
         main=W.QHBoxLayout(self.pane)
@@ -183,9 +182,14 @@ class Window(PaintPanel,W.QMainWindow):
         self.live=pick(tr("Cámara","Camera"),self.toggle_camera)
         middle.addLayout(row(self.live,self.flip,pick(tr("Foto en 2 s","Photo in 2 s"),self.timer_shot),
                              pick(tr("Importar foto","Import photo"),self.import_photo)))
+        sidebar=W.QWidget()
+        sidebar.setFixedWidth(347)
+        side=W.QVBoxLayout(sidebar)
+        side.setContentsMargins(0,0,0,0)
+        side.setSpacing(5)
         self.tabs=W.QTabWidget()
-        self.tabs.setFixedWidth(347)
-        main.addWidget(self.tabs)
+        side.addWidget(self.tabs,1)
+        main.addWidget(sidebar)
         def tab(name):
             page=W.QWidget()
             outer=W.QScrollArea()
@@ -317,6 +321,11 @@ class Window(PaintPanel,W.QMainWindow):
         self.tabs.currentChanged.connect(self.change_tab)
         self.set_anchors()
         self.refresh()
+        self._guide_issue=None
+        from workspace.visual_guide import GuidePanel
+        self.guide_panel=GuidePanel(self.visual_context,"face_map",language(),not self.pro.isChecked(),sidebar)
+        side.insertWidget(0,self.guide_panel)
+        self.pro.toggled.connect(self.guide_panel.professional)
         self.preview.installEventFilter(self)
         self.preview.setMouseTracking(False)
         self.timer=C.QTimer(self)
@@ -421,13 +430,28 @@ class Window(PaintPanel,W.QMainWindow):
             self.status.setText(tr("Toma interrumpida","Take interrupted"))
         self.redraw()
 
+    def visual_context(self):
+        from workspace.guide_context import face_cue
+        p=self.packet
+        k=self.slot()
+        rejection=None
+        if self._guide_issue and self._guide_issue[0]==k and time.monotonic()<self._guide_issue[2]:
+            rejection=self._guide_issue[1]
+        elapsed=None
+        if self.recording:
+            elapsed=0.
+            if p and self.recording.rows:
+                elapsed=max(0.,(p.t_ns-self.recording.rows[0][0])*1e-9)
+        cue=face_cue(k,tab=self.tabs.currentIndex(),camera=bool(self.camera),
+                     count=p.count if p is not None else None,
+                     photo_pending=bool(self.shot),hands=bool(p.hands) if p is not None else False,
+                     paint_region=self.active_region,paint_state=self.paint_state,
+                     adjust=self.accept_paint.isVisible() and self.accept_paint.isEnabled(),
+                     rejection=rejection, recording_seconds=elapsed)
+        return cue, bool(self.recording), not (self.recording or self.task), bool(self.task)
+
     def open_visual_guide(self):
-        if self.camera or self.recording or self.task:
-            self.status.setText(tr("Detén la cámara y espera a que termine la tarea para ver la guía.",
-                                   "Stop the camera and wait for the task before opening the guide."))
-            return
-        from workspace.visual_guide import show
-        show(self,"face_map",self.slot(),language())
+        self.guide_panel.toggle_visible()
 
     def closeEvent(self,event):
         if self.task:
@@ -437,6 +461,7 @@ class Window(PaintPanel,W.QMainWindow):
         if (self.s.views or self.recording or self.take) and not self.ask(tr("¿Cerrar y descartar cambios sin guardar?","Close and discard unsaved data?")):
             event.ignore()
             return
+        self.guide_panel.shutdown()
         self.timer.stop()
         self.stop_camera()
         self.pool.shutdown(wait=False)
@@ -545,6 +570,7 @@ class Window(PaintPanel,W.QMainWindow):
 
     def select(self,*_):
         if self.sender() is self.list:
+            self._guide_issue=None
             self.finish_paint()
             self.surface=None
             self.active_region=None
@@ -733,6 +759,9 @@ class Window(PaintPanel,W.QMainWindow):
         v=views.assess(self.s,k,rgb,p,pose,o,self.low.isChecked())
         blocking=[issue for issue in v["issues"] if issue!="neutral"]
         if blocking:
+            from workspace.guide_context import issue_cue
+            tip=issue_cue(blocking)
+            if tip:self._guide_issue=(k,tip,time.monotonic()+7.)
             self.status.setText(tr("Repite la foto","Retake photo")+" · "+", ".join(map(caption,blocking)))
             return
         if v["issues"]==["neutral"]:
@@ -746,6 +775,7 @@ class Window(PaintPanel,W.QMainWindow):
             return
         self.finish_paint()
         views.accept(self.s,v,rgb)
+        self._guide_issue=None
         self.status.setText(tr("Vista aceptada","View accepted")+" · "+caption(k))
         self.refresh(k)
 
