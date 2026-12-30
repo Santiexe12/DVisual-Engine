@@ -30,22 +30,30 @@ class Packet:
                 yield p[8]
 
 class Coordinator:
-    def __init__(self,face_dir,hand_dir=None):
-        self.face=Detector(face_dir,max_faces=2)
+    def __init__(self,face_dir,hand_dir=None,*,enable_face=True,enable_hands=True):
+        self.face=self.hands=None
+        self.models={}
+        self.anatomical=False
         try:
-            data,meta=resolve(model_dir(hand_dir),"hands")
-            self.anatomical=bool(meta.get("handedness_verified",False))
-            self.hands=HandsAdapter(data,.5)
-            self.models=dict(face=self.face.model["sha256"],hands=meta["sha256"])
+            if enable_face:
+                self.face=Detector(face_dir,max_faces=2)
+                self.models["face"]=self.face.model["sha256"]
+            if enable_hands:
+                data,meta=resolve(model_dir(hand_dir),"hands")
+                self.anatomical=bool(meta.get("handedness_verified",False))
+                self.hands=HandsAdapter(data,.5)
+                self.models["hands"]=meta["sha256"]
         except Exception:
-            self.face.close()
+            self.close()
             raise
         self.last=self.index=self.ms=-1
         self.channels=None
 
     def close(self):
-        try:self.face.close()
-        finally:self.hands.close()
+        try:
+            if self.face is not None:self.face.close()
+        finally:
+            if self.hands is not None:self.hands.close()
 
     def infer(self,rgb,index,t,mirrored=False):
         import cv2
@@ -53,9 +61,10 @@ class Coordinator:
         raw=np.ascontiguousarray(rgb[:,::-1] if mirrored else rgb)
         packet=Packet(index,t,raw,gap=index-self.index-1)
         self.index,self.last,self.ms=index,t,max(self.ms+1,t//1000000)
+        if self.hands is not None:packet.hands=tuple(self.hands.detect(raw,self.ms))
+        if self.face is None:return packet
         mp=self.face.mp
         result=self.face.engine.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB,data=raw),self.ms)
-        packet.hands=tuple(self.hands.detect(raw,self.ms))
         packet.count=len(result.face_landmarks)
         if packet.count==1:
             pts=np.array([(p.x,p.y,p.z) for p in result.face_landmarks[0]],np.float32)

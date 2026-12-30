@@ -614,6 +614,11 @@ class Window(W.QMainWindow):
         if self.recording or self.task:return
         d=W.QFileDialog.getExistingDirectory(self,"Face Map")
         if not d or ((self.s.views or self.take) and not self.ask(tr("¿Descartar la sesión actual?","Discard current session?"))):return
+        self.open_session_path(d)
+
+    def open_session_path(self,d):
+        """Open the verified reference folder provided by a caller, without a picker."""
+        if self.recording or self.task:return
         def ready(s):
             self.s=s
             self.folder=Path(d)

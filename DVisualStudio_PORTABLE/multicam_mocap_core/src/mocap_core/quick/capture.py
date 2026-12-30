@@ -6,7 +6,7 @@ import numpy as np
 from contextlib import ExitStack
 from ..tracking.adapters.mediapipe_pose import PoseAdapter
 from ..tracking.models import resolve, model_dir
-from ..tracking.association import HandAssociator
+from ..tracking.association import HandAssociator, ActorSelector
 from ..face_mapping.perception import Coordinator
 from ..reconstruction.skeleton import Solver, INDEX, pack
 from ..reconstruction.orientation import to_matrix, continuous
@@ -199,3 +199,180 @@ def track(source, allowed, stop, status, preview):
         return None
     status("Calculando movimiento…")
     return solve(rows)
+
+
+class FrameClock:
+    """Reject duplicate/regressive live timestamps; video falls back to frame/FPS."""
+    def __init__(self, live, fps=30):
+        self.live, self.fps = live, fps
+        self.origin = None
+        self.last = -1
+
+    def stamp(self, index, ns):
+        if self.origin is None and np.isfinite(ns) and ns >= 0:
+            self.origin = int(ns)
+        t = int(ns) - self.origin if self.origin is not None and np.isfinite(ns) and ns >= 0 else -1
+        if not self.live and (t <= self.last):
+            t = max(int(index / self.fps * 1e9), self.last + int(1e9/self.fps))
+        if t <= self.last:
+            return None
+        self.last = t
+        return t
+
+
+def source_frames(source, stop, high=False):
+    """One owner, bounded backend attempts, no frame persistence."""
+    import cv2
+    from ..capture.backend import OpenCVCameraSource, default_backends
+    from ..face_mapping.perception import _camera_rgb
+    live = isinstance(source, int)
+    with ExitStack() as stack:
+        if live:
+            errors = []
+            for backend in default_backends():
+                if stop.is_set():
+                    return
+                cam = OpenCVCameraSource("motion", backend, source,
+                    dict(width=960 if high else 640, height=540 if high else 480,
+                         fps=24, fourcc="MJPG", lock_controls=False))
+                try:
+                    cam.open()
+                    stack.callback(cam.release)
+                    break
+                except Exception as exc:
+                    cam.release()
+                    errors.append(str(exc))
+            else:
+                raise RuntimeError("Camera unavailable: " + "; ".join(errors))
+            fps = 24
+        else:
+            cap = cv2.VideoCapture(str(source))
+            stack.callback(cap.release)
+            if not cap.isOpened():
+                raise ValueError("Video unavailable or unsupported codec")
+            fps = cap.get(cv2.CAP_PROP_FPS)
+            fps = fps if 1 <= fps <= 240 else 30
+        clock = FrameClock(live, fps)
+        misses = 0
+        index = -1
+        while not stop.is_set():
+            index += 1
+            try:
+                if live:
+                    bgr, _ = cam.read()
+                    ns = time.perf_counter_ns()
+                else:
+                    ok, bgr = cap.read()
+                    if not ok:
+                        if index == 0:
+                            raise ValueError("Video has no decodable frames")
+                        break
+                    ns = cap.get(cv2.CAP_PROP_POS_MSEC) * 1e6
+                rgb = _camera_rgb(bgr)
+            except cv2.error:
+                rgb = None
+            t = clock.stamp(index, ns) if rgb is not None else None
+            if rgb is None or t is None:
+                misses += 1
+                if misses >= 20:
+                    raise RuntimeError("Camera lost or invalid frames. Reconnect and retry.")
+                stop.wait(.025)
+                continue
+            misses = 0
+            limit = 960 if high else 640
+            if max(rgb.shape[:2]) > limit:
+                factor = limit / max(rgb.shape[:2])
+                rgb = cv2.resize(rgb, None, fx=factor, fy=factor, interpolation=cv2.INTER_AREA)
+            yield index, t, np.ascontiguousarray(rgb)
+
+
+def unified_track(source, allowed, stop, status, preview, controller, high=False,
+                  frame_source=source_frames, detector_factory=None, enable_face=True, enable_hands=True):
+    """Shared webcam/video pipeline. Last-frame mailbox lives in the caller.
+    An interrupted live take is finalized when possible; a failed one retains checkpoints.
+    """
+    from collections import deque
+    from .session import State
+    from ..face_mapping.resources import memory
+    live = isinstance(source, int)
+    recent = deque(maxlen=7)
+    delays = deque(maxlen=120)
+    previous = -1
+    index_last = None
+    assoc = selector = None
+    samples = skipped = 0
+    start = time.perf_counter()
+    snapshot = None
+    rss=None
+    failure = None
+    try:
+        with ExitStack() as stack:
+            if detector_factory is None:
+                kinds=("pose",)+(("face",) if enable_face else ())+(("hands",) if enable_hands else ())
+                folder = models.ensure(kinds=kinds,allowed=allowed, cancelled=stop.is_set, status=status)
+                if stop.is_set():
+                    controller.set(State.IDLE)
+                    return None
+                pose = PoseAdapter(resolve(model_dir(), "pose")[0], 1, .5)
+                stack.callback(pose.close)
+                pair = Coordinator(folder,enable_face=enable_face,enable_hands=enable_hands)
+                stack.callback(pair.close)
+            else:
+                pose, pair = detector_factory()
+                stack.callback(pose.close)
+                stack.callback(pair.close)
+            status("Opening camera…" if live else "Processing video…")
+            frames = frame_source(source, stop, high)
+            stack.callback(frames.close)
+            for index, stamp, rgb in frames:
+                if stop.is_set() or controller.state == State.FINALIZING:
+                    break
+                if previous >= 0 and stamp - previous < (48_000_000 if high else 66_000_000):
+                    skipped += 1
+                    continue
+                if stamp <= previous:
+                    skipped += 1
+                    continue
+                previous = stamp
+                begun = time.perf_counter()
+                if assoc is None or tuple(assoc.size) != rgb.shape[1::-1]:
+                    assoc = HandAssociator(rgb.shape[1::-1], pair.anatomical, True)
+                    selector = ActorSelector(rgb.shape[1::-1])
+                poses = pose.detect(rgb, stamp // 1_000_000)
+                packet = pair.infer(rgb, index, stamp)
+                ref = controller.pop_reference()
+                if ref is not None:
+                    try:
+                        status(controller.save_reference(ref,packet))
+                    except Exception as exc:
+                        status("Face Map: "+str(exc))
+                selected,ambiguous=selector.update(poses,stamp/1e9)
+                actor=poses[selected] if selected>=0 and not ambiguous else None
+                row = sample(actor, packet, assoc, stamp / 1e9)
+                controller.ready(video=not live)
+                controller.consume(row)
+                recent.append(row)
+                samples += 1
+                if samples % 3 == 0 and len(recent) >= 3:
+                    try:
+                        snapshot = solve(list(recent))
+                    except ValueError:
+                        snapshot = None
+                delays.append((time.perf_counter() - begun) * 1000)
+                if samples==1 or samples%30==0:rss=memory()[0]
+                preview(rgb, snapshot, dict(body=actor is not None, face=packet.count==1,
+                    hands=len(packet.hands), elapsed=controller.elapsed, samples=samples,
+                    skipped=skipped, fps=samples/max(.001,time.perf_counter()-start),
+                    p95_ms=float(np.percentile(delays,95)),rss=rss))
+    except Exception as exc:
+        failure = exc
+    if controller.journal is not None:
+        key = controller.finalize()
+        if failure:
+            status("Source interrupted; take saved: " + str(failure))
+        return key
+    if failure:
+        controller.set(State.ERROR)
+        raise failure
+    controller.set(State.IDLE)
+    return None

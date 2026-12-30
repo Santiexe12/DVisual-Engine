@@ -1,555 +1,535 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Qt desktop controller. A single worker owns the camera and all detectors."""
-
+"""One Motion Studio window. Qt widgets are only touched on the GUI thread."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import threading, time
 import numpy as np
 from PySide6 import QtWidgets as W, QtCore as C, QtGui as G
 from . import models, formats
-from ..animation.data import load_npz, canonical
-from ..reconstruction.skeleton import PARENTS, INDEX
+from .session import TakeStore, SessionController, State, slice_motion
+from .preview import Mesh, mannequin
+from ..animation.data import canonical, load_npz
+from ..reconstruction.skeleton import PARENTS
 
 
-class Viewer(W.QWidget):
+def tr(es, en):
+    try:
+        from dvisual_i18n import language
+        return en if language()=="en" else es
+    except ImportError:
+        return es
+
+
+class Viewport(W.QWidget):
     def __init__(self):
         super().__init__()
-        self.setMinimumSize(300, 245)
-        self.frame = self.pose = self.live_points = None
-        self.angle = 0.14
+        self.setMinimumSize(260,210)
+        self.mesh=self.data=None
+        self.frame=0
+        self.angle=.12
+        self.anchor=None
+        self.geometry=None
         self.setCursor(C.Qt.SizeHorCursor)
-        self.start = None
 
-    def mousePressEvent(self, e):
-        self.start = e.position().x()
+    def put(self,data,frame=0):
+        self.data,self.frame=data,frame
+        self.geometry=None
+        if self.mesh is not None:
+            try:self.geometry=self.mesh.deform(data,frame)
+            except ValueError:pass
+        self.update()
 
-    def mouseMoveEvent(self, e):
-        if self.start is not None:
-            self.angle += (e.position().x() - self.start) * 0.013
-            self.start = e.position().x()
+    def mousePressEvent(self,e):self.anchor=e.position().x()
+    def mouseMoveEvent(self,e):
+        if self.anchor is not None:
+            self.angle+=(e.position().x()-self.anchor)*.012
+            self.anchor=e.position().x()
             self.update()
+    def mouseReleaseEvent(self,e):self.anchor=None
 
-    def mouseReleaseEvent(self, e):
-        self.start = None
-
-    def paintEvent(self, e):
-        p = G.QPainter(self)
+    def paintEvent(self,event):
+        p=G.QPainter(self)
+        p.fillRect(self.rect(),G.QColor("#0b1420"))
+        w,h=self.width(),self.height()
         p.setRenderHint(G.QPainter.Antialiasing)
-        w, h = self.width(), self.height()
-        p.fillRect(self.rect(), G.QColor("#0b121b"))
-        if self.frame is not None:
-            # Show the live 3D estimates beside the tracked camera frame.
-            points = self.live_points
-            has_pose = (
-                points is not None and np.isfinite(points[[11, 12, 23, 24]]).all()
-            )
-            area = int(w * 0.59) if has_pose else w
-            q = self.frame.scaled(
-                area, h, C.Qt.KeepAspectRatio, C.Qt.SmoothTransformation
-            )
-            p.drawImage((area - q.width()) // 2, (h - q.height()) // 2, q)
-            if has_pose:
-                from .capture import LINKS, FINGERS
-
-                scale = min((w - area) * 0.50, h * 0.44)
-                px = points[:, 0] * np.cos(self.angle) + points[:, 2] * np.sin(
-                    self.angle
-                )
-                coords = np.column_stack(
-                    ((w + area) * 0.5 + px * scale, h * 0.48 - points[:, 1] * scale)
-                )
-                for offset, edges in ((0, LINKS), (33, FINGERS), (54, FINGERS)):
-                    for i, j in edges:
-                        a, b = coords[i + offset], coords[j + offset]
-                        if not np.isfinite([a, b]).all():
-                            continue
-                        color = (
-                            "#64dfcf"
-                            if (offset == 33 or (not offset and j % 2))
-                            else "#91afff"
-                        )
-                        p.setPen(
-                            G.QPen(
-                                G.QColor(color),
-                                2 if offset else 5,
-                                C.Qt.SolidLine,
-                                C.Qt.RoundCap,
-                            )
-                        )
-                        p.drawLine(C.QPointF(*a), C.QPointF(*b))
-                if np.isfinite(coords[0]).all():
-                    p.setPen(G.QPen(G.QColor("#b3ccff"), 2))
-                    p.drawEllipse(C.QPointF(*coords[0]), 0.08 * scale, 0.105 * scale)
-            p.end()
-            return
-        p.setPen(G.QColor("#192837"))
-        for x in range(-10, 11):
-            p.drawLine(w // 2 + x * 40, int(h * 0.7), w // 2 + x * 125, h)
-        for f in (0.7, 0.73, 0.77, 0.82, 0.89, 0.98):
-            p.drawLine(0, int(h * f), w, int(h * f))
-        if self.pose is not None:
-            a = self.pose - self.pose[0]
-            x = a[:, 0] * np.cos(self.angle) + a[:, 2] * np.sin(self.angle)
-            scale = min(w * 0.51, h * 0.46)
-            pts = [
-                C.QPointF(w * 0.5 + xx * scale, h * 0.48 - yy * scale)
-                for xx, yy in zip(x, a[:, 1])
-            ]
-            for i, parent in enumerate(PARENTS):
-                if parent < 0:
-                    continue
-                color = G.QColor("#64dfcf" if "left" in formats.NAMES[i] else "#91afff")
-                r = 2 if np.linalg.norm(a[i] - a[parent]) < 0.105 else 6
-                p.setPen(G.QPen(color, r, C.Qt.SolidLine, C.Qt.RoundCap))
-                p.drawLine(pts[parent], pts[i])
+        c,s=np.cos(self.angle),np.sin(self.angle)
+        def project(pts,center,radius):
+            v=pts-center
+            return np.column_stack([w*.5+(v[:,0]*c-v[:,2]*s)*h*.77/radius,
+                     h*.53-v[:,1]*h*.77/radius,v[:,0]*s+v[:,2]*c])
+        p.setPen(G.QPen(G.QColor("#27384a"),1))
+        for i in range(1,5):p.drawLine(0,int(h*.77+i*h*.045),w,int(h*.77+i*h*.045))
+        if self.geometry is not None:
+            verts,tri,colors=self.geometry
+            v=project(verts,self.mesh.center,self.mesh.radius)
+            # Cap paint overhead independently of the full mesh skinning.
+            order=np.argsort(v[tri,2].mean(axis=1))
+            xyz=verts[tri]
+            n=np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0])
+            light=.52+.43*np.abs(n @ np.array([.25,.65,.72]))/(np.linalg.norm(n,axis=1)+1e-9)
+            shaded=np.clip(colors*light[:,None]*255,0,255).astype(int)
+            for idx in order:
+                t=tri[idx]
+                color=shaded[idx]
                 p.setPen(C.Qt.NoPen)
-                p.setBrush(G.QColor("#dcf3ff"))
-                p.drawEllipse(pts[i], r * 0.65, r * 0.65)
-            p.setPen(G.QPen(G.QColor("#b3ccff"), 3))
-            p.setBrush(G.QColor("#182b40"))
-            p.drawEllipse(
-                pts[INDEX["head"]] - C.QPointF(0, 0.05 * scale),
-                0.078 * scale,
-                0.106 * scale,
-            )
+                p.setBrush(G.QColor(*map(int,color)))
+                p.drawPolygon(G.QPolygonF([C.QPointF(float(v[k,0]),float(v[k,1])) for k in t]))
+        elif self.data is not None:
+            pts=self.data["positions_m"][self.frame]
+            v=project(pts,(pts.max(0)+pts.min(0))/2,max(1.,float(np.ptp(pts,axis=0).max())))
+            p.setPen(G.QPen(G.QColor("#55bccc"),3))
+            for i,parent in enumerate(PARENTS):
+                if parent>=0:p.drawLine(C.QPointF(*v[i,:2]),C.QPointF(*v[parent,:2]))
+            p.setPen(G.QColor("#a4b7cc"))
+            p.drawText(12,h-12,tr("Vista ósea (respaldo)","Skeleton preview (fallback)"))
         p.end()
 
 
 class Quick(W.QMainWindow):
-    def __init__(self, advanced, finish):
+    def __init__(self,advanced,finish,animation=None):
         super().__init__()
-        self.advanced = advanced
-        self.finish = finish
-        self.setWindowTitle("D’Visual Engine  /  Motion")
-        self.resize(1020, 670)
-        self.setMinimumSize(760, 555)
+        self.advanced,self.finish,self.animation=advanced,finish,animation
+        self.face_window=None
+        self.setWindowTitle("D’Visual Engine / Motion Studio")
+        self.resize(1120,700);self.setMinimumSize(780,580)
         self.setStyleSheet("""
-        QMainWindow,QWidget{background:#101923;color:#edf3ff;font:14px 'Segoe UI',sans-serif}
-        QPushButton,QComboBox,QSpinBox{background:#202f42;border:1px solid #30445b;border-radius:7px;padding:9px 12px}
-        QPushButton:hover{background:#304661}
-        QPushButton:disabled,QComboBox:disabled{color:#75859c;background:#17212e}
-        QPushButton#start{background:#53d7bd;color:#071f20;font-weight:bold;border:0;padding:13px}
-        QPushButton#start:disabled{background:#385e5c;color:#a3b8bb}
-        QLabel#title{font-size:23px;font-weight:700}
-        QLabel#info{color:#a6b8cd;font-size:13px}
-        QLabel#status{color:#78dfcd}
-        QLabel#section{color:#afc0dc;font-weight:bold;font-size:13px}
-        QSlider::groove:horizontal{background:#314259;height:5px;border-radius:2px}
-        QSlider::handle:horizontal{background:#62dcc7;width:13px;margin:-4px 0;border-radius:6px}
+        QWidget{background:#101b2a;color:#e7eef9;font-size:13px}
+        QPushButton,QComboBox,QSpinBox,QListWidget{background:#1d3044;border:1px solid #32485f;border-radius:5px;padding:7px}
+        QPushButton:hover{background:#294960}
+        QPushButton:disabled,QComboBox:disabled{color:#718398;background:#142131}
+        QPushButton#primary{background:#51cdb8;color:#102b2c;font-weight:bold}
+        QPushButton#primary:disabled{background:#24433f;color:#76918e}
+        QLabel#title{font-size:24px;font-weight:bold}
+        QLabel#muted{color:#a9bfd4}
+        QListWidget::item:selected{background:#2a5269}
         """)
-        self.pool = ThreadPoolExecutor(1)
-        self.future = None
-        self.cancel = threading.Event()
-        self.pending = None
-        self.msg = None
-        self.closing = False
-        self.target = None
-        self.take = None
-        self.playing = False
-        self.live = False
-        self.shown = False
-        self.unsaved = False
-        widget = W.QWidget()
-        self.setCentralWidget(widget)
-        shell = W.QVBoxLayout(widget)
-        shell.setContentsMargins(22, 18, 22, 18)
-        shell.setSpacing(14)
-
-        def row(box):
-            r = W.QHBoxLayout()
-            box.addLayout(r)
-            return r
-
-        def label(box, s, style="info"):
-            item = W.QLabel(s)
-            item.setObjectName(style)
-            item.setWordWrap(True)
-            box.addWidget(item)
-            return item
-
-        def button(box, s, fn):
-            b = W.QPushButton(s)
-            b.clicked.connect(lambda: fn())
-            box.addWidget(b)
-            return b
-
-        top = row(shell)
-        label(top, "Captura de movimiento", "title")
-        top.addStretch()
-        from workspace.face_map import launch
-
-        self.face_map = button(top, "Face Map", launch)
-        self.more = button(top, "Modo avanzado", self.open_advanced)
-        main = row(shell)
-        main.setSpacing(22)
-        left = W.QVBoxLayout()
-        main.addLayout(left, 1)
-        self.viewer = Viewer()
-        left.addWidget(self.viewer, 1)
-        controls = row(left)
-        self.play = button(controls, "Reproducir", self.toggle)
-        self.slider = W.QSlider(C.Qt.Horizontal)
-        controls.addWidget(self.slider, 1)
-        self.slider.sliderPressed.connect(self.pause)
-        self.slider.valueChanged.connect(self.draw)
-        self.clock = label(controls, "0:00")
-        self.clock.setMinimumWidth(56)
-        self.hint = label(left, "Vista de ejemplo · Arrastra para girar el esqueleto.")
-        panel = W.QWidget()
-        panel.setFixedWidth(257)
-        main.addWidget(panel)
-        right = W.QVBoxLayout(panel)
-        right.setContentsMargins(0, 0, 0, 0)
-        right.setSpacing(10)
-        cam = row(right)
-        label(cam, "Cámara", "section")
-        cam.addStretch()
-        self.cam = W.QSpinBox()
-        self.cam.setToolTip(
-            "0 es la cámara predeterminada. Prueba 1 si usas otra cámara."
-        )
-        self.cam.setRange(0, 32)
-        cam.addWidget(self.cam)
-        self.record = button(right, "Grabar con cámara", self.camera)
-        self.record.setObjectName("start")
-        self.video = button(right, "Importar vídeo", self.video_file)
-        self.demo = button(right, "Probar ejemplo", self.example)
-        right.addSpacing(6)
-        label(right, "Personaje opcional", "section")
-        self.avatar = button(right, "Cargar personaje", self.select)
-        self.name = label(right, "Esqueleto de D’Visual")
-        self.reset = button(right, "Quitar personaje", self.clear_target)
-        self.reset.hide()
-        right.addStretch()
-        label(right, "Guardar al terminar", "section")
-        self.fmt = W.QComboBox()
-        right.addWidget(self.fmt)
-        self.fmt.currentTextChanged.connect(self.format_changed)
-        self.desc = label(right, "")
-        self.save = button(right, "Exportar toma", self.save_again)
-        self.folder = button(right, "Abrir carpeta de tomas", self.open_folder)
-        self.status = label(shell, "", "status")
-        self.status.setTextInteractionFlags(C.Qt.TextSelectableByMouse)
-        self.status.setMinimumHeight(36)
-        self.status.setTextFormat(C.Qt.PlainText)
-        self.name.setTextFormat(C.Qt.PlainText)
-        self.settings = C.QSettings("DVisual", "MotionQuick")
-        self.cam.setValue(int(self.settings.value("camera", 0)))
-        self.cam.valueChanged.connect(
-            lambda value: self.settings.setValue("camera", value)
-        )
-        self.set_target(None, 0)
-        self.timer = C.QTimer(self)
-        self.timer.timeout.connect(self.poll)
-        self.timer.start(33)
-        self.example_path = (
-            Path(__file__).resolve().parents[4] / "workspace/pulso/Ejemplos/Pulso.npz"
-        )
-        if self.example_path.exists():
+        self.store=TakeStore()
+        self.controller=SessionController(self.store)
+        self.settings=C.QSettings("DVisual","MotionQuick")
+        self.pool=ThreadPoolExecutor(max_workers=1)
+        self.future=None;self.done=None;self.cancel=threading.Event()
+        self.mail_lock=threading.Lock();self.pending=None;self.msg=None
+        self.closing=False;self.playing=False;self.take=None;self.key=None
+        self.target=None;self.default_path=None;self.default_mesh=None;self.output=None
+        self.start_mark=0;self.end_mark=0
+        self.example_path=Path(__file__).resolve().parents[4]/"workspace/pulso/Ejemplos/Pulso.npz"
+        widget=W.QWidget();self.setCentralWidget(widget)
+        box=W.QVBoxLayout(widget);box.setContentsMargins(16,12,16,12);box.setSpacing(8)
+        def line(parent):
+            r=W.QHBoxLayout();parent.addLayout(r);return r
+        def button(parent,es,en,fn,primary=False):
+            b=W.QPushButton(tr(es,en))
+            if primary:b.setObjectName("primary")
+            b.clicked.connect(lambda:fn())
+            parent.addWidget(b);return b
+        def label(parent,es,en=None,name="muted"):
+            l=W.QLabel(tr(es,en or es));l.setObjectName(name)
+            l.setWordWrap(True);l.setTextFormat(C.Qt.PlainText);parent.addWidget(l);return l
+        top=line(box);label(top,"Motion Studio",name="title");top.addStretch()
+        self.avatar=button(top,"Cargar personaje","Load character",self.select)
+        self.reset=button(top,"Maniquí","Mannequin",self.clear_target)
+        self.pro=W.QCheckBox(tr("Profesional","Professional"));top.addWidget(self.pro)
+        try:
+            from workspace.studio import StudioLook
+            from workspace.amateur import read_mode
+            self.pro.setChecked(read_mode(StudioLook("motion").home)=="pro")
+        except Exception:
+            self.pro.setChecked(self.settings.value("professional",False,type=bool))
+        self.pro.toggled.connect(self.mode)
+        self.avatar_name=label(box,"Maniquí incluido · modelo local","Included mannequin · local model")
+        controls=line(box)
+        self.cam=W.QSpinBox();self.cam.setRange(0,32);self.cam.setValue(self.settings.value("camera",0,type=int))
+        self.cam.setPrefix(tr("Cámara ","Camera "));controls.addWidget(self.cam)
+        self.cam.valueChanged.connect(lambda i:self.settings.setValue("camera",i))
+        self.devices=W.QComboBox();self.devices.hide();controls.addWidget(self.devices)
+        self.devices.activated.connect(lambda i:self.settings.setValue("camera",self.devices.itemData(i)))
+        self.activate=button(controls,"Activar cámara","Enable camera",self.camera,True)
+        self.video=button(controls,"Importar vídeo","Import video",self.video_file)
+        self.demo=button(controls,"Probar ejemplo","Try example",self.example)
+        self.mirror=W.QCheckBox(tr("Espejo","Mirror"));controls.addWidget(self.mirror);controls.addStretch()
+        pane=W.QSplitter(C.Qt.Horizontal);box.addWidget(pane,1)
+        self.image=W.QLabel(tr("Cámara desactivada","Camera off"))
+        self.image.setAlignment(C.Qt.AlignCenter);self.image.setMinimumSize(220,210)
+        self.image.setStyleSheet("background:#0b1420;border:1px solid #253b50")
+        pane.addWidget(self.image)
+        self.viewer=Viewport();pane.addWidget(self.viewer)
+        pane.setSizes([450,550])
+        self.signals=label(box,"Cuerpo —   Rostro —   Manos —","Body —   Face —   Hands —")
+        actions=line(box)
+        self.record=button(actions,"Grabar","Record",self.record_take,True)
+        self.pause_record=button(actions,"Pausar","Pause",self.pause_take)
+        self.stop_record=button(actions,"Detener","Stop",self.stop_take)
+        self.duration=label(actions,"0.0 s");actions.addStretch()
+        self.status=label(box,"Activa la cámara o prueba el ejemplo sin internet.","Enable the camera or try the example offline.")
+        review=line(box)
+        self.takes=W.QComboBox();review.addWidget(self.takes,1)
+        self.takes.activated.connect(self.choose_take)
+        self.play=button(review,"Reproducir","Play",self.toggle)
+        self.slider=W.QSlider(C.Qt.Horizontal);self.slider.setRange(0,0);review.addWidget(self.slider,2)
+        self.slider.valueChanged.connect(self.draw);self.slider.sliderPressed.connect(self.pause)
+        self.clock=label(review,"0.0 s")
+        edits=line(box)
+        self.mark_a=button(edits,"Inicio","In",lambda:self.mark(True))
+        self.mark_b=button(edits,"Fin","Out",lambda:self.mark(False))
+        self.crop=button(edits,"Recortar copia","Trim copy",self.trim)
+        self.copy=button(edits,"Duplicar","Duplicate",self.duplicate)
+        self.range=label(edits,"—");edits.addStretch()
+        self.fmt=W.QComboBox();edits.addWidget(self.fmt)
+        self.fmt.setToolTip(tr("GLB/glTF: malla y animación; BVH y FBX sin personaje: solo huesos.","GLB/glTF: mesh and animation; BVH and FBX without an avatar: bones only."))
+        self.save=button(edits,"Exportar animación","Export animation",self.export,True)
+        self.open_result=button(edits,"Abrir archivo","Open file",lambda:self.open_path(self.output))
+        self.folder=button(edits,"Carpeta","Folder",lambda:self.open_path(self.output.parent if self.output else self.store.root))
+        self.extra=W.QWidget();box.addWidget(self.extra)
+        advanced_box=W.QVBoxLayout(self.extra);advanced_box.setContentsMargins(0,0,0,0)
+        adv=line(advanced_box)
+        self.high=W.QCheckBox(tr("Mayor detalle","Higher detail"));adv.addWidget(self.high)
+        self.high.setChecked(self.settings.value("high",False,type=bool))
+        self.high.toggled.connect(lambda b:self.settings.setValue("high",b))
+        self.with_face=W.QCheckBox(tr("Rostro","Face"));adv.addWidget(self.with_face)
+        self.with_hands=W.QCheckBox(tr("Manos","Hands"));adv.addWidget(self.with_hands)
+        for control,name in ((self.with_face,"trackFace"),(self.with_hands,"trackHands")):
+            control.setChecked(self.settings.value(name,True,type=bool))
+            control.toggled.connect(lambda b,k=name:self.settings.setValue(k,b))
+        self.diag=label(adv,"—")
+        self.face_channel=W.QComboBox();adv.addWidget(self.face_channel)
+        self.face_gain=W.QDoubleSpinBox();self.face_gain.setRange(0,2);self.face_gain.setSingleStep(.1);self.face_gain.setValue(1);adv.addWidget(self.face_gain)
+        self.face_edit=button(adv,"Ajustar expresión (copia)","Adjust expression (copy)",self.edit_face)
+        references=line(advanced_box)
+        label(references,"Face Map · "+tr("referencias geométricas","geometry references"))
+        self.profile=W.QComboBox();self.profile.addItems(["3","6","20"]);references.addWidget(self.profile)
+        self.slot=W.QComboBox();references.addWidget(self.slot)
+        self.profile.currentTextChanged.connect(self.reference_slots)
+        self.reference_slots()
+        self.ref_capture=button(references,"Guardar referencia","Save reference",self.reference_capture)
+        self.face_map=button(references,"Face Map clásico","Classic Face Map",self.open_face_map)
+        self.more=button(references,"Multicámara","Multicamera",self.open_advanced)
+        self.animation_button=button(references,"Editar animación","Edit animation",self.open_animation)
+        self.extra.setVisible(self.pro.isChecked())
+        self.setAcceptDrops(True)
+        self.timer=C.QTimer(self);self.timer.timeout.connect(self.poll);self.timer.start(80)
+        self.update_formats();self.refresh_takes();self.refresh()
+        last=str(self.settings.value("avatar",""))
+        def initial():
+            example=canonical(load_npz(self.example_path))
+            path,mesh=mannequin(example,self.store.root)
+            target=None;custom=None;warning=""
+            if last and not last.startswith(("//",chr(92)*2)):
+                try:
+                    target=Path(last);formats.inspect(target);
+                    try:custom=Mesh(target)
+                    except Exception:custom=None
+                except Exception:
+                    target=None;warning=tr("Personaje reciente no disponible; usando maniquí.","Recent character unavailable; using mannequin.")
             try:
-                self.viewer.pose = canonical(load_npz(self.example_path))[
-                    "positions_m"
-                ][0]
-            except Exception:
-                pass
-        self.status.setText(
-            "Elige una cámara o un vídeo. La primera captura puede requerir internet."
-        )
-        last = self.settings.value("avatar", "")
-        if last:
-            previous = Path(last)
-            if not str(last).startswith(("//", chr(92) * 2)) and previous.is_file():
-                self.begin(
-                    lambda: formats.inspect(previous),
-                    lambda n: self.set_target(previous, n),
-                    "Abriendo personaje…",
-                )
+                from ..capture.devices import list_devices
+                seen=set();devices=[]
+                for item in list_devices():
+                    if item.get("name") and item["physical_id"] not in seen:
+                        seen.add(item["physical_id"]);devices.append(item)
+            except Exception:devices=[]
+            return example,path,mesh,target,custom,warning,devices
+        self.begin(initial,self.initialized,tr("Preparando maniquí…","Preparing mannequin…"))
 
-        self.refresh()
+    def mode(self,b):
+        self.settings.setValue("professional",b);self.extra.setVisible(b)
 
-    def format_changed(self, s):
-        self.desc.setText(
-            "Solo esqueleto y movimiento."
-            if s == "BVH" or (s == "FBX" and not self.target)
-            else "Personaje con animación corporal."
-            if s == "FBX"
-            else "Incluye expresiones si hay formas faciales compatibles."
-            if self.target
-            else "Maniquí animado de D’Visual."
-        )
+    def initialized(self,result):
+        example,self.default_path,self.default_mesh,target,custom,warning,devices=result
+        if devices:
+            for dev in devices:self.devices.addItem(dev["name"],dev["index"])
+            self.devices.setCurrentIndex(max(0,self.devices.findData(self.cam.value())))
+            self.devices.setVisible(len(devices)>1)
+            self.cam.hide()
+        self.example_data=example
+        self.target=target;self.viewer.mesh=custom if target else self.default_mesh
+        self.viewer.put(example,0);self.target_label()
+        recent=self.settings.value("take","")
+        if recent:
+            try:self.loaded(recent,self.store.load(recent))
+            except Exception:pass
+        self.status.setText(warning or tr("Activa la cámara o prueba el ejemplo sin internet.","Enable the camera or try the example offline."))
 
-    def set_target(self, path, count):
-        self.target = path
-        if path:
-            self.settings.setValue("avatar", str(path or ""))
-        self.name.setText(
-            f"{path.name[:25]} · {count} huesos" if path else "Esqueleto de D’Visual"
-        )
-        self.reset.setVisible(bool(path))
-        self.fmt.clear()
-        self.fmt.addItems(
-            (["FBX"] if path.suffix.lower() == ".fbx" else ["GLB", "glTF"])
-            if path
-            else ["GLB", "FBX", "glTF", "BVH"]
-        )
-        self.status.setText(
-            "Pulsa Exportar toma para aplicar el cambio."
-            if self.take is not None
-            else "Listo para grabar."
-        )
+    def begin(self,fn,done,message):
+        if self.future is not None:return False
+        self.pause();self.cancel.clear();self.msg=None;self.pending=None
+        self.status.setText(message);self.done=done
+        self.future=self.pool.submit(fn);self.refresh();return True
 
-    def clear_target(self):
-        self.settings.remove("avatar")
-        self.set_target(None, 0)
+    def post(self,rgb,data,stats):
+        with self.mail_lock:self.pending=(rgb,data,stats)
 
-    def select(self):
-        p = W.QFileDialog.getOpenFileName(
-            self, "Personaje con esqueleto", "", "Personajes (*.glb *.gltf *.vrm *.fbx)"
-        )[0]
-        if p:
-            self.begin(
-                lambda: formats.inspect(Path(p)),
-                lambda n: self.set_target(Path(p), n),
-                "Leyendo personaje…",
-            )
-
-    def refresh(self):
-        busy = self.future is not None
-        for w in (
-            self.cam,
-            self.more,
-            self.face_map,
-            self.avatar,
-            self.reset,
-            self.fmt,
-            self.demo,
-            self.video,
-        ):
-            w.setEnabled(not busy)
-        for w in (self.play, self.save, self.slider):
-            w.setEnabled(not busy and self.take is not None)
-        self.record.setEnabled(not busy or self.capturing)
-        self.record.setText(
-            ("Detener y guardar" if self.live and self.shown else "Cancelar")
-            if busy and self.capturing
-            else "Grabar con cámara"
-        )
-
-    capturing = False
-
-    def open_folder(self):
-        try:
-            if not G.QDesktopServices.openUrl(
-                C.QUrl.fromLocalFile(str(models.outputs()))
-            ):
-                self.status.setText(str(models.outputs()))
-        except Exception as e:
-            self.status.setText(str(e))
-
-    def open_advanced(self):
-        if self.future:
-            return
-        self.pause()
-        self.hide()
-        try:
-            self.advanced()
-        except Exception as e:
-            self.show()
-            self.status.setText(str(e))
-
-    def begin(self, fn, done, msg, capturing=False):
-        if self.future:
-            return
-        self.pause()
-        self.status.setText(msg)
-        self.cancel.clear()
-        self.capturing = capturing
-        self.shown = False
-        self.pending = None
-        self.msg = None
-        self.done = done
-        self.future = self.pool.submit(fn)
-        self.refresh()
+    def status_from_worker(self,msg):
+        translations={"Opening camera…":tr("Abriendo cámara…","Opening camera…"),
+                      "Processing video…":tr("Procesando vídeo…","Processing video…")}
+        with self.mail_lock:self.msg=translations.get(msg,msg)
 
     def camera(self):
         if self.future:
             self.cancel.set()
-            self.record.setEnabled(False)
-            self.status.setText("Finalizando…")
-            return
-        self.start(self.cam.value())
+            if self.controller.state in (State.RECORDING,State.PAUSED):self.controller.stop()
+            self.refresh();return
+        self.start(self.devices.currentData() if self.devices.count() else self.cam.value())
+
+    def start(self,source):
+        if self.future:return
+        # The registry performs SHA verification off the GUI thread.
+        def consent(needed):
+            if not needed:self.start_tracking(source,False);return
+            dialog=W.QMessageBox(W.QMessageBox.Question,"Google MediaPipe",
+              tr("Descargar los detectores oficiales que faltan (hasta 48 MB por modelo). Solo se envían peticiones de descarga; las imágenes permanecen en tu equipo.\n"+models.TERMS,
+                 "Download missing official detectors (up to 48 MB per model). Only model download requests are sent; images stay on your device.\n"+models.TERMS),
+              W.QMessageBox.Yes|W.QMessageBox.No,self)
+            self.consent=dialog
+            dialog.finished.connect(lambda result:self.start_tracking(source,True) if result==W.QMessageBox.Yes else self.status.setText(tr("Descarga cancelada.","Download cancelled.")))
+            dialog.open()
+        kinds=("pose",)+(("face",) if self.with_face.isChecked() else ())+(("hands",) if self.with_hands.isChecked() else ())
+        self.begin(lambda:models.missing(kinds),consent,tr("Comprobando detectores…","Checking detectors…"))
+
+    def start_tracking(self,source,allowed):
+        if not self.controller.start_source("camera" if isinstance(source,int) else "video",str(self.target) if self.target else None):return
+        from .capture import unified_track
+        high=self.high.isChecked();face=self.with_face.isChecked();hands=self.with_hands.isChecked()
+        self.output=None
+        def task():return unified_track(source,allowed,self.cancel,self.status_from_worker,self.post,self.controller,high,enable_face=face,enable_hands=hands)
+        self.begin(task,self.capture_done,tr("Preparando seguimiento…","Preparing tracking…"))
+
+    def record_take(self):self.controller.record();self.refresh()
+    def pause_take(self):self.controller.pause();self.refresh()
+    def stop_take(self):
+        if self.controller.stop():self.cancel.set()
+        self.refresh()
+    def capture_done(self,key):
+        self.image.clear();self.image.setText(tr("Cámara desactivada","Camera off"))
+        if key:self.loaded(key,self.store.load(key))
+        else:self.status.setText(tr("Seguimiento detenido.","Tracking stopped."))
+        self.refresh_takes()
 
     def video_file(self):
-        path = W.QFileDialog.getOpenFileName(
-            self, "Vídeo local", "", "Vídeos (*.mp4 *.avi *.mov *.mkv *.webm *.m4v)"
-        )[0]
-        if path:
-            self.start(path)
+        path=W.QFileDialog.getOpenFileName(self,tr("Vídeo local","Local video"),"","Videos (*.mp4 *.avi *.mov *.mkv *.webm *.m4v)")[0]
+        if path:self.start(path)
 
-    def replace_ok(self):
-        return (
-            not self.unsaved
-            or W.QMessageBox.question(
-                self, "Motion", "Hay una toma sin exportar. ¿Descartarla?"
-            )
-            == W.QMessageBox.Yes
-        )
+    def target_label(self):
+        self.avatar_name.setText((self.target.name if self.target else tr("Maniquí incluido","Included mannequin"))+
+          (f" · {len(self.viewer.mesh.links)} "+tr("huesos reconocidos","mapped bones") if self.viewer.mesh else " · "+tr("vista ósea","skeleton preview")))
+        self.update_formats()
 
-    def start(self, source):
-        if self.future or not self.replace_ok():
-            return
-        needed = models.missing(models.ALL)
-        if (
-            needed
-            and W.QMessageBox.question(self, "Google MediaPipe", models.QUESTION)
-            != W.QMessageBox.Yes
-        ):
-            return
-        self.live = isinstance(source, int)
-        self.hint.setText(
-            "Una persona · Mantén el cuerpo y las manos dentro del encuadre. Máximo 5 min."
-        )
+    def select(self):
+        name=W.QFileDialog.getOpenFileName(self,tr("Modelo 3D","3D model"),"","Model (*.glb *.gltf *.vrm *.fbx)")[0]
+        if name:self.import_avatar(Path(name))
 
-        def capture():
-            from .capture import track
+    def import_avatar(self,path):
+        if self.future:return
+        def job():
+            n=formats.inspect(path)
+            try:return n,Mesh(path),None
+            except Exception as e:
+                # Explicit skeleton fallback. Invalid rig files fail inspect.
+                return n,None,str(e)
+        def done(result):
+            n,self.viewer.mesh,warning=result
+            self.target=path;self.settings.setValue("avatar",str(path));self.target_label();self.draw()
+            self.status.setText(tr("Vista de malla no disponible: ","Mesh preview unavailable: ")+warning if warning else f"{n} "+tr("huesos asociados. Vista real; materiales planos.","bones mapped. Live mesh; flat materials."))
+        self.begin(job,done,tr("Validando personaje…","Validating character…"))
 
-            return track(
-                source,
-                bool(needed),
-                self.cancel,
-                lambda s: setattr(self, "msg", s),
-                self.preview,
-            )
+    def clear_target(self):
+        if self.future:return
+        self.target=None;self.viewer.mesh=self.default_mesh;self.settings.remove("avatar");self.target_label();self.draw()
 
-        self.begin(capture, self.captured, "Preparando detectores…", True)
+    def dragEnterEvent(self,e):
+        if not self.future and e.mimeData().hasUrls():e.acceptProposedAction()
+    def dropEvent(self,e):
+        urls=e.mimeData().urls()
+        if len(urls)==1 and urls[0].isLocalFile():
+            p=Path(urls[0].toLocalFile())
+            if p.suffix.lower() in (".glb",".gltf",".vrm",".fbx"):self.import_avatar(p);e.acceptProposedAction()
 
-    def preview(self, rgb, t, body, face, hands, points):
-        self.pending = (rgb, t, body, face, hands, points)
+    def refresh_takes(self):
+        self.takes.blockSignals(True);self.takes.clear()
+        self.takes.addItem(tr("Seleccionar toma","Select take"),None)
+        for meta in self.store.entries():
+            if meta["state"]=="missing":continue
+            name=meta["created"][:16].replace("T"," ")+" · "+meta["source"]
+            if meta["state"]!="ready":name+=" · "+tr("recuperar","recover")
+            else:name+=f" · {meta['duration_s']:.1f} s"
+            self.takes.addItem(name,meta["id"])
+        idx=self.takes.findData(self.key)
+        self.takes.setCurrentIndex(max(0,idx));self.takes.blockSignals(False)
 
-    def captured(self, data):
-        if data is None:
-            self.status.setText("Captura cancelada.")
-            return
-        self.loaded(data)
-        self.unsaved = True
-        self.save_again()
+    def choose_take(self):
+        key=self.takes.currentData()
+        if not key:return
+        def job():
+            if self.store.metadata(key)["state"]!="ready":self.store.recover(key)
+            return self.store.load(key)
+        self.begin(job,lambda data:self.loaded(key,data),tr("Cargando toma…","Loading take…"))
+
+    def loaded(self,key,data):
+        self.key,self.take=key,data;self.controller.set(State.REVIEW)
+        if key:self.settings.setValue("take",key)
+        self.slider.setRange(0,len(data["times_s"])-1);self.slider.setValue(0)
+        self.start_mark,self.end_mark=0,len(data["times_s"])-1;self.mark_range()
+        self.face_channel.clear();self.face_channel.addItems(sorted(data.get("face",{})))
+        self.draw();self.refresh_takes();self.refresh()
+        self.status.setText(tr("Toma lista. Puedes revisar y exportar.","Take ready. Review and export."))
 
     def example(self):
-        if self.replace_ok():
-            self.begin(
-                lambda: canonical(load_npz(self.example_path)),
-                self.loaded,
-                "Cargando ejemplo…",
-            )
+        self.begin(lambda:canonical(load_npz(self.example_path)),lambda d:self.loaded(None,d),tr("Cargando ejemplo…","Loading example…"))
 
-    def loaded(self, data):
-        self.take = data
-        self.unsaved = False
-        self.slider.setRange(0, len(data["times_s"]) - 1)
-        self.slider.setValue(0)
-        self.draw()
-        self.hint.setText(
-            "Vista del esqueleto · Arrastra para girar. El personaje se aplica al exportar."
-        )
-        self.status.setText("Toma lista para exportar.")
-        self.toggle()
+    def mark(self,a):
+        if a:self.start_mark=min(self.slider.value(),self.end_mark-1)
+        else:self.end_mark=max(self.slider.value(),self.start_mark+1)
+        self.mark_range()
+    def mark_range(self):
+        if self.take is not None:self.range.setText(f"{self.take['times_s'][self.start_mark]:.2f} – {self.take['times_s'][self.end_mark]:.2f} s")
+    def derive(self,fn,source):
+        avatar=str(self.target) if self.target else None;parent=self.key
+        def job():
+            d=fn();key=self.store.derive(d,source,avatar,parent=parent);return key,d
+        self.begin(job,lambda r:self.loaded(*r),tr("Guardando copia…","Saving copy…"))
+    def trim(self):
+        data,a,b=self.take,self.start_mark,self.end_mark
+        self.derive(lambda:slice_motion(data,a,b),"trim")
+    def duplicate(self):
+        data=self.take;self.derive(lambda:data,"copy")
+    def edit_face(self):
+        name=self.face_channel.currentText();gain=self.face_gain.value();data=self.take
+        def edit():
+            d=dict(data);d["face"]=dict(data["face"]);d["face"][name]=np.clip(d["face"][name]*gain,0,1);return d
+        if name:self.derive(edit,"facial edit")
 
-    def save_again(self):
-        if self.take is None:
-            return
-        fmt = self.fmt.currentText()
-        target = self.target
-        data = self.take
+    def update_formats(self):
+        old=self.fmt.currentText() or self.settings.value("format","GLB")
+        options=["FBX","BVH"] if self.target and self.target.suffix.lower()==".fbx" else ["GLB","glTF","BVH"]+([] if self.target else ["FBX"])
+        self.fmt.clear();self.fmt.addItems(options)
+        self.fmt.setCurrentText(old if old in options else options[0])
+    def export(self):
+        fmt=self.fmt.currentText();target=self.target;data=self.take
+        self.settings.setValue("format",fmt)
+        if target is None and fmt in ("GLB","glTF"):target=self.default_path
+        self.controller.set(State.EXPORTING)
+        key=self.key;avatar=str(self.target) if self.target else None
+        def job():
+            ref=key or self.store.derive(data,"example",avatar)
+            return ref,formats.export(self.store.load(ref),fmt,target)
+        def done(result):
+            self.key,self.output=result;self.settings.setValue("take",self.key)
+            self.refresh_takes();self.controller.set(State.REVIEW)
+            self.status.setText(tr("Exportado: ","Exported: ")+str(self.output))
+        self.begin(job,done,tr("Exportando…","Exporting…"))
+    def open_path(self,path):
+        if path and path.exists():G.QDesktopServices.openUrl(C.QUrl.fromLocalFile(str(path)))
+    def reference_slots(self,*args):
+        from ..face_mapping.views import SLOTS
+        self.slot.clear();self.slot.addItems(list(SLOTS)[:int(self.profile.currentText() or "3")])
+    def reference_capture(self):
+        if not self.settings.value("geometryConsent",False,type=bool):
+            dialog=W.QMessageBox(W.QMessageBox.Question,"Face Map",tr("Guardar puntos geométricos del rostro localmente, sin fotos ni vídeo. ¿Continuar?","Save facial geometry locally, without photos or video. Continue?"),W.QMessageBox.Yes|W.QMessageBox.No,self)
+            self.geometry_dialog=dialog
+            def confirmed(result):
+                if result==W.QMessageBox.Yes:
+                    self.settings.setValue("geometryConsent",True);self.reference_capture()
+            dialog.finished.connect(confirmed);dialog.open();return
+        if self.controller.request_reference(int(self.profile.currentText()),self.slot.currentText()):
+            self.status.setText(tr("Evaluando referencia en el próximo cuadro…","Checking next frame as reference…"))
+    def open_face_map(self):
+        if self.future:return
+        if self.face_window is not None:
+            self.face_window.raise_();return
+        try:
+            from ..face_mapping.ui import Window
+            w=Window()
+            self.face_window=w
+            w.setAttribute(C.Qt.WA_DeleteOnClose)
+            self.centralWidget().setEnabled(False)
+            def closed(*args):
+                self.face_window=None;self.centralWidget().setEnabled(True);self.refresh()
+            w.destroyed.connect(closed)
+            root=self.store.root/"face-map"
+            w.folder=root
+            if (root/"face.json").is_file():w.open_session_path(root)
+            w.show()
+        except Exception as exc:
+            self.face_window=None;self.centralWidget().setEnabled(True);self.status.setText(str(exc))
+    def open_animation(self):
+        if self.future or not self.take or self.animation is None:return
+        data,key=self.take,self.key
+        def job():
+            from ..animation.project import AnimationProject
+            ref=key or self.store.derive(data,"example")
+            root=self.store.directory(ref)/"animation"
+            path=root/"animation.json"
+            project=AnimationProject(root) if path.is_file() else AnimationProject.create(root,"motion-"+ref)
+            state=project._state()
+            if "source" not in state["takes"]:
+                project.import_take("source",self.store.directory(ref)/"motion.npz")
+            if "motion" not in project._state()["clips"]:
+                project.create_clip("motion","source",name="Motion")
+            return root
+        def open_editor(path):
+            self.pause();self.hide()
+            try:self.animation(path)
+            except Exception as exc:self.show();self.status.setText(str(exc))
+        self.begin(job,open_editor,tr("Preparando animación…","Preparing animation…"))
+    def open_advanced(self):
+        if not self.future:self.pause();self.hide();self.advanced()
+    def replace_ok(self):return True
 
-        def done(out):
-            self.unsaved = False
-            self.status.setText("Guardado en " + str(out))
-            if not self.playing and not self.closing:
-                self.toggle()
-
-        self.begin(
-            lambda: formats.export(data, fmt, target), done, "Guardando " + fmt + "…"
-        )
-
+    def draw(self,*args):
+        if self.take is not None:
+            i=self.slider.value();self.viewer.put(self.take,i);self.clock.setText(f"{self.take['times_s'][i]:.2f} s")
+        else:self.viewer.put(self.viewer.data,self.viewer.frame)
     def pause(self):
-        self.playing = False
-        self.play.setText("Reproducir")
-
+        self.playing=False;self.play.setText(tr("Reproducir","Play"))
     def toggle(self):
-        if self.playing:
-            self.pause()
-            return
-        if self.take is None:
-            return
-        self.playing = True
-        self.play.setText("Pausa")
-        self.epoch = time.monotonic() - self.take["times_s"][self.slider.value()]
-
-    def draw(self, *args):
-        if self.take is None:
-            return
-        i = self.slider.value()
-        self.viewer.pose = self.take["positions_m"][i]
-        self.viewer.update()
-        self.clock.setText("%.1f s" % self.take["times_s"][i])
+        if self.playing:self.pause();return
+        if self.take is None:return
+        self.playing=True;self.play.setText(tr("Pausa","Pause"));self.epoch=time.monotonic()-self.take["times_s"][self.slider.value()]
+    def refresh(self):
+        state=self.controller.state;busy=self.future is not None;active=state in (State.PREPARING,State.LIVE,State.RECORDING,State.PAUSED,State.FINALIZING)
+        for b in (self.avatar,self.reset,self.video,self.demo,self.cam,self.devices,self.takes,self.more,self.face_map,self.high,self.with_face,self.with_hands):b.setEnabled(not busy)
+        self.activate.setEnabled(not busy or active and not self.cancel.is_set())
+        self.activate.setText(tr("Detener seguimiento","Stop tracking") if active else tr("Activar cámara","Enable camera"))
+        self.ref_capture.setEnabled(state in (State.LIVE,State.RECORDING,State.PAUSED) and self.controller.source=="camera" and self.with_face.isChecked())
+        self.record.setEnabled(state==State.LIVE and self.controller.source=="camera")
+        self.pause_record.setEnabled(state in (State.RECORDING,State.PAUSED) and self.controller.source=="camera")
+        self.pause_record.setText(tr("Continuar","Resume") if state==State.PAUSED else tr("Pausar","Pause"))
+        self.stop_record.setEnabled(state in (State.RECORDING,State.PAUSED))
+        ready=not busy and self.take is not None
+        for b in (self.play,self.slider,self.mark_a,self.mark_b,self.crop,self.copy,self.save,self.fmt):b.setEnabled(ready)
+        self.face_edit.setEnabled(ready and bool(self.take.get("face")))
+        self.animation_button.setEnabled(ready and self.animation is not None)
+        self.open_result.setEnabled(not busy and self.output is not None and self.output.is_file())
 
     def poll(self):
         if self.future:
-            msg, self.msg = self.msg, None
-            if msg:
-                self.status.setText(msg)
-            frame, self.pending = self.pending, None
-            if frame is not None:
-                rgb, t, body, face, hands, self.viewer.live_points = frame
-                self.viewer.frame = G.QImage(
-                    rgb.data,
-                    rgb.shape[1],
-                    rgb.shape[0],
-                    rgb.strides[0],
-                    G.QImage.Format_RGB888,
-                ).copy()
-                self.viewer.update()
-                self.clock.setText("%.1f s" % t)
-                self.status.setText(
-                    ("Grabando" if self.live else "Procesando vídeo")
-                    + ("  ·  Cuerpo" if body else "")
-                    + ("  ·  Rostro" if face else "")
-                    + f"  ·  Manos {hands}"
-                )
-                if not self.shown and not self.cancel.is_set():
-                    self.shown = True
-                    self.refresh()
-            if self.future.done():
-                job, self.future = self.future, None
-                self.viewer.frame = self.viewer.live_points = None
-                self.viewer.update()
-                self.capturing = False
-                try:
-                    self.done(job.result())
-                except InterruptedError:
-                    self.status.setText("Cancelado.")
-                except Exception as e:
-                    self.status.setText("No se completó la operación. " + str(e)[:260])
+            with self.mail_lock:
+                msg,self.msg=self.msg,None;packet,self.pending=self.pending,None
+            if msg:self.status.setText(msg)
+            if packet:
+                rgb,data,stats=packet
+                if self.mirror.isChecked():rgb=np.ascontiguousarray(rgb[:,::-1])
+                q=G.QImage(rgb.data,rgb.shape[1],rgb.shape[0],rgb.strides[0],G.QImage.Format_RGB888).copy()
+                self.image.setPixmap(G.QPixmap.fromImage(q).scaled(self.image.size(),C.Qt.KeepAspectRatio,C.Qt.SmoothTransformation))
+                if data is not None:self.viewer.put(data,len(data["times_s"])-1)
+                self.signals.setText(tr("Cuerpo","Body")+(" ✓" if stats["body"] else " —")+"   "+tr("Rostro","Face")+(" ✓" if stats["face"] else " —")+"   "+tr("Manos","Hands")+f" {stats['hands']}")
+                self.duration.setText(f"{stats['elapsed']:.1f} s")
+                self.diag.setText(f"{stats['fps']:.1f} fps · p95 {stats['p95_ms']:.0f} ms · "+tr("omitidos","skipped")+f" {stats['skipped']} · RSS {stats.get('rss') or '—'} MiB")
                 self.refresh()
-                if self.closing and not self.future:
-                    self.close()
+            if self.future.done():
+                f,self.future=self.future,None
+                try:self.done(f.result())
+                except Exception as e:
+                    self.controller.set(State.ERROR);self.image.clear();self.image.setText(tr("Cámara desactivada","Camera off"));self.status.setText(tr("No se completó: ","Could not complete: ")+str(e)[:300]);self.refresh_takes()
+                self.refresh()
+                if self.closing and not self.future:self.close()
         elif self.playing and self.take is not None:
-            times = self.take["times_s"]
-            t = (time.monotonic() - self.epoch) % times[-1]
-            self.slider.setValue(int(np.searchsorted(times, t, side="right") - 1))
+            t=(time.monotonic()-self.epoch)%self.take["times_s"][-1]
+            self.slider.setValue(int(np.searchsorted(self.take["times_s"],t,side="right")-1))
 
-    def closeEvent(self, e):
+    def closeEvent(self,e):
+        if self.face_window is not None:
+            self.face_window.raise_();e.ignore();return
         if self.future:
-            self.closing = True
-            self.cancel.set()
-            self.status.setText("Cerrando la captura…")
-            e.ignore()
-            return
-        if not self.replace_ok():
-            self.closing = False
-            e.ignore()
-            return
-        self.timer.stop()
-        self.pool.shutdown(wait=False)
-        e.accept()
-        self.finish()
+            self.closing=True;self.cancel.set();self.controller.stop()
+            self.status.setText(tr("Cerrando y guardando…","Closing and saving…"));e.ignore();return
+        self.timer.stop();self.pool.shutdown(wait=False);e.accept();self.finish()

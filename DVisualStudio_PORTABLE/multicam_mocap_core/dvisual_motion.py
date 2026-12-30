@@ -9,7 +9,7 @@ BG="#11151d"; PANEL="#1b2230"; FG="#e5edf7"; MUTED="#98a9be"; BLUE="#53a8ff"
 # W3: load the shared visual contract from the installed suite (also for direct entry).
 for _suite_parent in Path(__file__).resolve().parents:
     if (_suite_parent / "workspace" / "studio.py").is_file():
-        sys.path.insert(0,str(_suite_parent));break
+        sys.path.insert(0,str(_suite_parent));sys.path.insert(0,str(_suite_parent/"character_core/src"));break
 from workspace.studio import StudioLook
 LOOK=StudioLook('motion')
 BG=LOOK.c['bg']; PANEL=LOOK.c['panel']; FG=LOOK.c['text']; MUTED=LOOK.c['muted']; BLUE=LOOK.c['accent']
@@ -279,7 +279,14 @@ def main():
   def finished():
    if hasattr(w,'editor'):w.editor.review_view.close()
    w.destroy()
-  w.quick=Quick(advanced,finished);w.quick.show()
+  def open_unified_animation(path):
+   from mocap_core.animation.editor.ui import Editor
+   editor_root=tk.Toplevel(w)
+   def back():
+    w.quick.show();w.quick.raise_()
+   try:Editor(editor_root,core=core,initial_project=path,on_close=back)
+   except Exception:editor_root.destroy();back();raise
+  w.quick=Quick(advanced,finished,open_unified_animation);w.quick.show()
  else:
   app=App(w,core)
   if os.environ.get("DV_NATIVE_PROJECT"):app.work("Abriendo sesión",lambda:core.inspect_session(os.environ["DV_NATIVE_PROJECT"]),app.set_session)

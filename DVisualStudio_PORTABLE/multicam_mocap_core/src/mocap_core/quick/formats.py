@@ -164,6 +164,8 @@ def bvh(d):
 
 
 def read_gltf(path):
+    if path.stat().st_size > 128 * 1024**2:
+        raise ValueError("El personaje supera 128 MB.")
     raw = path.read_bytes()
     binary = b""
     if raw[:4] == b"glTF":
@@ -279,6 +281,54 @@ def facial_weights(names, source, base, n):
             out[:, i] = np.mean(values, axis=0)
             found = True
     return out.ravel() if found else None
+
+
+def mesh_weights(doc, node_index, source, count, n):
+    """Shared named morph and VRM 0.x/1.0 bind mapping for preview/export.
+    VRM material and texture-transform binds are intentionally not animated.
+    """
+    node=doc["nodes"][node_index]
+    mesh=doc["meshes"][node["mesh"]]
+    base=node.get("weights",mesh.get("weights",[0.]*count))
+    if len(base)!=count or not np.isfinite(base).all():
+        raise ValueError("Invalid morph defaults")
+    names=mesh.get("extras",{}).get("targetNames",[])
+    direct=facial_weights(names,source,base,n) if len(names)==count else None
+    if not source:return None
+    values=np.reshape(direct,(n,count)) if direct is not None else np.tile(base,(n,1)).astype(float)
+    channels={norm(k):v for k,v in source.items()}
+    groups={
+        "blink":("eyeblinkleft","eyeblinkright"),"blinkleft":("eyeblinkleft",),
+        "blinkright":("eyeblinkright",),"aa":("jawopen",),"a":("jawopen",),
+        "happy":("mouthsmileleft","mouthsmileright"),"joy":("mouthsmileleft","mouthsmileright"),
+        "sad":("mouthfrownleft","mouthfrownright"),"sorrow":("mouthfrownleft","mouthfrownright"),
+        "ou":("mouthpucker",),"u":("mouthpucker",),"surprised":("browinnerup",)
+    }
+    found=direct is not None
+    ext=doc.get("extensions",{})
+    def apply(name,binding,legacy,binary):
+        nonlocal found
+        key=norm(name)
+        parts=[channels[k] for k in groups.get(key,(key,)) if k in channels]
+        if not parts:return
+        target=binding.get("mesh" if legacy else "node")
+        idx=binding.get("index")
+        if target!=(node["mesh"] if legacy else node_index) or not isinstance(idx,int) or not 0<=idx<count:return
+        weight=float(binding.get("weight",100 if legacy else 1))/(100 if legacy else 1)
+        if not np.isfinite(weight):return
+        signal=np.mean(parts,axis=0)
+        if binary:signal=(signal>=.5).astype(float)
+        values[:,idx]=np.clip(signal*weight,0,1)
+        found=True
+    for group in ext.get("VRM",{}).get("blendShapeMaster",{}).get("blendShapeGroups",[]):
+        for b in group.get("binds",[]):
+            apply(group.get("presetName") or group.get("name",""),b,True,group.get("isBinary",False))
+    expressions=ext.get("VRMC_vrm",{}).get("expressions",{})
+    for family in ("preset","custom"):
+        for name,group in expressions.get(family,{}).items():
+            for b in group.get("morphTargetBinds",[]):
+                apply(name,b,False,group.get("isBinary",False))
+    return values.ravel() if found else None
 
 
 def glb(d, path=None, as_text=False):
@@ -496,21 +546,23 @@ def glb(d, path=None, as_text=False):
             local[i] = r
         else:
             local[i] = to_matrix(node.get("rotation", [0, 0, 0, 1]))
+    if path:
+        from .preview import node_transforms, root_track
+        transforms, hierarchy, world, _, _ = node_transforms(doc)
+        motion = root_track(d, links, transforms, world, hierarchy)
+        if motion is not None:
+            i, translations = motion
+            channel(i, "translation", translations, "VEC3")
     for i, r in retarget(d, links, parents, local):
         channel(i, "rotation", continuous(to_quat(r)), "VEC4")
     for i, node in enumerate(nodes):
         if "mesh" not in node:
             continue
         mesh = doc["meshes"][node["mesh"]]
-        names = mesh.get("extras", {}).get("targetNames", [])
-        if not names or len(names) != len(mesh["primitives"][0].get("targets", [])):
+        counts={len(p.get("targets",[])) for p in mesh["primitives"]}
+        if len(counts)!=1 or not next(iter(counts)):
             continue
-        weights = facial_weights(
-            names,
-            d.get("face"),
-            node.get("weights", mesh.get("weights", [0] * len(names))),
-            len(d["times_s"]),
-        )
+        weights = mesh_weights(doc,i,d.get("face"),next(iter(counts)),len(d["times_s"]))
         if weights is not None:
             channel(i, "weights", weights, "SCALAR")
     doc.setdefault("animations", []).append(anim)
@@ -566,6 +618,22 @@ def export(data, fmt="GLB", target=None):
         + "."
         + fmt.lower()
     )
+    if fmt == "GLB":
+        magic, version, total = struct.unpack_from("<4sII", result)
+        if magic != b"glTF" or version != 2 or total != len(result):
+            raise ValueError("Invalid GLB export")
+        size = struct.unpack_from("<I", result, 12)[0]
+        doc = json.loads(result[20:20+size])
+        if not doc.get("animations") or not doc["animations"][-1]["channels"]:
+            raise ValueError("Animation missing from GLB")
+    elif fmt == "glTF":
+        doc=json.loads(result)
+        if not doc.get("animations") or not doc["animations"][-1]["channels"]:
+            raise ValueError("Animation missing from glTF")
+    elif fmt == "BVH" and b"MOTION" not in result:
+        raise ValueError("BVH motion missing")
     with atomic_open(out, "wb") as f:
         f.write(result)
+    if not out.is_file() or out.stat().st_size != len(result):
+        raise OSError("Export incomplete")
     return out
