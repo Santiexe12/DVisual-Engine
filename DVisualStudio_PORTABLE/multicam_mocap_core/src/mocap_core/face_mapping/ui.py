@@ -82,7 +82,8 @@ class Preview(W.QLabel):
             return C.QPointF(x*pix.width()/w,y*pix.height()/h)
         if layer is not None:
             overlay(painter,at,pix.width()/w,layer)
-            points={k:v for k,v in points.items() if k in REGIONS.get(layer[1],{}) and k not in layer[4]}
+            points={k:v for k,v in layer.points.items() if k in REGIONS.get(layer.active,{}) and k not in layer.proposal}
+            if layer.cursor:tips=()
             selected=None
         for k,pt in points.items():
             center=at(pt)
@@ -255,7 +256,7 @@ class Window(PaintPanel,W.QMainWindow):
         self.update_character_action()
         b.addWidget(self.solve_button)
         self.metric_label=label(b,"")
-        self.show_regions=W.QCheckBox(tr("Ver zonas corregidas en 3D","Show corrected regions in 3D"))
+        self.show_regions=W.QCheckBox(tr("Ver zonas pintadas en 3D","Show painted regions in 3D"))
         self.show_regions.toggled.connect(self.compare)
         b.addWidget(self.show_regions)
         self.param=W.QComboBox()
@@ -320,7 +321,7 @@ class Window(PaintPanel,W.QMainWindow):
         self.timer.timeout.connect(self.poll)
         self.timer.start(33)
         self.shortcuts=[]
-        for code,fn in (("Ctrl+Z",lambda:self.undo(-1)),("Ctrl+Y",lambda:self.undo(1)),("Escape",lambda:self.choose_region(None)),("Ctrl+Return",lambda:self.apply_paint() if self.brush.pending else self.commit())):
+        for code,fn in (("Ctrl+S",self.save),("Ctrl+Z",lambda:self.undo(-1)),("Ctrl+Y",lambda:self.undo(1)),("Escape",lambda:self.choose_region(None)),("Ctrl+Return",lambda:self.apply_paint() if self.accept_paint.isVisible() else self.commit())):
             self.shortcuts.append(G.QShortcut(G.QKeySequence(code),self,activated=fn))
 
     def change_tab(self,index):
@@ -397,8 +398,8 @@ class Window(PaintPanel,W.QMainWindow):
             self.infer=self.pool.submit(self.detector.infer,rgb,self.next_index,t,self.original_flip.isChecked())
 
     def stop_camera(self):
-        self.brush.reset()
-        self.paint_state=None
+        self.finish_paint()
+        self.surface=None
         if self.camera:
             self.camera.close()
             self.camera=None
@@ -469,9 +470,11 @@ class Window(PaintPanel,W.QMainWindow):
 
     def update_packet(self,p):
         self.packet=p
-        if self.active_region and self.paint_enabled():
+        if self.paint_enabled():
             live_pts=automatic(p.face) if p.face is not None else {}
-            self.paint_state=self.brush.feed(self.s,self.slot(),self.active_region,p,live_pts)
+            self.track_paint(p,live_pts)
+        else:
+            self.surface=None
         if self.avatar is not None and self.tabs.currentIndex()==2:
             img=self.avatar.draw(p)
             self.monitor.setPixmap(G.QPixmap.fromImage(G.QImage(img.data,285,230,855,G.QImage.Format_RGB888)))
@@ -532,8 +535,9 @@ class Window(PaintPanel,W.QMainWindow):
 
     def select(self,*_):
         if self.sender() is self.list:
+            self.finish_paint()
+            self.surface=None
             self.active_region=None
-            self.brush.reset()
             self.paint_state=None
             self.dragging=False
         self.ptr.reset()
@@ -541,8 +545,9 @@ class Window(PaintPanel,W.QMainWindow):
         self.redraw()
 
     def refresh(self,slot=None):
+        self.finish_paint()
+        self.surface=None
         self.active_region=None
-        self.brush.reset()
         self.dragging=False
         self.paint_state=None
         slot=slot or self.slot()
@@ -603,7 +608,7 @@ class Window(PaintPanel,W.QMainWindow):
             layer=self.paint_layer()
             self.preview.display(rgb,pts,self.anchor.currentData(),manual,flip=self.flip.isChecked(),layer=layer)
             if k not in self.s.frames:self.info.setText(tr("Solo geometría guardada. Activa la cámara para ver tu cara.","Geometry only. Start the camera to see your face."))
-            elif layer:self.info.setText(tr("Los colores son guías. Solo se guardan los cambios que apliques.","Colors are guides. Only applied edits are saved."))
+            elif layer:self.info.setText(tr("Los trazos quedan en la sesión. Pulsa Guardar para conservarlos al cerrar.","Strokes stay in this session. Save to keep them after closing."))
             else:self.info.setText(tr("○ Automático   □ Corregido   ◉ Selección","○ Automatic   □ Edited   ◉ Selected"))
         else:
             self.preview.rect_image=None
@@ -669,8 +674,11 @@ class Window(PaintPanel,W.QMainWindow):
 
     def undo(self,n):
         if not self.task and not self.recording:
+            self.finish_paint()
             self.s.undo(n)
-            self.reset_paint()
+            self.paint_state=None
+            self.redraw()
+            if self.tabs.currentIndex()==1:self.compare()
 
     def import_photo(self):
         path=W.QFileDialog.getOpenFileName(self,"RGB","","JPEG / PNG / WebP (*.jpg *.jpeg *.png *.webp)")[0]
@@ -722,6 +730,11 @@ class Window(PaintPanel,W.QMainWindow):
             if not self.confirm_neutral_photo(rgb):
                 return
             v=dict(v,issues=[],accepted=True)
+        if (k in self.s.views and self.s.views[k]["sha256"]!=v["sha256"] and paint.strokes(self.s,k)
+                and not self.ask(tr("La foto nueva sustituirá la referencia. Sus trazos se quedarán en la anterior. ¿Reemplazar?",
+                                    "New photo will replace the reference. Strokes stay with the previous photo. Replace it?"))):
+            return
+        self.finish_paint()
         views.accept(self.s,v,rgb)
         self.status.setText(tr("Vista aceptada","View accepted")+" · "+caption(k))
         self.refresh(k)
@@ -747,6 +760,7 @@ class Window(PaintPanel,W.QMainWindow):
 
     def save(self):
         if self.task or self.recording:return
+        self.finish_paint()
         if not self.folder:self.folder=auto.outputs()/("FaceMap-"+self.s.meta["session_id"])
         photos=self.photos.isChecked()
         if not self.ask(tr("Se guardará geometría personal. Las revisiones anteriores conservan sus referencias. ¿Continuar?",
@@ -809,7 +823,7 @@ class Window(PaintPanel,W.QMainWindow):
 
     def fit_controls(self):
         review=bool(self.s.fit and self.basis)
-        self.show_regions.setVisible(review and any("paint" in e for e in self.s.edits[:self.s.cursor]))
+        self.show_regions.setVisible(review and any(paint.strokes(self.s,k) for k in self.s.views if views.role(k)=="neutral"))
         self.yaw.setVisible(review)
         self.uv_button.setVisible(bool(self.s.fit and self.s.meta["profile"]==20 and self.s.frames))
         self.apply_button.setEnabled(bool(self.s.fit and self.s.fit.get("fit_status")=="review" and self.ref))

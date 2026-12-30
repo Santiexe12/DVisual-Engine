@@ -254,7 +254,10 @@
             ],
             "properties": {
               "v": {
-                "const": 1
+                "enum": [
+                  1,
+                  2
+                ]
               },
               "region": {
                 "enum": [
@@ -274,7 +277,7 @@
               },
               "path": {
                 "type": "array",
-                "minItems": 2,
+                "minItems": 1,
                 "maxItems": 160,
                 "items": {
                   "type": "array",
@@ -286,6 +289,57 @@
                   }
                 }
               }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "v": {
+                      "const": 1
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "path": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "clear_region": {
+            "enum": [
+              "forehead",
+              "brow",
+              "eyes",
+              "nose",
+              "cheeks",
+              "mouth",
+              "jaw",
+              "ears"
+            ]
+          },
+          "paint_fit": {
+            "enum": [
+              "forehead",
+              "brow",
+              "eyes",
+              "nose",
+              "cheeks",
+              "mouth",
+              "jaw",
+              "ears"
+            ]
+          },
+          "forehead_limit": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
             }
           }
         },

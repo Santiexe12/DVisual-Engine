@@ -48,7 +48,15 @@ Para la comprobación Godot usa una carpeta de proyecto de prueba con project.go
 - **English**. The tests use synthetic observations with real MPFB2/Blender generation and Godot editor import. Camera inference, human accuracy, occlusion, handedness, real pinch and gaze, physical performance on 4 GB, Windows and installers remain unverified. The live view is a deformed point cloud with hand lines. Expression photos are separate from timed calibration. UV output requires review. Some targets are compound. The direct exporter uses the in-memory take. No biometric recognition or automatic upload is involved.
 
 
-## Regional brush
+## Internal 31.2 · Face Map
+
+The session stores visual ink (paint v2, 1–160 samples), a forehead edge and reversible region clears separately from landmark corrections. Previous v1 records remain readable. One view can hold 128 visible strokes. A clear preserves the underlying history. The existing 10,000-event session limit and 16 MiB anchor document limit still apply. Save a new revision explicitly. Use 31.2 or later to reopen new projects.
+
+A single triangulation of the reference is shared by the overlay and inverse fingertip projection. New automatic references include 52 additional XY samples. Older views use the available landmarks. Triangle weights are cached in memory. The estimated upper margin extends up to 0.48 reference widths. Pose changes beyond 64° yaw or 44° pitch from the reference suspend projection. Face loss, ambiguous hands and large jumps stop the current segment without bridging the gap. This is an image-space approximation. Physical contact and hidden skin cannot be measured by this overlay.
+
+Linux, OpenCV 4.14, Qt offscreen. The updated face_paint_checks covers overshoot, short strokes, pose, detector jitter, hand obstruction, loss, geometry-only round trip, mixed v1/v2, clear/undo and fit isolation. face_paint_ui drives mirror drawing, photo edge exit, manual forehead edge, explicit adjustment, synthetic camera packets and tracking recovery. face_map_ui covers ES/EN and 3/6/20. Real camera behavior, Windows, limited-memory hardware and end-to-end Blender fitting were not retested for this patch.
+
+## Earlier regional brush checks (31.1)
 
 The reference stores one edit per accepted stroke in the existing revision history.
 Each optional paint record identifies the region, radius and up to 160 unmirrored pixel coordinates.

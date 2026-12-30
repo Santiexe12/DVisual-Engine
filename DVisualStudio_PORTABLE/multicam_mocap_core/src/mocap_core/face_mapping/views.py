@@ -58,7 +58,7 @@ def assess(session,slot,rgb,packet=None,manual_pose=None,orientation=1,low=False
             pose=packet.angles if packet.quat is not None else manual_pose
             pts=automatic(packet.face)
             lo,hi=packet.face[:,:2].min(0).astype(int),packet.face[:,:2].max(0).astype(int)
-            if min(lo)<0 or hi[0]>=w or hi[1]>=h:issues.append("outside")
+            if (packet.face[:, :2] < 0).any() or hi[0]>=w or hi[1]>=h:issues.append("outside")
             else:roi=rgb[lo[1]:hi[1]+1,lo[0]:hi[0]+1]
             if role(slot)!="expression" and any(packet.scores.get(c,0)>.48 for c in
                  ("eyeBlinkLeft","eyeBlinkRight","jawOpen","mouthSmileLeft","mouthSmileRight","mouthPucker")):
@@ -80,11 +80,16 @@ def assess(session,slot,rgb,packet=None,manual_pose=None,orientation=1,low=False
     clipped=float(np.mean((gray<5)|(gray>250)))
     if sharp<.015:issues.append("blur")
     if gray.mean()<40 or gray.mean()>220 or clipped>.25:issues.append("light")
-    return dict(slot_id=slot,role=role(slot),width=w,height=h,sha256=sha,orientation=orientation,
+    result = dict(slot_id=slot,role=role(slot),width=w,height=h,sha256=sha,orientation=orientation,
                 intended_pose_deg=SLOTS[slot],estimated_pose_deg=pose,manual_pose=not pts,
                 quality=dict(sharpness=sharp,clipping=clipped,luma=float(gray.mean())),issues=issues,
                 accepted=not issues,automatic=pts,relative_path=None,
                 timestamp_ns=packet.t_ns if packet else None,annotation_refs=list(pts))
+
+    if pts and (not issues or issues == ["neutral"]):
+        from .surface import samples
+        result["surface_xy"] = samples(packet.face).tolist()
+    return result
 
 def accept(session,view,rgb):
     require(view["accepted"] and not view["issues"] and digest(rgb)==view["sha256"],"Invalid slot")

@@ -4,10 +4,11 @@
 
 Open **Motion → Face Map** or start from Character with a neutral project. Capture an unobstructed reference. **Assisted** flags missing or unusual landmarks with ! using geometry and comparable neutral views. **Automatic** hides the brush. **Manual** lets you choose the order.
 
-Select a colored region. Hold one index finger briefly in the air over it, move along the feature, then withdraw your hand. Keep clear of your eyes and skin. With the camera stopped, drag on the reference photo. Click missing landmarks first if prompted. Check white points, then choose **Apply stroke** or **Retry**. Undo and redo operate on each stroke. Save to retain changes. Photo storage is optional. Treat saved geometry and stroke paths as personal data.
+Choose **Forehead** and slide one index finger along your forehead, then withdraw your hand. A webcam tracks the visible fingertip and cannot verify contact. Avoid touching your eyes. With the camera off, drag over the photo. **Size** affects the next stroke. The guide expands with your marks. To set its upper boundary, stop the camera, select **Set forehead edge** and click on the photo. A dashed line inside the paint marks estimated projections. Occluded parts return with the face. Resume with a new stroke after tracking loss.
 
-Complete the views, then choose **Character → Create and fit face** or open an existing neutral character. Inspect the comparison and toggle **Show corrected regions in 3D** before applying a new revision. These are visual guides. Fitting uses corrected neutral landmarks and available hm08 controls. The reference overlay follows visible landmarks near the captured angle. Individual controls remain under **Point editor and settings**.
+The session keeps each mark on release, even outside the guide. **Clear region** removes ink and the visual edge while preserving confirmed corrections. Undo and redo include clearing. Use **Save** or Ctrl+S to keep work after closing. Photos are optional. Geometry and strokes are personal data.
 
+To modify anatomy, review the white points and choose **Adjust points** when available. Each adjustment can be undone separately. Missing landmarks can be placed in **Point editor and settings**. Complete the references and choose **Character → Create and fit face** or open a neutral character. **Show painted regions in 3D** highlights the corresponding regions. Fitting uses automatic and confirmed neutral landmarks and available hm08 controls. The exported skin keeps its materials.
 
 [Español](../../FACE_MAP.md) · [QA](QA.md) · [Dependencies and targets](manifest.json)
 

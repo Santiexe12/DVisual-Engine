@@ -36,7 +36,7 @@ class InternalUpdateTest(unittest.TestCase):
 
     def test_real_catalog_delta_and_repair(self):
         plan = update.check(self.root, download)
-        self.assertEqual(plan.version, "31.1")
+        self.assertEqual(plan.version, update.read_version(APP))
         self.assertGreater(len(plan.entries), 10)
         downloaded = []
 
@@ -47,7 +47,7 @@ class InternalUpdateTest(unittest.TestCase):
         backup = update.apply(self.root, plan, tracked)
         self.assertEqual(len(downloaded), len(plan.entries))
         self.assertEqual((backup / "workspace/ui.py").read_text(), "# prior local file\n")
-        self.assertEqual(update.read_version(self.root), "31.1")
+        self.assertEqual(update.read_version(self.root), plan.version)
         self.assertEqual(self.project.read_bytes(), b"personal")
         suite = json.loads((self.root / update.SUITE).read_text())
         self.assertEqual(suite["keep.txt"], "old")

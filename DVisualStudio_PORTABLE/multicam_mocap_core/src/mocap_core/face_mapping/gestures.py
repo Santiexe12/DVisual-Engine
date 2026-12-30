@@ -39,6 +39,7 @@ class Session:
         self.views={}
         self.edits=[]
         self.cursor=0
+        self.history_epoch=0
         self.version=0
         self.fit=None
         self.calibration=None
@@ -57,20 +58,24 @@ class Session:
 
     def edit(self,slot,points,source="manual",**info):
         view=self.views[slot]
-        require(source in ("manual","finger") and points,"Invalid edit")
+        require(source in ("manual","finger") and
+                (points or {"paint", "clear_region", "forehead_limit"} & info.keys()), "Invalid edit")
         for key,p in points.items():
             require(key in ANCHORS and (p is None or (np.shape(p)==(2,) and
                 np.isfinite(p).all() and 0<=p[0]<view["width"] and 0<=p[1]<view["height"])),"Invalid anchor")
         prior=self.points(slot)
         self.edits[self.cursor:]=[dict(slot=slot,sha256=view["sha256"],source=source,operator="local",
-            previous={k:prior.get(k) for k in points},points=deepcopy(points),revision=self.meta["neutral_revision"]+1,**info)]
+            previous={k:prior.get(k) for k in points},points=deepcopy(points),revision=self.meta["neutral_revision"]+int(bool(points)),**info)]
         self.cursor+=1
-        self.touch()
+        self.history_epoch+=1
+        if points:self.touch()
 
     def undo(self,delta=-1):
         if 0<=self.cursor+delta<=len(self.edits):
+            lo,hi=sorted((self.cursor,self.cursor+delta))
             self.cursor+=delta
-            self.touch()
+            self.history_epoch+=1
+            if any(e["points"] for e in self.edits[lo:hi]):self.touch()
 
     def status(self,slot):
         view=self.views[slot]

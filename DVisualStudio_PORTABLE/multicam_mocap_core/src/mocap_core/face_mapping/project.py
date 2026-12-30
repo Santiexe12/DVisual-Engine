@@ -63,7 +63,11 @@ def _save(s,root,photos):
             views[k]=dict(v,relative_path=name,anchor_status=s.status(k))
         write_json(tmp/"face_session.json",dict(s.meta,consent_scope="photos" if photos else "geometry",asset_refs=list(views)))
         write_json(tmp/"views.json",dict(schema_version=1,views=views))
-        write_json(tmp/"anchors.json",dict(schema_version=1,edits=s.edits,cursor=s.cursor,ids=list(ANCHORS)))
+        import json
+        with (tmp/"anchors.json").open("w", encoding="utf-8") as f:
+            json.dump(dict(schema_version=1, edits=s.edits, cursor=s.cursor, ids=list(ANCHORS)),
+                      f, allow_nan=False, separators=(",", ":"))
+        require((tmp/"anchors.json").stat().st_size <= 16*1024**2, "RESOURCE_LIMIT")
         np.savez_compressed(tmp/"observations.npz",**observations(s))
         for name,obj in (("fit",s.fit),("calibration",s.calibration)):
             if obj is not None:write_json(tmp/(name+".json"),obj)
@@ -100,6 +104,11 @@ def load(root):
                 0<v["width"]*v["height"]<=2000000 and v["width"]>0 and v["height"]>0 and
                 np.shape(v["estimated_pose_deg"])==(2,) and np.isfinite(v["estimated_pose_deg"]).all()
                 and re.fullmatch("[0-9a-f]{64}",v["sha256"]) and not v["issues"],"Invalid view")
+        if "surface_xy" in v:
+            from .surface import SAMPLES
+            xy = np.asarray(v["surface_xy"], float)
+            require(xy.shape == (len(SAMPLES), 2) and np.isfinite(xy).all() and
+                    np.all(xy >= 0) and np.all(xy < [v["width"], v["height"]]), "Invalid surface")
         for key,p in v["automatic"].items():
             require(key in ANCHORS and np.shape(p)==(2,) and np.isfinite(p).all() and 0<=p[0]<v["width"] and 0<=p[1]<v["height"],"Invalid anchor")
         if v["relative_path"]:
@@ -109,17 +118,32 @@ def load(root):
             s.frames[k]=rgb
     a=read_json(file("anchors.json"))
     require(a["schema_version"]==1 and a["ids"]==list(ANCHORS) and 0<=a["cursor"]<=len(a["edits"])<=10000,"Invalid history")
-    from .paint import validate,MAX_STROKES
+    from .paint import validate, MAX_STROKES, COLORS
     counts={}
     for e in a["edits"]:
         require(e["slot"] in s.views and e["source"] in ("finger","manual"),"Invalid edit")
+        require(len({"paint","forehead_limit","clear_region","paint_fit"} & e.keys()) <= 1, "Mixed paint operations")
+        if "paint_fit" in e:
+            from .gestures import REGION
+            require(e["paint_fit"] in COLORS and e["points"] and
+                    all(REGION.get(k)==e["paint_fit"] for k in e["points"]), "Invalid correction")
+        if "clear_region" in e:
+            require(e["clear_region"] in COLORS and not e["points"], "Invalid region")
+            if e["sha256"] == s.views[e["slot"]]["sha256"]:
+                counts[e["slot"],e["clear_region"]] = 0
+        if "forehead_limit" in e:
+            xy=np.asarray(e["forehead_limit"],float)
+            view=s.views[e["slot"]]
+            require(xy.shape==(2,) and np.isfinite(xy).all() and not e["points"] and
+                    (e["sha256"]!=view["sha256"] or (np.all(xy>=0) and
+                     np.all(xy<[view["width"],view["height"]]))), "Invalid edge")
         if "paint" in e:
             view=s.views[e["slot"]]
             if e["sha256"]==view["sha256"]:
                 validate(e,view)
-                key=e["slot"]
+                key=e["slot"],e["paint"]["region"]
                 counts[key]=counts.get(key,0)+1
-                require(counts[key]<=MAX_STROKES,"Too many strokes")
+                require(sum(counts.get((e["slot"],r),0) for r in COLORS)<=MAX_STROKES,"Too many strokes")
         for k,p in e["points"].items():
             require(k in ANCHORS and (p is None or (np.shape(p)==(2,) and np.isfinite(p).all())),"Invalid point")
     s.cursor,s.edits,s.meta=a["cursor"],a["edits"],meta
