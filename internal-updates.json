@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "channel": "internal",
-  "version": "31.2",
+  "version": "31.3",
   "files": [
     {
       "path": "desktop/internal-version.json",
-      "sha256": "61f689fc9ee837ca9e10d310e9a1f764eff974b6bb7df3ae92458d093bcdef3b",
+      "sha256": "39ffe6ea4c69396fe5f6bef1c89279e31f84640bb858e0c4dc5d42d069392ec7",
       "bytes": 19
     },
     {
@@ -60,8 +60,8 @@
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/ui.py",
-      "sha256": "cfe9c1c1d4fa3c787ef59be49da3212b1d9e24fdd8ecfcd5901295e37887c159",
-      "bytes": 48530
+      "sha256": "229fea85f0d1e9a06c8ccc117052b662d2fd7689bcd26f18342261ec37172732",
+      "bytes": 49081
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/views.py",
@@ -110,13 +110,23 @@
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/quick/ui.py",
-      "sha256": "51af48446d88163bf90fbdc264859dedde9086cf4b1bc89c95eca84c4be6e12f",
-      "bytes": 31088
+      "sha256": "3c8ed970df2fa8d9e877fbaf63a5b635420bd9547e55bcda9a15b164590e308b",
+      "bytes": 31728
     },
     {
       "path": "workspace/amateur.py",
       "sha256": "05a6377540f6cc9edcdcf1acc198c908b8d7adfccd2fe3cd43c3ee81b39ef996",
       "bytes": 16913
+    },
+    {
+      "path": "workspace/guide_assets.json",
+      "sha256": "17a3b01a76babeda3ddb86ed93348602660f137822aeb4937b3574c3e3e3aa18",
+      "bytes": 33513
+    },
+    {
+      "path": "workspace/guide_assets.py",
+      "sha256": "a282aa6f6f5cf606065894533cff38778f26cc216885b3f0059105a808d1b5f3",
+      "bytes": 6649
     },
     {
       "path": "workspace/ui.py",
@@ -127,6 +137,11 @@
       "path": "workspace/update_ui.py",
       "sha256": "98b97ebc771a5d6594e94e42ec12b13f536b4f87db459a210e48fc533805d7d6",
       "bytes": 4939
+    },
+    {
+      "path": "workspace/visual_guide.py",
+      "sha256": "71a840adcb9ba6d1331cdec44236669f52bede287ea2d780d8fa15a3aaa759e5",
+      "bytes": 10523
     }
   ]
 }

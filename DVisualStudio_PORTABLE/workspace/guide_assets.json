@@ -1,0 +1,1193 @@
+{
+  "version": "31.3",
+  "size": 8657443,
+  "sha256": "c2061096d10871b24053adb675ad317d610a8a64c2982035554b399e9879a3ad",
+  "parts": [
+    {
+      "name": "part-000.bin",
+      "size": 524286,
+      "sha256": "cdff9fa6fc11803293c33bf72ba85ab40f59e5e8e597d673ba2831d507fd006d"
+    },
+    {
+      "name": "part-001.bin",
+      "size": 524286,
+      "sha256": "0cff6910f1ce2a8efd258e44e3b7b637bb300b557f12324a94ae66233db0cc2b"
+    },
+    {
+      "name": "part-002.bin",
+      "size": 524286,
+      "sha256": "71d5f5279639441b871eef857973acd0e53a5819163c8fa575340af5786edc40"
+    },
+    {
+      "name": "part-003.bin",
+      "size": 524286,
+      "sha256": "e6853f4553751c14ffc7e0a78b05b5a60390d837ffeb125f8da0fa19b82d2c96"
+    },
+    {
+      "name": "part-004.bin",
+      "size": 524286,
+      "sha256": "c0483a735d9e0f196da21900c0bc1b5673973daf66c6cd8bb22f7f32fb5ba97b"
+    },
+    {
+      "name": "part-005.bin",
+      "size": 524286,
+      "sha256": "8fa96e4298bffa6fc07f6c07664eb20fbaac7f16e12c68d55466dc069f245fd2"
+    },
+    {
+      "name": "part-006.bin",
+      "size": 524286,
+      "sha256": "947df3c0190f4dbe623712806458d63f5faceeb7dea62471ff02e4ba51a042ca"
+    },
+    {
+      "name": "part-007.bin",
+      "size": 524286,
+      "sha256": "03af99ae36d5a399d9913267c0e7f61843dc59e08508dfc2557668ff57219461"
+    },
+    {
+      "name": "part-008.bin",
+      "size": 524286,
+      "sha256": "09ee9bf220f31280de4a98d97b77da13c47fa4c8f29136858a589f1572b5b1a8"
+    },
+    {
+      "name": "part-009.bin",
+      "size": 524286,
+      "sha256": "dd1e1ef0861dc226649df07a8977a7e9563c29c6ace2eac6447cd9492d275110"
+    },
+    {
+      "name": "part-010.bin",
+      "size": 524286,
+      "sha256": "811e0c79e10400b80544479fdc5b7e10ab046a4e7f9da2706cba8f60e2b72920"
+    },
+    {
+      "name": "part-011.bin",
+      "size": 524286,
+      "sha256": "86d2d95d36b92d901f5feea7e5cf661f4014bffb4debbdfbec183fa9cbdae980"
+    },
+    {
+      "name": "part-012.bin",
+      "size": 524286,
+      "sha256": "3affc24e6679db32b03692df3d374ad1e6da5b2277d495863af3c2767f43f297"
+    },
+    {
+      "name": "part-013.bin",
+      "size": 524286,
+      "sha256": "40db59433b984716237f591ebae5f3a396bdc7319043cf1b04861a44bce48c4a"
+    },
+    {
+      "name": "part-014.bin",
+      "size": 524286,
+      "sha256": "37c3bb492601f5cec64c67a9c23940fcf18b5f97d2b56aa5cedef121d49fbfd3"
+    },
+    {
+      "name": "part-015.bin",
+      "size": 524286,
+      "sha256": "ce944e93d51da86c63c4417af752665913cbf56767451655b36c7a76ff771917"
+    },
+    {
+      "name": "part-016.bin",
+      "size": 268867,
+      "sha256": "b341a2d73e284f592478efc8bffe44d45a5fdfed6318e57e585f2ddcaec38367"
+    }
+  ],
+  "manifest_sha256": "636e8f723c3749dfdf663824b3c557ea5e64c6ded75e87daff12b94ac95a8b36",
+  "clips": [
+    {
+      "id": "face.front",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "front"
+      },
+      "title": {
+        "es": "Mira al frente",
+        "en": "Face the camera"
+      },
+      "text": {
+        "es": "Mira al frente, con la cabeza recta. Respira con normalidad.",
+        "en": "Face the camera with your head level. Breathe normally."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.front.mp4",
+          "size": 97062,
+          "sha256": "aa09a7ef9965fb9c37b3cdb82ffc26e55881921e22636faee20ecd60b63e31f0"
+        },
+        "en": {
+          "path": "en/face.front.mp4",
+          "size": 96005,
+          "sha256": "cb8191fd85fe4a42aad9e51b9396d3db6b1ccaafd941d981874f00bff72247cd"
+        }
+      }
+    },
+    {
+      "id": "face.left",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "left"
+      },
+      "title": {
+        "es": "Perfil izquierdo",
+        "en": "Left profile"
+      },
+      "text": {
+        "es": "Gira suavemente hacia tu izquierda hasta mostrar el perfil.",
+        "en": "Slowly turn to your left until your profile is visible."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.left.mp4",
+          "size": 133803,
+          "sha256": "6ce2070aec3794ae8b001a44afc7f107c582c0927cf9790ed7e0b6fb656f4887"
+        },
+        "en": {
+          "path": "en/face.left.mp4",
+          "size": 132502,
+          "sha256": "ecdcf11ad6d2f5cb80dda6aed697b2a596f5bf027d79b0703139b4252fc33121"
+        }
+      }
+    },
+    {
+      "id": "face.right",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "right"
+      },
+      "title": {
+        "es": "Perfil derecho",
+        "en": "Right profile"
+      },
+      "text": {
+        "es": "Gira suavemente hacia tu derecha hasta mostrar el perfil.",
+        "en": "Slowly turn to your right until your profile is visible."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.right.mp4",
+          "size": 134934,
+          "sha256": "e85c7518c6ecfec51d6335f98e9c81a2385c0f57ef5f006b26de3bb680d6bc24"
+        },
+        "en": {
+          "path": "en/face.right.mp4",
+          "size": 132738,
+          "sha256": "2c98cda3e6de6a3febb736c44deebee29508c78802ab72d195d2c8fdfcefb99c"
+        }
+      }
+    },
+    {
+      "id": "face.threeLeft",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "threeLeft"
+      },
+      "title": {
+        "es": "Tres cuartos a la izquierda",
+        "en": "Left three-quarter view"
+      },
+      "text": {
+        "es": "Gira la cabeza un poco más hacia tu izquierda. Mantén los hombros quietos.",
+        "en": "Turn your head toward your left. Keep your shoulders still."
+      },
+      "duration": {
+        "es": 8,
+        "en": 8
+      },
+      "files": {
+        "es": {
+          "path": "es/face.threeLeft.mp4",
+          "size": 137112,
+          "sha256": "03676fac8af07eb7e466d6609c1be280f3456720aea31bbad564c00821fc2123"
+        },
+        "en": {
+          "path": "en/face.threeLeft.mp4",
+          "size": 136859,
+          "sha256": "28532b9ac80941189a5e44363bf8ed6ce8b8b56020160f0477b596f3194feed8"
+        }
+      }
+    },
+    {
+      "id": "face.threeRight",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "threeRight"
+      },
+      "title": {
+        "es": "Tres cuartos a la derecha",
+        "en": "Right three-quarter view"
+      },
+      "text": {
+        "es": "Gira la cabeza hacia tu derecha. Mantén los hombros quietos.",
+        "en": "Turn your head toward your right. Keep your shoulders still."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.threeRight.mp4",
+          "size": 124103,
+          "sha256": "fa3198fe53f4d5917a79a355a7cb215c6f512b5e20f45ec839c6660f786b09b8"
+        },
+        "en": {
+          "path": "en/face.threeRight.mp4",
+          "size": 123152,
+          "sha256": "55fe93c4318b14a50c106e18c5900789146209a6ad14ade7b20e6331c1a28030"
+        }
+      }
+    },
+    {
+      "id": "face.down",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "down"
+      },
+      "title": {
+        "es": "Mira un poco hacia abajo",
+        "en": "Look slightly down"
+      },
+      "text": {
+        "es": "Baja la barbilla un poco, sin inclinar el cuerpo.",
+        "en": "Lower your chin slightly without leaning forward."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.down.mp4",
+          "size": 119759,
+          "sha256": "19b2a5669684b29e98be116d2e767c53b8bea216e6c7cbb5d48a34a9bde76fad"
+        },
+        "en": {
+          "path": "en/face.down.mp4",
+          "size": 119146,
+          "sha256": "188a08cb43d2801f94df583546469b277fda4605c51d881ef864436cb36083c1"
+        }
+      }
+    },
+    {
+      "id": "face.nearLeft",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "nearLeft"
+      },
+      "title": {
+        "es": "Giro leve a la izquierda",
+        "en": "Slight left turn"
+      },
+      "text": {
+        "es": "Gira un poquito hacia tu izquierda. Quédate así un momento.",
+        "en": "Turn slightly to your left. Hold for a moment."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.nearLeft.mp4",
+          "size": 118988,
+          "sha256": "d9b3755ffbd7aa21a6b7dee39094ab071878a29c36574d3de84c3b00e9ad036e"
+        },
+        "en": {
+          "path": "en/face.nearLeft.mp4",
+          "size": 117940,
+          "sha256": "80e556b25a513aba9ab415d546f0569b66e5e2933a82c4cfd0e6de39aedfc103"
+        }
+      }
+    },
+    {
+      "id": "face.nearRight",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "nearRight"
+      },
+      "title": {
+        "es": "Giro leve a la derecha",
+        "en": "Slight right turn"
+      },
+      "text": {
+        "es": "Gira un poquito hacia tu derecha. Quédate así un momento.",
+        "en": "Turn slightly to your right. Hold for a moment."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.nearRight.mp4",
+          "size": 119206,
+          "sha256": "3209eeb9f833efb3aa7ae10c0c95607e938ef1ad2553c2ee9cff546b5f329f48"
+        },
+        "en": {
+          "path": "en/face.nearRight.mp4",
+          "size": 118482,
+          "sha256": "764d00a77808a5df446c40526e813625a1b22d86a01ef84ed100631982f6ed43"
+        }
+      }
+    },
+    {
+      "id": "face.farLeft",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "farLeft"
+      },
+      "title": {
+        "es": "Giro amplio a la izquierda",
+        "en": "Wide left turn"
+      },
+      "text": {
+        "es": "Gira hacia tu izquierda, un poco antes del perfil completo.",
+        "en": "Turn to your left, stopping just before a full profile."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.farLeft.mp4",
+          "size": 129948,
+          "sha256": "d5ec342dfb54943615bfc05e4b1d749e6e30c38c4c4799cc24de001387c9ec05"
+        },
+        "en": {
+          "path": "en/face.farLeft.mp4",
+          "size": 128701,
+          "sha256": "f415a49587832f2f28553bc117c7584173908dded339e43f59ea3d65ed1f6889"
+        }
+      }
+    },
+    {
+      "id": "face.farRight",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "farRight"
+      },
+      "title": {
+        "es": "Giro amplio a la derecha",
+        "en": "Wide right turn"
+      },
+      "text": {
+        "es": "Gira hacia tu derecha, un poco antes del perfil completo.",
+        "en": "Turn to your right, stopping just before a full profile."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.farRight.mp4",
+          "size": 130183,
+          "sha256": "fc56d4f24d117cc7152a89a7950e50b41bd31b2d1f4f6020d375403e38cb4266"
+        },
+        "en": {
+          "path": "en/face.farRight.mp4",
+          "size": 128978,
+          "sha256": "137791a26bfb7ecf895644701f3d74903e59a6f52169515e7fc24ba5c7e73aaa"
+        }
+      }
+    },
+    {
+      "id": "face.upLeft",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "upLeft"
+      },
+      "title": {
+        "es": "Izquierda y un poco arriba",
+        "en": "Left and slightly up"
+      },
+      "text": {
+        "es": "Gira hacia tu izquierda y levanta un poco la barbilla.",
+        "en": "Turn left and lift your chin slightly."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.upLeft.mp4",
+          "size": 132490,
+          "sha256": "c5421c90bb6685b8714fdbbd5a073b96a47b8fbd0df70bfba17cc50cfe0f3b1a"
+        },
+        "en": {
+          "path": "en/face.upLeft.mp4",
+          "size": 132086,
+          "sha256": "48938b7a0601a8bc59a75287b24f6c54dfb9f92a1535b657ad7ebd6fb683c85f"
+        }
+      }
+    },
+    {
+      "id": "face.upRight",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "upRight"
+      },
+      "title": {
+        "es": "Derecha y un poco arriba",
+        "en": "Right and slightly up"
+      },
+      "text": {
+        "es": "Gira hacia tu derecha y levanta un poco la barbilla.",
+        "en": "Turn right and lift your chin slightly."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.upRight.mp4",
+          "size": 133186,
+          "sha256": "841bb980c31be34f3c7524f980bd0b6ab1a0bc14f921e782c42d3772339b9916"
+        },
+        "en": {
+          "path": "en/face.upRight.mp4",
+          "size": 131105,
+          "sha256": "dd7cfe6ac9476799138bdbc732a1fa2feb3225655349d5f43dc57b7f9e496ea4"
+        }
+      }
+    },
+    {
+      "id": "face.up",
+      "category": "pose",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "up"
+      },
+      "title": {
+        "es": "Mira un poco hacia arriba",
+        "en": "Look slightly up"
+      },
+      "text": {
+        "es": "Levanta la barbilla suavemente. Mantén los hombros relajados.",
+        "en": "Lift your chin slightly. Keep your shoulders relaxed."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.up.mp4",
+          "size": 120013,
+          "sha256": "117125cccb831ad01997efba26da6d95fae3ba0a07e1860336011b3e4b467433"
+        },
+        "en": {
+          "path": "en/face.up.mp4",
+          "size": 119369,
+          "sha256": "a0228f493e95234482114c2947d5bd477b003c0fa7d389f03b283236fb671f5f"
+        }
+      }
+    },
+    {
+      "id": "face.validation",
+      "category": "validation",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "validation"
+      },
+      "title": {
+        "es": "Comprobación de frente",
+        "en": "Front verification"
+      },
+      "text": {
+        "es": "Vuelve a mirar al frente con el rostro relajado.",
+        "en": "Face the camera again with a relaxed expression."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.validation.mp4",
+          "size": 97007,
+          "sha256": "e602c734b07037e5d988e7ff88001c4fa1a42cda674004651cf7068b234fe684"
+        },
+        "en": {
+          "path": "en/face.validation.mp4",
+          "size": 95129,
+          "sha256": "2ca29ce0ce51bdee8735ca5584e32d13f38e7f585e95aedad4cdde81d10dde9e"
+        }
+      }
+    },
+    {
+      "id": "face.smile",
+      "category": "expression",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "smile"
+      },
+      "title": {
+        "es": "Sonrisa natural",
+        "en": "Natural smile"
+      },
+      "text": {
+        "es": "Sonríe de forma natural. Mantén la sonrisa un momento.",
+        "en": "Smile naturally. Hold the smile for a moment."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.smile.mp4",
+          "size": 98880,
+          "sha256": "6c356f3c9106f1416adec4eb07ec531eb1c5a3133442986ba9fcd544948de4ac"
+        },
+        "en": {
+          "path": "en/face.smile.mp4",
+          "size": 98500,
+          "sha256": "3fe7fc82e0a3432849d107d94f357efe25b4d22839cfbca06c503cfeece4a46d"
+        }
+      }
+    },
+    {
+      "id": "face.open",
+      "category": "expression",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "open"
+      },
+      "title": {
+        "es": "Abre un poco la boca",
+        "en": "Open your mouth slightly"
+      },
+      "text": {
+        "es": "Abre la boca suavemente, sin forzar la mandíbula.",
+        "en": "Gently open your mouth without straining your jaw."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.open.mp4",
+          "size": 101857,
+          "sha256": "5a3626d421118074b495117cd50d01b8e19139e9fe954cd3c9f445c704315fc8"
+        },
+        "en": {
+          "path": "en/face.open.mp4",
+          "size": 100707,
+          "sha256": "17205fa60e642dfda2dd459e602654683593836a4bb185dcf53df3b852b3fd1e"
+        }
+      }
+    },
+    {
+      "id": "face.pucker",
+      "category": "expression",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "pucker"
+      },
+      "title": {
+        "es": "Junta los labios",
+        "en": "Purse your lips"
+      },
+      "text": {
+        "es": "Junta los labios como si fueras a silbar.",
+        "en": "Purse your lips as if you were going to whistle."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.pucker.mp4",
+          "size": 100273,
+          "sha256": "66da8fa225ab8b75706ee1153264213520a12244b5d688a10fdc37617c1cd05c"
+        },
+        "en": {
+          "path": "en/face.pucker.mp4",
+          "size": 98325,
+          "sha256": "aae03ce2979565ca347e6c957f245542671256c6e9b154ecfa5597e3917ce11d"
+        }
+      }
+    },
+    {
+      "id": "face.brows",
+      "category": "expression",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "brows"
+      },
+      "title": {
+        "es": "Eleva las cejas",
+        "en": "Raise your eyebrows"
+      },
+      "text": {
+        "es": "Levanta las cejas suavemente y conserva la posición.",
+        "en": "Gently raise your eyebrows and hold the expression."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.brows.mp4",
+          "size": 101885,
+          "sha256": "f639fd3e55f3f4ed2efacc1692fc492c1a13250adff73cc710a5356c98352cf9"
+        },
+        "en": {
+          "path": "en/face.brows.mp4",
+          "size": 100623,
+          "sha256": "72be5fc2aca0dac00f4f1eeab973245541c47e4049bacd32b034d341a5df2419"
+        }
+      }
+    },
+    {
+      "id": "face.blink",
+      "category": "expression",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "blink"
+      },
+      "title": {
+        "es": "Cierra los ojos suavemente",
+        "en": "Gently close your eyes"
+      },
+      "text": {
+        "es": "Cierra los ojos suavemente para la foto. Después relájalos.",
+        "en": "Gently close your eyes for the photo. Then relax."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.blink.mp4",
+          "size": 101656,
+          "sha256": "a146924f8c673440440b56e7154a0b5d6bc8e7256898e9cf8d7db0c7af825a34"
+        },
+        "en": {
+          "path": "en/face.blink.mp4",
+          "size": 100921,
+          "sha256": "d8d97ff358e751c7d2cadc9748091c70b9b6d1621396457e1020aff7ccb05d73"
+        }
+      }
+    },
+    {
+      "id": "face.frown",
+      "category": "expression",
+      "trigger": {
+        "surface": "face_map",
+        "event": "slot_selected",
+        "slot_id": "frown"
+      },
+      "title": {
+        "es": "Frunce el ceño",
+        "en": "Frown gently"
+      },
+      "text": {
+        "es": "Acerca un poco las cejas, sin apretar el rostro.",
+        "en": "Draw your eyebrows together slightly without straining."
+      },
+      "duration": {
+        "es": 7,
+        "en": 7
+      },
+      "files": {
+        "es": {
+          "path": "es/face.frown.mp4",
+          "size": 103570,
+          "sha256": "b6f6468a7c78de480e5c0b4cc840c71b79571ff049eedcc9baac80bb9024c186"
+        },
+        "en": {
+          "path": "en/face.frown.mp4",
+          "size": 102107,
+          "sha256": "ddd32764b2558d1dc90039d24de523f889ba96c198e96b33c2d434c4056a2981"
+        }
+      }
+    },
+    {
+      "id": "setup.frame",
+      "category": "setup",
+      "trigger": {
+        "surface": "face_map",
+        "issues": [
+          "outside",
+          "small"
+        ],
+        "event": "persistent_issue"
+      },
+      "title": {
+        "es": "Centra tu rostro",
+        "en": "Center your face"
+      },
+      "text": {
+        "es": "Centra el rostro y acércate un poco si hace falta. Deja espacio alrededor de tu cabeza.",
+        "en": "Center your face and move a little closer if needed. Leave space around your head."
+      },
+      "duration": {
+        "es": 10,
+        "en": 10
+      },
+      "files": {
+        "es": {
+          "path": "es/setup.frame.mp4",
+          "size": 208284,
+          "sha256": "f669346752b5c8facab0cff52cbc9c07c19076efdac794492d124b19411154b6"
+        },
+        "en": {
+          "path": "en/setup.frame.mp4",
+          "size": 209813,
+          "sha256": "dfc6daf00f2c69b956e56d701de0c0095764794236c3aae1c885df38fe6a0b59"
+        }
+      }
+    },
+    {
+      "id": "setup.light",
+      "category": "setup",
+      "trigger": {
+        "surface": "face_map",
+        "issues": [
+          "light",
+          "blur"
+        ],
+        "event": "persistent_issue"
+      },
+      "title": {
+        "es": "Busca buena iluminación",
+        "en": "Use good lighting"
+      },
+      "text": {
+        "es": "Busca una luz suave de frente y una imagen nítida. Evita contraluces.",
+        "en": "Use soft light from the front and keep the image sharp. Avoid backlighting."
+      },
+      "duration": {
+        "es": 8,
+        "en": 8
+      },
+      "files": {
+        "es": {
+          "path": "es/setup.light.mp4",
+          "size": 113242,
+          "sha256": "3b6e051dbfe7939386f2d6da69ff6efecbd084a102e2aadb7e0e425308a0180e"
+        },
+        "en": {
+          "path": "en/setup.light.mp4",
+          "size": 112993,
+          "sha256": "211eb1aec99f3163f460830ea02fb84597e557777633f8f9a84895d313ecbd7c"
+        }
+      }
+    },
+    {
+      "id": "setup.clear",
+      "category": "setup",
+      "trigger": {
+        "surface": "face_map",
+        "issues": [
+          "hands",
+          "multiple_faces"
+        ],
+        "event": "persistent_issue"
+      },
+      "title": {
+        "es": "Deja el rostro libre",
+        "en": "Keep your face clear"
+      },
+      "text": {
+        "es": "Para tomar la foto, retira las manos y deja un solo rostro visible.",
+        "en": "For the photo, move your hands away and keep only one face visible."
+      },
+      "duration": {
+        "es": 8,
+        "en": 8
+      },
+      "files": {
+        "es": {
+          "path": "es/setup.clear.mp4",
+          "size": 217782,
+          "sha256": "ee5f6bcb18a14771a8c08f8dd1819910a900a842012f835bdfb5a913c395d5c9"
+        },
+        "en": {
+          "path": "en/setup.clear.mp4",
+          "size": 215096,
+          "sha256": "b2e492ddb1d544d21771514f692a1374a22a2ad61ce15e2c1b41f0f6ad0f9ed6"
+        }
+      }
+    },
+    {
+      "id": "paint.forehead",
+      "category": "paint",
+      "trigger": {
+        "surface": "face_map",
+        "event": "paint_region_selected",
+        "region": "forehead"
+      },
+      "title": {
+        "es": "Pinta tu frente",
+        "en": "Paint your forehead"
+      },
+      "text": {
+        "es": "Elige Frente, desliza un índice sobre ella y retira la mano. El trazo se queda.",
+        "en": "Choose Forehead, slide one index finger along it and move your hand away. The stroke stays."
+      },
+      "duration": {
+        "es": 10,
+        "en": 10
+      },
+      "files": {
+        "es": {
+          "path": "es/paint.forehead.mp4",
+          "size": 271984,
+          "sha256": "7b7bcb3567ca9e268b47b06b6218050cdc0fbc6b03a793cfe6a817124626e17e"
+        },
+        "en": {
+          "path": "en/paint.forehead.mp4",
+          "size": 271473,
+          "sha256": "cbc7d1cd438a33536591ec2912197d7c7602c28ce3c631cc48bbc43159bc6aac"
+        }
+      }
+    },
+    {
+      "id": "paint.recover",
+      "category": "paint",
+      "trigger": {
+        "surface": "face_map",
+        "event": "persistent_paint_state",
+        "states": [
+          "lost",
+          "align",
+          "gap",
+          "blocked"
+        ]
+      },
+      "title": {
+        "es": "Continúa tu dibujo",
+        "en": "Continue your drawing"
+      },
+      "text": {
+        "es": "Si el seguimiento se pausa, vuelve a encuadrarte y continúa. Tu pintura queda guardada en la sesión.",
+        "en": "If tracking pauses, face the camera again and continue. Your marks stay in the session."
+      },
+      "duration": {
+        "es": 10,
+        "en": 10
+      },
+      "files": {
+        "es": {
+          "path": "es/paint.recover.mp4",
+          "size": 259286,
+          "sha256": "3b11e42c65fe67522336828de41731a6f7f4992388d7b5cff944f34a50fd9344"
+        },
+        "en": {
+          "path": "en/paint.recover.mp4",
+          "size": 257461,
+          "sha256": "abfcbb86f0f7e3adf94a72b22c68a971d59ee1529b1ce5b3549c95da70f8defd"
+        }
+      }
+    },
+    {
+      "id": "paint.edge",
+      "category": "paint",
+      "trigger": {
+        "surface": "face_map",
+        "event": "manual_help",
+        "region": "forehead",
+        "control": "limit_button"
+      },
+      "title": {
+        "es": "Ajusta el límite superior",
+        "en": "Adjust the upper edge"
+      },
+      "text": {
+        "es": "Detén la cámara y elige Marcar límite de frente. Pulsa donde termina tu frente en la foto.",
+        "en": "Stop the camera and choose Set forehead edge. Click the top of your forehead in the photo."
+      },
+      "duration": {
+        "es": 10,
+        "en": 10
+      },
+      "files": {
+        "es": {
+          "path": "es/paint.edge.mp4",
+          "size": 136472,
+          "sha256": "202cf4f754bcefe9df7122ac20832e6a270548b0b3182d0a633020264a72e0ce"
+        },
+        "en": {
+          "path": "en/paint.edge.mp4",
+          "size": 133618,
+          "sha256": "00a10243c880c6fd7eb154d2715d55602457e4e8f522c4ec81298376f20210ee"
+        }
+      }
+    },
+    {
+      "id": "paint.adjust",
+      "category": "paint",
+      "trigger": {
+        "surface": "face_map",
+        "event": "manual_help",
+        "control": "accept_paint"
+      },
+      "title": {
+        "es": "Ajusta los puntos si lo necesitas",
+        "en": "Adjust points if needed"
+      },
+      "text": {
+        "es": "La pintura es una guía. Si quieres corregir la forma, revisa los puntos blancos y pulsa Ajustar puntos.",
+        "en": "Painting is a guide. To adjust the shape, review the white points and choose Adjust points."
+      },
+      "duration": {
+        "es": 11,
+        "en": 11
+      },
+      "files": {
+        "es": {
+          "path": "es/paint.adjust.mp4",
+          "size": 165875,
+          "sha256": "84a1ac363fa46cea2d3717b301343f4a0f93e2b71399d1028525a08cc3bd8534"
+        },
+        "en": {
+          "path": "en/paint.adjust.mp4",
+          "size": 162658,
+          "sha256": "c07c3d762bfcd2e95c333963bdc275d76e7b7dfcb80f384cc26978d42e3db35d"
+        }
+      }
+    },
+    {
+      "id": "paint.save",
+      "category": "paint",
+      "trigger": {
+        "surface": "face_map",
+        "event": "manual_help",
+        "controls": [
+          "size_slider",
+          "clear_button",
+          "undo",
+          "save"
+        ]
+      },
+      "title": {
+        "es": "Conserva tu mapa",
+        "en": "Keep your map"
+      },
+      "text": {
+        "es": "Ajusta el grosor o deshaz si lo necesitas. Guarda la sesión para conservar el mapa al cerrar.",
+        "en": "Change the brush size or undo if needed. Save the session to keep your map after closing."
+      },
+      "duration": {
+        "es": 11,
+        "en": 11
+      },
+      "files": {
+        "es": {
+          "path": "es/paint.save.mp4",
+          "size": 165956,
+          "sha256": "9522dbab24898f4a41dfdc8d6457d4f27458c60082894554c639bb399558de03"
+        },
+        "en": {
+          "path": "en/paint.save.mp4",
+          "size": 163402,
+          "sha256": "50616915ba5374543489b87b1827b0fd6107b194f0a037d5476e4ad5297ac87e"
+        }
+      }
+    },
+    {
+      "id": "motion.body",
+      "category": "motion",
+      "trigger": {
+        "surface": "quick_motion",
+        "event": "manual_help_or_camera_setup"
+      },
+      "title": {
+        "es": "Deja el cuerpo visible",
+        "en": "Keep your body in view"
+      },
+      "text": {
+        "es": "Colócate de modo que la cámara vea tu cuerpo, incluidas las manos y los pies.",
+        "en": "Position yourself so the camera can see your body, including your hands and feet."
+      },
+      "duration": {
+        "es": 9,
+        "en": 9
+      },
+      "files": {
+        "es": {
+          "path": "es/motion.body.mp4",
+          "size": 142818,
+          "sha256": "ea71240c29058ccfa71b86949b3d9f3fd768ef6b891be0d423fa98442627d651"
+        },
+        "en": {
+          "path": "en/motion.body.mp4",
+          "size": 141401,
+          "sha256": "2578fe2573a79a1d1754318b6c68d80a0811e189ba31cf9162c92a991ffcd42a"
+        }
+      }
+    },
+    {
+      "id": "motion.neutral",
+      "category": "motion",
+      "trigger": {
+        "surface": "face_map_performance",
+        "event": "calibration_neutral"
+      },
+      "title": {
+        "es": "Prepara la captura",
+        "en": "Get ready to capture"
+      },
+      "text": {
+        "es": "Mantén el rostro relajado y las manos abiertas durante dos segundos.",
+        "en": "Keep your face relaxed and your hands open for two seconds."
+      },
+      "duration": {
+        "es": 8,
+        "en": 8
+      },
+      "files": {
+        "es": {
+          "path": "es/motion.neutral.mp4",
+          "size": 179124,
+          "sha256": "3da3c7732e9ce84086f767624d615e629191411fe46a14c9916fe5793de1440c"
+        },
+        "en": {
+          "path": "en/motion.neutral.mp4",
+          "size": 178290,
+          "sha256": "d30ef0a0f2ce3090d744460abfa1e25be6827206856ad6bb0ba665d6cf410ecc"
+        }
+      }
+    },
+    {
+      "id": "motion.sides",
+      "category": "motion",
+      "trigger": {
+        "surface": "face_map_performance",
+        "event": "manual_hand_side_check"
+      },
+      "title": {
+        "es": "Comprueba ambas manos",
+        "en": "Check both hands"
+      },
+      "text": {
+        "es": "Levanta primero tu mano izquierda, después la derecha. Comprueba las etiquetas.",
+        "en": "Raise your left hand first, then your right. Check the labels."
+      },
+      "duration": {
+        "es": 9,
+        "en": 9
+      },
+      "files": {
+        "es": {
+          "path": "es/motion.sides.mp4",
+          "size": 231836,
+          "sha256": "123563fe15b56691f5bdded0fb86832719c5062f7f5d48243b451fa9d8552efd"
+        },
+        "en": {
+          "path": "en/motion.sides.mp4",
+          "size": 230960,
+          "sha256": "cf94e1b8660f4495ca3fb16d1b7d64a73c5c5d86d97b8d940370e003a70efdc6"
+        }
+      }
+    },
+    {
+      "id": "motion.fingers",
+      "category": "motion",
+      "trigger": {
+        "surface": "face_map_performance",
+        "event": "manual_hand_motion_help"
+      },
+      "title": {
+        "es": "Mueve los dedos",
+        "en": "Move your fingers"
+      },
+      "text": {
+        "es": "Abre la mano, ciérrala suavemente y junta el pulgar con el índice.",
+        "en": "Open your hand, gently make a fist, then bring your thumb and index finger together."
+      },
+      "duration": {
+        "es": 10,
+        "en": 10
+      },
+      "files": {
+        "es": {
+          "path": "es/motion.fingers.mp4",
+          "size": 200001,
+          "sha256": "328b84a21babfaff55cd040b9140ed277115f626a3166abe64f16c0ca6430752"
+        },
+        "en": {
+          "path": "en/motion.fingers.mp4",
+          "size": 198746,
+          "sha256": "cf1a15ac4b8553fa11e79c9b4ffb72ee9a198064d09523e283c40a29e7a12d2c"
+        }
+      }
+    }
+  ],
+  "extra_files": {
+    "ATTRIBUTIONS.md": {
+      "size": 1413,
+      "sha256": "4dd0177c7c9c8fbaa15bf9283828efe873c40859254da7031242873616ce85fd"
+    },
+    "LICENSES/Apache-2.0.txt": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "LICENSES/GPL-3.0.txt": {
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LICENSES/OpenSans-notice.txt": {
+      "size": 1031,
+      "sha256": "94d4b78643f99d7cfa872145b38da578299f401405ca5cba66a5c95bf13933b0"
+    },
+    "LICENSES/README.md": {
+      "size": 1030,
+      "sha256": "e885001958a03428d4bf3fb46bef613b85ad03c569240d378d2ffa8d2ef58b69"
+    },
+    "manifest.json": {
+      "size": 29929,
+      "sha256": "636e8f723c3749dfdf663824b3c557ea5e64c6ded75e87daff12b94ac95a8b36"
+    }
+  }
+}

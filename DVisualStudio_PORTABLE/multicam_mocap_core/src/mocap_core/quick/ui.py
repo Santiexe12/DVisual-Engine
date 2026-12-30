@@ -129,6 +129,7 @@ class Quick(W.QMainWindow):
         self.avatar=button(top,"Cargar personaje","Load character",self.select)
         self.reset=button(top,"Maniquí","Mannequin",self.clear_target)
         self.face_map=button(top,"Face Map","Face Map",self.open_face_map)
+        self.video_guide=button(top,"Guía visual","Visual guide",self.open_visual_guide)
         self.pro=W.QCheckBox(tr("Profesional","Professional"));top.addWidget(self.pro)
         try:
             from workspace.studio import StudioLook
@@ -486,7 +487,7 @@ class Quick(W.QMainWindow):
         self.playing=True;self.play.setText(tr("Pausa","Pause"));self.epoch=time.monotonic()-self.take["times_s"][self.slider.value()]
     def refresh(self):
         state=self.controller.state;busy=self.future is not None;active=state in (State.PREPARING,State.LIVE,State.RECORDING,State.PAUSED,State.FINALIZING)
-        for b in (self.avatar,self.reset,self.video,self.demo,self.cam,self.devices,self.takes,self.more,self.face_map,self.high,self.with_face,self.with_hands):b.setEnabled(not busy)
+        for b in (self.avatar,self.reset,self.video,self.demo,self.cam,self.devices,self.takes,self.more,self.face_map,self.video_guide,self.high,self.with_face,self.with_hands):b.setEnabled(not busy)
         self.activate.setEnabled(not busy or active and not self.cancel.is_set())
         self.activate.setText(tr("Detener seguimiento","Stop tracking") if active else tr("Activar cámara","Enable camera"))
         self.ref_capture.setEnabled(state in (State.LIVE,State.RECORDING,State.PAUSED) and self.controller.source=="camera" and self.with_face.isChecked())
@@ -526,6 +527,15 @@ class Quick(W.QMainWindow):
             t=(time.monotonic()-self.epoch)%self.take["times_s"][-1]
             self.slider.setValue(int(np.searchsorted(self.take["times_s"],t,side="right")-1))
 
+    def open_visual_guide(self):
+        if self.future or self.controller.state in (State.PREPARING,State.LIVE,State.RECORDING,State.PAUSED,State.FINALIZING,State.EXPORTING):
+            self.status.setText(tr("Detén el seguimiento y espera a que termine la tarea para ver la guía.",
+                                   "Stop tracking and wait for the task before opening the guide."))
+            return
+        self.pause()
+        from workspace.visual_guide import show
+        show(self,"quick_motion",locale=tr("es","en"))
+
     def closeEvent(self,e):
         if self.face_window is not None:
             self.face_window.raise_();e.ignore();return
@@ -533,3 +543,4 @@ class Quick(W.QMainWindow):
             self.closing=True;self.cancel.set();self.controller.stop()
             self.status.setText(tr("Cerrando y guardando…","Closing and saving…"));e.ignore();return
         self.timer.stop();self.pool.shutdown(wait=False);e.accept();self.finish()
+

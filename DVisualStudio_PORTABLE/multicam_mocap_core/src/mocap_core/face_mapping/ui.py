@@ -155,6 +155,8 @@ class Window(PaintPanel,W.QMainWindow):
         self.photos=W.QCheckBox(tr("Incluir fotos al guardar","Include photos on save"))
         layout.addLayout(row(self.title,W.QLabel(tr("Fotos","Photos")),self.profile,self.pro,
             pick(tr("Abrir sesión","Open session"),self.open_session),self.photos,pick(tr("Guardar","Save"),self.save)))
+        self.video_guide=pick(tr("Guía visual","Visual guide"),self.open_visual_guide)
+        layout.addWidget(self.video_guide)
         self.pane=W.QWidget()
         layout.addWidget(self.pane,1)
         main=W.QHBoxLayout(self.pane)
@@ -418,6 +420,14 @@ class Window(PaintPanel,W.QMainWindow):
             self.record.setText(tr("Grabar toma","Record take"))
             self.status.setText(tr("Toma interrumpida","Take interrupted"))
         self.redraw()
+
+    def open_visual_guide(self):
+        if self.camera or self.recording or self.task:
+            self.status.setText(tr("Detén la cámara y espera a que termine la tarea para ver la guía.",
+                                   "Stop the camera and wait for the task before opening the guide."))
+            return
+        from workspace.visual_guide import show
+        show(self,"face_map",self.slot(),language())
 
     def closeEvent(self,event):
         if self.task:
@@ -974,3 +984,4 @@ class Window(PaintPanel,W.QMainWindow):
         from .texture import layer
         out=Path(d)/("UV-"+uuid.uuid4().hex[:10]+".png")
         self.job(lambda:layer(self.s,self.core,self.ref,out,cancel=self.cancel.is_set),lambda path:self.status.setText(str(path)))
+

@@ -17,3 +17,23 @@ Los archivos se bajan por HTTPS desde la rama del repositorio y se comprueban co
 3. Ejecuta `python desktop_sources/test_internal_update.py`. Incluye en el mismo commit código, versión y manifiesto. Mantén el endpoint de la rama que usa `desktop/internal_update.py`.
 
 El alcance actual comprende archivos Python y JSON en rutas de aplicación admitidas. Las eliminaciones de archivos y los cambios de empaquetado o dependencias requieren una entrega compatible aparte.
+
+
+## D’Visual Guide · 31.3 (actualización interna)
+
+Desde Motion Studio o Face Map, pulsa **Guía visual** con el seguimiento detenido.
+La primera vez descarga los vídeos desde la rama interna (~8,3 MiB); los archivos se
+verifican con SHA-256 y se conservan en los datos locales del usuario. No se necesita
+seleccionar ni importar archivos. Elige una demostración y su idioma. Face Map
+preselecciona la pose que se está consultando. La guía funciona sin conexión tras
+la descarga y no inicia la cámara ni modifica los datos de captura. Si Qt Multimedia
+no está disponible, se abre el MP4 local en el reproductor del sistema.
+
+El catálogo conserva el formato compatible con 31.1/31.2: solo código y JSON.
+Los medios se distribuyen separadamente en `guide-media/31.3/`. El índice del
+paquete registra sus partes, los tamaños y las huellas de los 64 MP4.
+Las 32 demostraciones originales conservan su imagen y narración inglesa. Las
+32 españolas usan los siete MP3 del propietario, alineados con el guion por
+pausas y similitud acústica. No hubo validación auditiva humana de la pronunciación.
+Se conserva la atribución y las licencias en el paquete; la licencia del proveedor
+de los MP3 nuevos no fue identificada y debe confirmarse antes de una release pública.
