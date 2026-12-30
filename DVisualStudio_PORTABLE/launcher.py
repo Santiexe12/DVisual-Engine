@@ -88,6 +88,17 @@ def main():
         if str(_locale_root) not in _locale_sys.path:_locale_sys.path.insert(0,str(_locale_root))
         from dvisual_i18n import install_ui
         install_ui()
+    # Complete rollback before the workspace or individual studios import updated files.
+    try:
+        from desktop.internal_update import recover
+        recover(ROOT)
+    except (OSError, ValueError, TypeError) as error:
+        from tkinter import messagebox
+        window=tk.Tk()
+        window.withdraw()
+        messagebox.showerror("DVisual Engine", "Actualización / Update: "+str(error),parent=window)
+        window.destroy()
+        return
     from workspace.ui import Workspace
     classic_windows=os.name=="nt" and not getattr(tk,"_DV_QT",False)
     if os.name=="nt":

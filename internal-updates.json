@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "channel": "internal",
+  "version": "31.1",
+  "files": [
+    {
+      "path": "desktop/internal-version.json",
+      "sha256": "c4a2e9a60814b2f1875fc365af79e6720b2abc5e50d784ad9952f3bd25e24c1d",
+      "bytes": 19
+    },
+    {
+      "path": "desktop/internal_update.py",
+      "sha256": "381d0ef002cfa15af42e5e033680129ef607e95640e52b49f2cf4e0fbadbdd44",
+      "bytes": 13924
+    },
+    {
+      "path": "launcher.py",
+      "sha256": "7e0b889289e61e53a89e55f6b9098071073629944c83708ec8ef84611a161eb5",
+      "bytes": 6101
+    },
+    {
+      "path": "multicam_mocap_core/dvisual_motion.py",
+      "sha256": "2a3564d76618f276072e7419ac0b0762e8be5f18458c894f72c6167d3c2920cd",
+      "bytes": 20610
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/face_mapping/mesh.py",
+      "sha256": "c867670ac0cab9b0246116008f5a6d7fcdf4271181f8ff72ecd2586d67a11a92",
+      "bytes": 3984
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/face_mapping/paint.py",
+      "sha256": "a3e7896cf329dfec5244821a2d6b68bc17867d699b8f4ac7bae4bc9acf0d527e",
+      "bytes": 13183
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/face_mapping/paint_ui.py",
+      "sha256": "d57638e22bacee4ba9aaa72597bb41503138ace0c90d84ce20d1ec5e51005fcc",
+      "bytes": 12601
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/face_mapping/perception.py",
+      "sha256": "d797fbc0a7e0ba7faf0c3c0c727871a3f24fdd4817a85b0498ce4a9369bfd411",
+      "bytes": 5659
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/face_mapping/project.py",
+      "sha256": "60d0953dc04cfcb86c17c123b393f7eb4c321183424b5b02325117d71234852b",
+      "bytes": 8122
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/face_mapping/ui.py",
+      "sha256": "1722e5aae073af8b8f799e7e01c297cd8b191d14c8c2fbd9dec6d663e0ebfc63",
+      "bytes": 47822
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/facial/editor/ui.py",
+      "sha256": "24498386cb79a5b62ee0104e8b691f842979cc875b0674e7eaee1b6658b22586",
+      "bytes": 34441
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/capture.py",
+      "sha256": "89d6057e2ed2f71a66d33f3bd2c246ecaf7bb6a1bb4ba7a1ae7f0424d450fe03",
+      "bytes": 14874
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/fbx.py",
+      "sha256": "72f0d75c6da80939ace7a64d0d0e83dea70f8b6ed20507738e7ff698e9c62635",
+      "bytes": 12924
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/formats.py",
+      "sha256": "6e94ce1f968f88d0c55f82d6c159b2d5d5a052304f75f94f7dc2a281e99b4586",
+      "bytes": 23926
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/models.py",
+      "sha256": "fc43c41f289107c09cf8bb56147eb29b81928ea4f22d495b41d97fec12327f16",
+      "bytes": 4579
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/preview.py",
+      "sha256": "dcbb9a02f2529bdd2908ff049a5da0c939ad8f81f75e1b86aaa5d508acbb3ef2",
+      "bytes": 10792
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/session.py",
+      "sha256": "ede8cc8323e225b965df0e7f9e6768e5bd9ec2dd966b6167f40aebbf1459a7c5",
+      "bytes": 11772
+    },
+    {
+      "path": "multicam_mocap_core/src/mocap_core/quick/ui.py",
+      "sha256": "51af48446d88163bf90fbdc264859dedde9086cf4b1bc89c95eca84c4be6e12f",
+      "bytes": 31088
+    },
+    {
+      "path": "workspace/amateur.py",
+      "sha256": "05a6377540f6cc9edcdcf1acc198c908b8d7adfccd2fe3cd43c3ee81b39ef996",
+      "bytes": 16913
+    },
+    {
+      "path": "workspace/ui.py",
+      "sha256": "4234612c70fcd6e103abb38664a7d25b4d3ad9da09a9f6def5c430c59aa7abe6",
+      "bytes": 28892
+    },
+    {
+      "path": "workspace/update_ui.py",
+      "sha256": "98b97ebc771a5d6594e94e42ec12b13f536b4f87db459a210e48fc533805d7d6",
+      "bytes": 4939
+    }
+  ]
+}

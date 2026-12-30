@@ -35,6 +35,7 @@ class Workspace:
         install_ui()
         self.root=root;self.controller=controller;self.store=store or Store(HOME/"workspace.json")
         self.music=Music(self.store.assets);self.music.configure(self.store.state["layout"]["music"]);self.resume_music=False;self.editor=None;self.board=None;self.redraw_job=None;self.redraw_reset=False;self.closing=False
+        self.update_action=None
         self.page="home";self.category="all";self.settings_win=None;self.query=tk.StringVar();self.buttons=[];self.nav={};self.columns=2;self.last_active=object()
         self.root.title("D’Visual Engine — Workspace | Beta 0.31.0 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.root.geometry(f"{min(1320,max(840,root.winfo_screenwidth()-60))}x{min(850,max(590,root.winfo_screenheight()-100))}")
@@ -270,7 +271,7 @@ class Workspace:
         self.gallery=Gallery(self)
     def open_settings(self):
         if self.settings_win and self.settings_win.winfo_exists():self.settings_win.lift();return
-        c=self.c;w=tk.Toplevel(self.root);w.title("Ajustes de DVisual");w.transient(self.root);w.configure(bg=c["bg"]);w.geometry("470x545");self.settings_win=w
+        c=self.c;w=tk.Toplevel(self.root);w.title("Ajustes de DVisual");w.transient(self.root);w.configure(bg=c["bg"]);w.geometry("470x650");self.settings_win=w
         self.label(w,"Ajustes y herramientas",16,bold=True).pack(anchor="w",padx=16,pady=(15,8))
         self.label(w,"Idioma / Language",11,bold=True).pack(anchor="w",padx=16,pady=(4,2))
         bar=tk.Frame(w,bg=c["bg"]);bar.pack(fill="x",padx=16,pady=(1,8))
@@ -279,13 +280,25 @@ class Workspace:
             btn.pack(side="left",fill="x",expand=True,padx=(0,5))
         self.label(w,"Se aplica a Inicio y a los estudios que abras después.",9,color=c["muted"],wraplength=390).pack(anchor="w",padx=16,pady=(0,4))
         def action(fn):
+            if self.update_action and self.update_action.busy:return
             w.destroy();self.settings_win=None;fn()
         rows=[(tr2("Modo de interfaz · ","Interface mode · ")+title(read_mode(self.hud_home)),lambda:choose(self.root,self.hud_home,lambda mode:self.open_settings())),("Personalizar interfaz",self.open_editor),("Diagnóstico y reparación",self.diagnostics),("Abrir registros",lambda:self.open_dir(HOME/"logs")),("Siguiente pista",self.next_music),("Primeros pasos",self.guide)]
         for label,fn in rows:
             b=self.button(w,label,lambda f=fn:action(f),anchor="w");b.pack(fill="x",padx=16,pady=3)
             if fn==self.diagnostics and self.controller.active():b.config(state="disabled")
-        self.button(w,"Cerrar",w.destroy).pack(anchor="e",padx=16,pady=9)
+        from desktop.internal_update import read_version
+        from .update_ui import UpdateAction
+        if self.update_action is None:
+            self.update_action=UpdateAction(self,ROOT)
+        update_status=self.label(w,"",9,color=c["muted"],wraplength=395)
+        update_button=self.button(w,tr2("Buscar actualización","Check for updates"),
+                                  lambda:self.update_action.start(w,update_button,update_status),anchor="w")
+        update_button.pack(fill="x",padx=16,pady=(8,3))
+        update_status.pack(anchor="w",padx=16,pady=(0,4))
+        self.button(w,"Cerrar",lambda:None if self.update_action.busy else w.destroy()).pack(anchor="e",padx=16,pady=7)
+        self.label(w,tr2("Versión interna ","Internal version ")+read_version(ROOT),9,color=c["muted"]).pack(anchor="w",padx=16,pady=(0,12))
     def change_language(self,code,window):
+        if self.update_action and self.update_action.busy:return
         if code==language():return
         if self.controller.active():
             messagebox.showinfo("Idioma / Language","Guarda y cierra primero el estudio actual.",parent=window);return
@@ -313,12 +326,14 @@ class Workspace:
     def render_cards(self):
         self.schedule_render(0)
     def open_tools(self):
+        if self.update_action and self.update_action.busy:return
         from edie.panel import Panel
         if getattr(self,"tools",None) and self.tools.w.winfo_exists():
             self.tools.w.lift()
             return
         self.tools=Panel(self)
     def open_project_hub(self):
+        if self.update_action and self.update_action.busy:return
         from .project_hub.ui import Hub
         if getattr(self,"hub",None) and self.hub.w.winfo_exists():self.hub.w.lift();return
         self.hub=Hub(self)
@@ -357,6 +372,7 @@ class Workspace:
     def update_music(self):
         if hasattr(self,"music_btn") and self.music_btn.winfo_exists():self.music_btn.configure(text="Pausar música" if self.music.active else "Música")
     def launch(self,key):
+        if self.update_action and self.update_action.busy:return
         if self.controller.active():
             self.notice("Cierra el estudio actual antes de abrir otro.");return
         try:
@@ -367,6 +383,7 @@ class Workspace:
         except (OSError,ValueError) as e:messagebox.showerror("No se pudo abrir",str(e),parent=self.root)
         self.update_status()
     def diagnostics(self):
+        if self.update_action and self.update_action.busy:return
         if hasattr(self.controller,"tools") and not self.controller.active():self.controller.tools(self.root)
         elif not hasattr(self.controller,"tools"):self.notice("Abre DVisualStudio.exe para utilizar Diagnóstico.")
         else:self.notice("Cierra el estudio antes de ejecutar el diagnóstico.")
@@ -394,6 +411,9 @@ class Workspace:
         if self.fluid:self.fluid.stats()
         self.root.after(500,self.tick)
     def close(self):
+        if self.update_action and self.update_action.busy:
+            self.notice(tr2("Espera a que termine la actualización.","Wait for the update to finish."))
+            return
         if getattr(getattr(self,'hub',None),'busy',False):
             self.notice(tr2("Espera a que termine la operación o cancélala desde Gestionar.","Wait for the operation or cancel it in Manage."))
             return
