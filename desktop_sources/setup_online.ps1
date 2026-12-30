@@ -269,6 +269,14 @@ try{
    }
   }
  }catch{$warningList.Add('No se pudieron crear todos los accesos directos. Puedes abrir DVisualStudio.exe desde la carpeta instalada.');Record $_.Exception.Message}
+ if($env:OS -eq 'Windows_NT'){
+  $phase='registro de desinstalación';Record ('Fase: '+$phase)
+  try{& (Join-Path $dest 'uninstall.ps1') -Register}
+  catch{
+   $warningList.Add('No se pudo registrar DVisual Engine en Aplicaciones instaladas.')
+   Record ('Registro de desinstalación: '+$_.Exception.Message)
+  }
+ }
  Report 100 'Instalación completada' 'Los archivos de la aplicación están listos.'
  Record ('Instalación completada. Destino: '+$dest)
  $events.Enqueue([pscustomobject]@{Kind='done';Destination=$dest;SideBySide=$sideBySide;Reused=$reuse;Backup=$backup;Warnings=($warningList -join ' ')})
@@ -399,6 +407,7 @@ $script:dvMessages['Se conserva la instalación que está en uso.']='The install
 $script:dvMessages['Creando accesos directos']='Creating shortcuts'
 $script:dvMessages['Aplicando las opciones elegidas.']='Applying selected options.'
 $script:dvMessages['Instalación completada']='Installation completed'
+$script:dvMessages['No se pudo registrar DVisual Engine en Aplicaciones instaladas.']='Could not register DVisual Engine in Installed apps.'
 $script:dvMessages['Los archivos de la aplicación están listos.']='Application files are ready.'
 $script:dvMessages['Inventario de runtime inválido.']='Invalid runtime inventory.'
 $script:dvMessages['Ruta inválida en el entorno privado.']='Invalid path in the private environment.'

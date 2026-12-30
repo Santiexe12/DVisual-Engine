@@ -12,6 +12,7 @@ def main():
         skip=shutil.ignore_patterns('runtime','runtime.zip','wheelhouse','__pycache__','.pytest_cache','.venv','logs','RUNTIME_SHA256.txt','SUITE_MANIFEST.json','*.exe','*.dll','*.pyd','*.pyc','*.log','*.tmp','*.bak')
         shutil.copytree(APP,app,ignore=skip);shutil.copytree(SRC,stage/'desktop_sources',ignore=skip)
         scripts=stage/'desktop_sources'
+        shutil.copyfile(scripts/'uninstall_online.ps1',app/'uninstall.ps1')
         subprocess.run([sys.executable,str(scripts/'build_app_launchers.py')],check=True,cwd=stage)
         files={p.relative_to(app).as_posix():p for p in sorted(app.rglob('*')) if p.is_file()}
         for p in (ROOT/'LICENSES').rglob('*'):
