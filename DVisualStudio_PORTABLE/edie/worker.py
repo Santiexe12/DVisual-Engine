@@ -86,21 +86,19 @@ def execute(key,result,game,args):
     import tkinter as tk
     from tkinter import ttk,messagebox
     def theme(window):
-        window.configure(bg='#20242b')
-        window.option_add('*Text.background','#181d23')
-        window.option_add('*Text.foreground','#ecf1fa')
-        window.option_add('*Text.insertBackground','#ecf1fa')
-        style=ttk.Style(window)
-        style.theme_use('clam')
-        style.configure('.',background='#20242b',foreground='#edf2fa',fieldbackground='#303844',font=('Segoe UI',10))
-        style.configure('TButton',background='#364962',padding=(8,5))
-        style.configure('Treeview',foreground='#edf2fa',background='#252b34',fieldbackground='#252b34',rowheight=25)
-        for name in ('TButton','TCheckbutton','TRadiobutton','TCombobox','TSpinbox','TEntry','Toolbutton','Treeview.Heading'):
-            style.map(name,background=[('active','#466181'),('selected','#405675')],fieldbackground=[('readonly','#303844')],foreground=[('disabled','#98a6b8'),('active','#ffffff')])
-        window.option_add('*TCombobox*Listbox.background','#303844')
-        window.option_add('*TCombobox*Listbox.foreground','#ffffff')
+        from workspace.model import Store,THEMES
+        from workspace.hud import apply_ttk
+        store=Store(Path(os.environ.get('LOCALAPPDATA',Path.home()))/'DVisualDesktop'/'workspace.json')
+        c=THEMES[store.state['theme']]
+        def font(size,weight='normal'):
+            layout=store.state['layout']
+            return (layout['font'],max(8,round(size*layout['font_scale']/100)),weight)
+        window.configure(bg=c['bg'])
+        apply_ttk(window,c,font)
+        for option,color in (('*Text.background',c['panel']),('*Text.foreground',c['text']),('*Text.insertBackground',c['text']),('*TCombobox*Listbox.background',c['panel']),('*TCombobox*Listbox.foreground',c['text'])):
+            window.option_add(option,color)
         icon=tk.PhotoImage(master=window,width=34,height=34)
-        icon.put('#20242b',to=(0,0,34,34))
+        icon.put(c['bg'],to=(0,0,34,34))
         for stroke in TOOLS[key][2].split(';'):
             coords=list(map(int,stroke.split()))
             for i in range(0,len(coords)-2,2):
@@ -108,7 +106,7 @@ def execute(key,result,game,args):
                 steps=max(1,abs(a-x),abs(b-y))
                 for n in range(steps+1):
                     u,v=round(x+(a-x)*n/steps),round(y+(b-y)*n/steps)
-                    icon.put('#91c5ff',to=(u,v,u+2,v+2))
+                    icon.put(c['accent'],to=(u,v,u+2,v+2))
         window.iconphoto(True,icon)
         window._edie_icon=icon
     class Window(tk.Tk):

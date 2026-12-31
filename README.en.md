@@ -1,5 +1,8 @@
 # D’Visual Engine
 
+> **Internal 31.3 (HUD):** [changes and test scope](docs/INTERNAL_31_3.md). The public Beta 0.30 downloads below do not include this revision.
+
+
 [Engine Connect](docs/ENGINE_CONNECT.md) · [Production Studio](docs/PRODUCTION_STUDIO.md) · [Beta 0.30](docs/BETA_030.md)
 
 [![D’Visual Engine — Open-source tools for game developers](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta)

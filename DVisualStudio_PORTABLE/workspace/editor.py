@@ -17,7 +17,7 @@ class Editor:
         w=self.win;c=THEMES[self.theme];w.configure(bg=c['bg']);self.c=c
         for child in w.winfo_children():child.destroy()
         bar=tk.Frame(w,bg=c['sidebar']);bar.pack(fill='x');tk.Label(bar,text='Personalizar interfaz',font=('Segoe UI',16,'bold'),fg=c['text'],bg=c['sidebar']).pack(side='left',padx=16,pady=12)
-        ttk.Button(bar,text='Aplicar y guardar',command=self.apply).pack(side='right',padx=10);ttk.Button(bar,text='Cancelar',command=self.cancel).pack(side='right')
+        ttk.Button(bar,text='Aplicar y guardar',command=self.apply,style='Accent.TButton').pack(side='right',padx=10);ttk.Button(bar,text='Cancelar',command=self.cancel).pack(side='right')
         self.notebook=ttk.Notebook(w);self.notebook.pack(fill='both',expand=True,padx=12,pady=10)
         self.layout=ttk.Frame(self.notebook);self.appearance=ttk.Frame(self.notebook);self.sound=ttk.Frame(self.notebook)
         self.notebook.add(self.layout,text='  Distribución  ');self.notebook.add(self.appearance,text='  Apariencia y fondos  ');self.notebook.add(self.sound,text='  Música  ')

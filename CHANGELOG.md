@@ -1,6 +1,13 @@
 # Changelog
 Resumen histórico reconstruido a partir de los informes de la versión de referencia; no implica que todas las funciones se hayan ensayado hoy.
 
+## Interna 31.3 — HUD remasterizado (2026-12-30)
+
+- Estilos compartidos de controles, contraste y estados interactivos en Workspace, nueve estudios y diálogos secundarios.
+- Barras desplazables y ajustes de distribución en NPC, Animation, Project Hub, Production y Diagnóstico.
+- Se conserva el esquema de proyectos y la distribución pública de Beta 0.30; la rama interna no es un instalador.
+- [Alcance, base y pruebas](docs/INTERNAL_31_3.md).
+
 ## Beta 0.30
 
 - Evita cerrar Inicio durante operaciones del gestor y permite terminar la grabación antes de cerrar la ventana.

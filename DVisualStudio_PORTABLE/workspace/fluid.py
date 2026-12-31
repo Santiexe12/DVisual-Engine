@@ -4,11 +4,12 @@ import time
 import math
 from pathlib import Path
 from qtui.binding import C,G,W,Qt
-from dvisual_i18n import tr, message, localized_search
+from dvisual_i18n import tr, message, localized_search, language
 from qtui.bridge import invoke
 from edie.catalog import GROUPS,TOOLS
 from .board import CATEGORIES,matching_keys,normalize
 from .custom import placement
+from .hud import INTERNAL_VERSION
 from .palette import STUDIO_ACCENTS,readable
 from .model import PROFILES
 
@@ -504,7 +505,7 @@ class Dashboard(W.QWidget):
         p.translate(14,top)
         p.setBrush(shade(accent,33))
         p.setPen(Qt.NoPen)
-        p.drawRoundedRect(R(0,0,size,size),12,12)
+        p.drawRoundedRect(R(0,0,size,size),9,9)
         if k in self.icons and not self.icons[k].isNull():
             p.drawImage(R(0,0,size,size),self.icons[k])
         else:
@@ -562,7 +563,7 @@ class Dashboard(W.QWidget):
                 msg='Marca la estrella de un estudio para añadirlo.' if self.section=='star' else 'Abre un estudio para verlo aquí.' if self.section=='recent' else 'Sin coincidencias. Prueba otra categoría o búsqueda.'
                 label(p,self,left+22,207,w-left-45,50,msg,14)
             p.fillRect(0,b-37,w,37,shade('#061225',214))
-            status='Listo   ·   Local'
+            status=tr('Listo')+'   ·   '+tr('Local')+'   ·   '+('Internal' if language()=='en' else 'Interna')+' '+INTERNAL_VERSION
             if self.active:status=self.info[self.active][0]+'   ·   '+str(int(time.monotonic()-self.started))+' s'
             label(p,self,23,b-37,w-341,37,self.toast or status,12,True,self.accent)
             label(p,self,w-317,b-37,295,37,self.summary,12,False,'#c6d7ed',Qt.AlignRight)

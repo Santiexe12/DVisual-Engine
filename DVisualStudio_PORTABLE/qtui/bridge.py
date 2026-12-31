@@ -10,6 +10,7 @@ from dvisual_i18n import tr, message, language
 class TclError(RuntimeError):pass
 ROOT=None
 APP=None
+THEME=None
 BASE_QSS=None
 WIDGETS=weakref.WeakValueDictionary()
 IMAGE_REGISTRY=weakref.WeakValueDictionary()
@@ -48,41 +49,34 @@ def app():
         # graphics proxies. Only closing/destroying the Tk root ends it.
         APP.setQuitOnLastWindowClosed(False)
         APP.setFont(G.QFont("Segoe UI",10))
-        BASE_QSS="""
-QWidget { color:#edf2fc; background:#111827; }
-QLineEdit,QTextEdit,QPlainTextEdit,QAbstractSpinBox,QComboBox,QTreeView,QListView { background:#172337; border:1px solid #35445c; border-radius:6px; padding:4px; selection-background-color:#365e92; }
-QPushButton,QToolButton { background:#24344b; border:1px solid #364a66; border-radius:6px; padding:5px 10px; font-weight:600; }
-QPushButton:hover,QToolButton:hover { background:#354c6b; border-color:#729dd9; }
-QPushButton:pressed { background:#1e3049; }
-QPushButton:disabled { color:#8794a6; background:#192536; border-color:#29374c; }
-QTabWidget::pane { border:1px solid #34445d; border-radius:5px; }
-QTabBar::tab { background:#192538; color:#adbcd0; min-width:42px; padding:6px 10px; margin-right:3px; border-top-left-radius:6px; border-top-right-radius:6px; }
-QTabBar::tab:selected { background:#30496d; color:#f2f6fb; border-bottom:2px solid #78a9f4; }
-QHeaderView::section { background:#1b283b; color:#bccde2; padding:7px; border:0; border-right:1px solid #304159; }
-QScrollBar:vertical { width:11px; background:#141e2b; margin:0; }
-QScrollBar:horizontal { height:11px; background:#141e2b; margin:0; }
-QScrollBar::handle { background:#415470; border-radius:5px; min-width:22px; min-height:22px; }
-QLineEdit:focus,QTextEdit:focus,QAbstractSpinBox:focus,QComboBox:focus,QTreeView:focus { border-color:#729dd9; }
-QPushButton:focus,QToolButton:focus { border-color:#729dd9; }
-QTabBar::tab:hover:!selected { background:#354c6b; }
-QScrollBar::add-line,QScrollBar::sub-line { width:0;height:0; }
-QSlider::groove:horizontal { height:5px;background:#3b4a61;border-radius:2px; }
-QSlider::handle:horizontal { width:15px; margin:-5px 0; background:#82aceb; border-radius:7px; }
-QProgressBar { background:#1e2b41;border:0;border-radius:4px;text-align:center; }
-QProgressBar::chunk { background:#578cd1;border-radius:4px; }
-QSplitter::handle { background:#354359; }
-QSplitter::handle:hover { background:#729dd9; }
-QMenu { background:#202e43;border:1px solid #3e506b;padding:5px; }
-QMenu::item { padding:5px 20px; } QMenu::item:selected {background:#3a5478;}
-QToolTip {color:#f2f6fb;background:#25344c;border:1px solid #537194;}
-""";APP.setStyleSheet(BASE_QSS)
+        from workspace.model import THEMES,DEFAULT_THEME
+        _set_theme(APP,THEMES[DEFAULT_THEME])
     return APP
 
-def apply_theme(colors,font=None):
-    q=app()
-    replacements={"#edf2fc":colors["text"],"#111827":colors["bg"],"#172337":colors["panel"],"#35445c":colors["border"],"#365e92":colors["active"],"#24344b":colors["panel_hover"],"#364a66":colors["border"],"#354c6b":colors["active"],"#729dd9":colors["accent"],"#1e3049":colors["active"],"#8794a6":colors["muted"],"#192536":colors["panel"],"#29374c":colors["border"],"#34445d":colors["border"],"#192538":colors["sidebar"],"#adbcd0":colors["muted"],"#30496d":colors["active"],"#f2f6fb":colors["text"],"#78a9f4":colors["accent"],"#1b283b":colors["sidebar"],"#bccde2":colors["muted"],"#304159":colors["border"],"#141e2b":colors["bg"],"#415470":colors["panel_hover"],"#3b4a61":colors["border"],"#82aceb":colors["accent"],"#1e2b41":colors["panel"],"#578cd1":colors["accent"],"#354359":colors["border"],"#202e43":colors["panel"],"#3e506b":colors["border"],"#3a5478":colors["active"],"#25344c":colors["panel"],"#537194":colors["border"]}
-    q.setStyleSheet(re.sub(r"#[a-fA-F0-9]{6}",lambda m:replacements.get(m[0],m[0]),BASE_QSS))
+def _set_theme(q,colors,font=None):
+    global THEME,BASE_QSS
+    from workspace.hud import qt_stylesheet
+    THEME=dict(colors);BASE_QSS=qt_stylesheet(THEME)
+    # Native subcontrols (combo arrows, checkbox indicators, dialogs) draw
+    # from the palette. Keep them legible with every user-selected theme.
+    palette=G.QPalette()
+    roles={"Window":"bg","WindowText":"text","Base":"panel","AlternateBase":"sidebar",
+           "Text":"text","Button":"panel_hover","ButtonText":"text","Highlight":"active",
+           "HighlightedText":"text","ToolTipBase":"panel","ToolTipText":"text",
+           "Link":"accent","Mid":"border","Dark":"border","Light":"panel_hover"}
+    for role,key in roles.items():
+        palette.setColor(getattr(G.QPalette,role),G.QColor(THEME[key]))
+    if hasattr(G.QPalette,"PlaceholderText"):
+        palette.setColor(G.QPalette.PlaceholderText,G.QColor(THEME["muted"]))
+    for role in (G.QPalette.Text,G.QPalette.ButtonText,G.QPalette.WindowText):
+        palette.setColor(G.QPalette.Disabled,role,G.QColor(THEME["muted"]))
+    q.setPalette(palette)
+    q.setStyleSheet(BASE_QSS)
     if font:q.setFont(qfont(font))
+
+def apply_theme(colors,font=None):
+    _set_theme(app(),colors,font)
+
 
 def report(exc):
     traceback.print_exc()
@@ -206,7 +200,12 @@ class PackLayout(W.QLayout):
             cross=max([axis_need(i,a) for i,a in remaining if not same(a)]+[0])
             if o.get("expand"):
                 exp=1+sum(bool(a.get("expand")) for i,a in remaining if same(a))
-                need+=max(0,dim-need-reserve-cross)//exp
+                # A viewport/tree must relinquish space to the following
+                # transport, status and action rows at small window sizes.
+                # Do not let its preferred height consume their entire parcel.
+                available=max(0,dim-reserve-cross)
+                need=min(need,available)
+                need+=max(0,available-need)//exp
             take=max(0,min(dim,need))
             if horizontal:
                 pos=r.left() if side=="left" else r.right()-take+1
@@ -337,41 +336,55 @@ class Widget:
     def __getitem__(self,k):return self.cget(k)
     def __setitem__(self,k,v):self.configure(**{k:v})
     def restyle(self):
-        s=_STYLE.get(".",{}).copy();klass={"Button":"TButton","Label":"TLabel","Frame":"TFrame","Entry":"TEntry","Combobox":"TCombobox","Text":"TEntry","Treeview":"Treeview"}.get(self.kind,"")
+        from workspace.hud import button_colors
+        s=_STYLE.get(".",{}).copy()
+        klass={"Button":"TButton","Label":"TLabel","Frame":"TFrame","LabelFrame":"TLabelframe","Entry":"TEntry","Combobox":"TCombobox","Spinbox":"TSpinbox","Text":"TEntry","Treeview":"Treeview","Checkbutton":"TCheckbutton"}.get(self.kind,"")
         s.update(_STYLE.get(klass,{}));s.update(_STYLE.get(self.opts.get("style",""),{}));s.update(self.opts)
-        css=[]
-        bg=s.get("bg",s.get("background"));fg=s.get("fg",s.get("foreground"))
+        css=[];rule="#"+self.name
+        field=self.kind in ("Entry","Combobox","Spinbox","Text","Treeview","Listbox")
+        bg=s.get("bg") or self.opts.get("background") or (s.get("fieldbackground") if field else s.get("background"))
+        fg=s.get("fg",s.get("foreground"))
+        if self.kind=="Label" and not (self.opts.get("bg") or self.opts.get("background")):bg="transparent"
         if bg and isinstance(bg,str):css.append("background-color:"+bg)
         if fg and isinstance(fg,str):css.append("color:"+fg)
+        states=""
         if self.kind=="Button":
-            px=pair(s.get("padx",8));py=pair(s.get("pady",4))
-            css.extend(("border-radius:6px",f"padding:{max(2,py[0])}px {max(4,px[0])}px"))
+            def color(value,fallback):
+                q=G.QColor(str(value or fallback))
+                return q.name() if q.isValid() else fallback
+            maps=dict(_STYLE_MAP.get("TButton",{}));maps.update(_STYLE_MAP.get(self.opts.get("style",""),{}))
+            def mapped(option,state):
+                return next((v[-1] for v in maps.get(option,()) if isinstance(v,(tuple,list)) and len(v)>=2 and state in v[:-1]),None)
+            explicit=bool(self.opts.get("bg") or self.opts.get("background"))
+            raw_bg=color(bg,THEME["panel_hover"]);raw_fg=color(fg,THEME["text"])
+            hover=s.get("activebackground") or (None if explicit else mapped("background","active"))
+            b=button_colors(THEME,raw_bg,raw_fg,color(hover,raw_bg) if hover else None)
+            # Explicit canvas/image buttons retain their compact dimensions.
+            icon_only=bool(s.get("image")) and not s.get("text")
+            px=pair(s.get("padx",s.get("padding",(9,5))))[0]
+            py=pair(s.get("pady",s.get("padding",(9,5))))[-1]
+            css=[f"background-color:{b['bg']}",f"color:{b['fg']}", "border-radius:7px",
+                 f"padding:{max(0 if icon_only else 2,py)}px {max(0 if icon_only else 4,px)}px",
+                 f"border:1px solid {b['border'] if not icon_only and raw_bg!=THEME['sidebar'] else 'transparent'}"]
             if s.get("anchor")=="w":css.append("text-align:left")
             elif s.get("anchor")=="e":css.append("text-align:right")
-            if s.get("relief")=="flat" and number(s.get("bd"),0)==0:css.append("border:1px solid transparent")
-            if self.kind=="Button" and "borderwidth" in s and number(s["borderwidth"])>0 and "relief" not in self.opts:css.append("border-width:1px")
-        if css:
-            rule="#"+self.name
-            sheet=rule+" {"+";".join(css)+"}"
-            if self.kind=="Button":
-                maps=dict(_STYLE_MAP.get("TButton",{}));maps.update(_STYLE_MAP.get(self.opts.get("style",""),{}))
-                def mapped(option,state):
-                    return next((v[-1] for v in maps.get(option,()) if isinstance(v,(tuple,list)) and len(v)>=2 and state in v[:-1]),None)
-                hover=s.get("activebackground") or mapped("background","active")
-                hoverfg=s.get("activeforeground") or mapped("foreground","active")
-                disabled=s.get("disabledforeground") or mapped("foreground","disabled")
-                disabled_bg=mapped("background","disabled") if not self.opts.get("bg") else None
-                if hover or hoverfg:
-                    sheet+=rule+":hover:enabled {"+(";".join(([f"background-color:{hover}"] if hover else [])+([f"color:{hoverfg}"] if hoverfg else [])))+"}"
-                if disabled or disabled_bg:sheet+=rule+":disabled {"+(";".join(([f"color:{disabled}"] if disabled else [])+([f"background-color:{disabled_bg}"] if disabled_bg else [])))+"}"
-                if s.get("highlightcolor"):sheet+=rule+":focus {border-color:"+s["highlightcolor"]+";}"
-            self.q.setStyleSheet(sheet)
+            focus=color(s.get("highlightcolor"),b["focus"])
+            from workspace.palette import readable
+            hoverfg=readable(color(s.get("activeforeground") or (None if explicit else mapped("foreground","active")),b["hover_fg"]),b["hover"])
+            states=(f"{rule}:hover:enabled {{background-color:{b['hover']};color:{hoverfg};border-color:{b['focus']};}}"
+                    f"{rule}:pressed {{background-color:{b['pressed']};color:{b['pressed_fg']};border-color:{b['focus']};}}"
+                    f"{rule}:focus {{border-color:{focus};}}"
+                    f"{rule}:disabled {{background-color:{b['disabled']};color:{b['disabled_fg']};border-color:{THEME['border']};}}")
+        if field:
+            states+=f"{rule}:focus {{border-color:{THEME['accent']};}}"
+            states+=f"{rule}:disabled {{color:{THEME['muted']};background-color:{THEME['bg']};}}"
+        if css or states:self.q.setStyleSheet(rule+" {"+";".join(css)+"}"+states)
         if "font" in s:self.q.setFont(qfont(s["font"]))
     def _manager(self,mode):
         if self._layout is None:
             self._layout=PackLayout(self.q) if mode=="pack" else W.QGridLayout(self.q)
             if mode=="pack":
-                p=self.opts.get("padding",0);x=pair(p);self._layout.setContentsMargins(x[0],x[0],x[1],x[1])
+                p=self.opts.get("padding",0);x=pair(p);self._layout.setContentsMargins(x[0],max(x[0],22) if self.kind=="LabelFrame" else x[0],x[1],x[1])
             else:self._layout.setContentsMargins(0,0,0,0);self._layout.setSpacing(3)
         if mode=="pack" and not isinstance(self._layout,PackLayout):raise TclError("No mezclar pack y grid")
         return self._layout

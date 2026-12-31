@@ -187,7 +187,8 @@ class Shelf:
     def __init__(self,look,root,host,editor):
         self.look=look;self.root=root;self.editor=editor;self.key=look.key
         self.mode=read_mode(look.home) or 'amateur';self.expanded=False;self.last=None;self.trays=[]
-        self.bar=tk.Frame(host,bg=look.c['sidebar']);self.bar.pack(fill='x')
+        from .hud import command_strip
+        self.bar=command_strip(host,look.c,height=38,padx=6)
         root._dv_shelf=self
         root.after_idle(self.tick)
     def switch(self,mode):
@@ -202,7 +203,9 @@ class Shelf:
         self.expanded=not self.expanded;self.draw()
     def button(self,txt,fn,primary=False,side='left'):
         c=self.look.c
-        b=tk.Button(self.bar,text=txt,command=fn,font=self.look.font(9,'bold'),bg=c['button'] if primary else c['panel_hover'],fg=c['on_button'] if primary else c['text'],relief='flat',bd=0,padx=8,pady=5,cursor='hand2')
+        from .hud import button_colors
+        colors=button_colors(c,c['button'] if primary else c['panel_hover'],c['on_button'] if primary else c['text'])
+        b=tk.Button(self.bar,text=txt,command=fn,font=self.look.font(9,'bold'),bg=colors['bg'],fg=colors['fg'],activebackground=colors['hover'],activeforeground=colors['hover_fg'],highlightcolor=colors['focus'],highlightthickness=1,relief='flat',bd=0,padx=8,pady=5,cursor='hand2')
         b.pack(side=side,padx=3,pady=3)
     def tick(self):
         if not self.bar.winfo_exists():return
@@ -227,10 +230,10 @@ class Shelf:
         pair={'npc':(0,3,2,1,5),'motion':(1,0,3,4),'character':(1,0,1,4,1),'animation':(1,0,1,4),'facial':(1,0,1,4),'voice':(1,0,1,4),'asset':(1,0,3),'folder_optimizer':(1,0,3),'optimization':(1,0,1,4)}
         order=list(dict.fromkeys([i,pair[k][i]]))
         if pro:order=list(range(len(entries)))
-        for n in order[:(4 if compact else 7) if pro else (1 if compact else 2)]:
+        for n in order if pro else order[:(1 if compact else 2)]:
             es,en,cmd=entries[n]
             self.button(tr2(es,en),lambda action=cmd:self.run(action),n==i)
-        if i==0 and (not pro or not compact):self.button(tr2('Probar ejemplo','Try sample'),lambda:self.run('sample'))
+        if i==0:self.button(tr2('Probar ejemplo','Try sample'),lambda:self.run('sample'))
         if not pro and not compact:
             hint=tr2(*TIPS[k]) if i==0 and k!='npc' or k=='npc' and i in (1,2) else tr2('Siguiente paso · ','Next step · ')+tr2(*entries[i][:2])
             if i and not (k=='npc' and i in (1,2)):
@@ -245,3 +248,4 @@ class Shelf:
                  'character':('Revisa las piezas y materiales.','Review parts and materials.'),
                  'animation':('Comprueba el movimiento del personaje.','Review the character motion.')}[k])
             tk.Label(self.bar,text=hint,font=self.look.font(9),bg=self.look.c['sidebar'],fg=self.look.c['muted']).pack(side='left',padx=6)
+        self.bar._dv_refresh_commands()

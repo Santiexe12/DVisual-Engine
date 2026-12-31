@@ -25,6 +25,8 @@ def contrast(color):
 def readable(color,bg,minimum=4.5):
     if ratio(color,bg)>=minimum:return color
     target=contrast(bg)
+    if ratio(target,bg)<minimum:
+        target=max(("#000000","#ffffff"),key=lambda candidate:ratio(candidate,bg))
     for n in range(1,21):
         out=mix(color,target,n/20)
         if ratio(out,bg)>=minimum:return out

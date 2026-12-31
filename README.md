@@ -1,5 +1,8 @@
 # D’Visual Engine
 
+> **Rama interna 31.3 (HUD):** [cambios y pruebas](docs/INTERNAL_31_3.md). Las descargas públicas de Beta 0.30 que aparecen abajo no incluyen esta revisión.
+
+
 [Engine Connect](docs/ENGINE_CONNECT.md) · [Production Studio](docs/PRODUCTION_STUDIO.md) · [Beta 0.30](docs/BETA_030.md)
 
 [![D’Visual Engine — herramientas open source para creadores de videojuegos](docs/assets/github-banner.png)](https://github.com/Santiexe12/DVisual-Engine/releases/tag/v0.30-beta)

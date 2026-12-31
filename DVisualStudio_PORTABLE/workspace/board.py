@@ -127,7 +127,7 @@ class Board:
         w=max(1,round(w));h=max(1,round(h));c=self.colors;lay=self.app.store.state['layout'];fill=color or c['panel']
         a=(lay['panel_opacity']/100 if lay['wallpaper'] else 1) if opacity is None else opacity
         if a>=.999 or not lay['wallpaper']:
-            self.cv.create_polygon(*rounded_points(x,y,w,h,10),fill=fill,outline=c["border"] if border else fill,width=1,tags="page")
+            self.cv.create_polygon(*rounded_points(x,y,w,h,13),fill=fill,outline=c["border"] if border else fill,width=1,tags="page")
         else:
             im=self.surfaces.get(w,h,fill,a);self.images.append(im);self.cv.create_image(x,y,anchor='nw',image=im,tags='page')
         if border and lay['wallpaper'] and a<.999:self.cv.create_rectangle(x,y,x+w,y+h,outline=c['border'],width=1,tags='page')
@@ -306,7 +306,7 @@ class Board:
         if search_focused and app.page!="projects":self.search.focus_set();self.search.icursor(cursor)
         app.update_status()
     def cards(self,x,y,cw,cols,keys):
-        cv=self.cv;app=self.app;c=self.colors;lay=app.store.state["layout"];tiles=lay["tiles"];gap=11;cell=(cw-(cols-1)*gap)/cols
+        cv=self.cv;app=self.app;c=self.colors;lay=app.store.state["layout"];tiles=lay["tiles"];gap=14;cell=(cw-(cols-1)*gap)/cols
         p=placement(keys,tiles,cols);heights={};details={}
         action_h=max(33,self.font(10,True).metrics("linespace")+14)
         for key,row,col,span in p:
@@ -326,6 +326,7 @@ class Board:
             accent=readable(t["accent"] or STUDIO_ACCENTS[key],c["panel"],3)
             xx=x+col*(cell+gap);yy=row_y[row];width=cell*span+gap*(span-1);hh=heights[row];hd,body=details[key]
             self.panel(xx,yy,width,hh)
+            cv.create_line(xx+2,yy+18,xx+2,yy+hh-18,fill=accent,width=3,capstyle="round",tags="page")
             self.icon(xx+14,yy+14,key,accent,40)
             tx=xx+64;ty=yy+13;avail=width-77
             self.text(tx,ty,name,13,True,width=avail);ty+=self.text_height(name,avail,13,True)+3
@@ -339,6 +340,6 @@ class Board:
             guide_w=max(70,self.tw("Guía",10,True)+24)
             if width>=bwidth+guide_w+32:self.button(xx+12,ay,"Guía",lambda k=key:app.guide(k),width=guide_w,height=action_h)
             # Per-tile custom colors are honored; default actions use a quieter studio-specific tone.
-            ac=t["accent"] or mix(c["panel"],STUDIO_ACCENTS[key],.46)
+            ac=t["accent"] or mix(c["panel"],STUDIO_ACCENTS[key],.60)
             self.button(xx+width-bwidth-12,ay,"Abrir",lambda k=key:app.launch(k),True,width=bwidth,height=action_h,accent=ac,launch=True)
         return v

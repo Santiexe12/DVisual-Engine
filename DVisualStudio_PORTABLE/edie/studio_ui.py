@@ -156,15 +156,24 @@ def open_editor(win,key,game,state):
     folder={'media':'media','combat':'audio','batch':'models'}.get(key)
     if folder:sys.path.insert(0,str(BASE/'modules'/folder))
     name,_,art=TOOLS[key]
+    from workspace.model import Store,THEMES
+    from workspace.hud import apply_ttk
+    store=Store(Path(os.environ.get('LOCALAPPDATA',Path.home()))/'DVisualDesktop'/'workspace.json')
+    c=THEMES[store.state['theme']]
+    def font(size,weight='normal'):
+        layout=store.state['layout']
+        return (layout['font'],max(8,round(size*layout['font_scale']/100)),weight)
+    if QT:tk.apply_theme(c,font(10))
+    apply_ttk(win,c,font);win.configure(bg=c['bg'])
     win.title('D’Visual · '+name)
     win.geometry(f'{min(1090,win.winfo_screenwidth()-40)}x{min(800,win.winfo_screenheight()-60)}')
-    bar=tk.Frame(win,bg='#1b2330')
+    bar=tk.Frame(win,bg=c['sidebar'])
     bar.pack(fill='x')
-    icon=tk.Canvas(bar,width=36,height=36,bg='#1b2330',highlightthickness=0)
+    icon=tk.Canvas(bar,width=36,height=36,bg=c['sidebar'],highlightthickness=0)
     icon.pack(side='left',padx=10,pady=6)
-    for stroke in art.split(';'):icon.create_line(*map(int,stroke.split()),fill='#90c8ff',width=2)
-    tk.Label(bar,text=name,font=('Segoe UI',13,'bold'),bg='#1b2330',fg='#f3f6ff').pack(side='left')
-    if game:tk.Label(bar,text=game.name,bg='#1b2330',fg='#b3c4da').pack(side='right',padx=15)
+    for stroke in art.split(';'):icon.create_line(*map(int,stroke.split()),fill=c['accent'],width=2)
+    tk.Label(bar,text=name,font=('Segoe UI',13,'bold'),bg=c['sidebar'],fg=c['text']).pack(side='left')
+    if game:tk.Label(bar,text=game.name,bg=c['sidebar'],fg=c['muted']).pack(side='right',padx=15)
     frame=ttk.Frame(win);frame.pack(fill='both',expand=True)
     provider=lambda:str(game/'project.godot') if game else ''
     if key=='media':

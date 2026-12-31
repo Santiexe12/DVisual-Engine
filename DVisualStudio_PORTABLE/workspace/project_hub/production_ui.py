@@ -9,13 +9,13 @@ from .storage import read,local
 class Production:
     def __init__(self,h,top):
         self.h=h
-        row=ttk.Frame(top);row.pack(fill='x',pady=3)
+        row=h.strip(top)
         for label,fn in [(t('Comparar 3D','Compare 3D'),self.compare),(t('Automatizar','Automate'),self.editor),(t('Revisiones','Revisions'),self.history),(t('Aprender','Learn'),self.lessons),(t('Diagnóstico','Diagnostics'),self.audit)]:
-            h.button(row,label,fn)
+            h.button(row,label,fn,primary=fn==self.editor)
         if hasattr(h.w,'q'):
             from .viewer import capture
             capture(h.w.q)
-            ttk.Label(row,text=' F8 PNG · F9 MP4').pack(side='left')
+            ttk.Label(row,text=' F8 PNG · F9 MP4',style='Muted.TLabel').pack(side='left')
     def selected(self):
         h=self.h;h.tabs.select(0)
         rows=[h.rows[key] for key in h.tables['resources'].selection()]
@@ -80,7 +80,8 @@ class Production:
             h.status.set(t('Pulsa Ctrl+T y revisa el proyecto de Animation antes de confirmar.','Press Ctrl+T and review the Animation destination before confirming.'))
     def editor(self):
         h=self.h;reg=h.project();rows=self.selected()
-        w=tk.Toplevel(h.w);w.title(t('Flujo de producción','Production workflow'));w.transient(h.w)
+        w=tk.Toplevel(h.w);w.title(t('Flujo de producción','Production workflow'));w.transient(h.w);w.geometry('600x480');w.minsize(460,400)
+        ttk.Label(w,text=t('Automatización por lotes','Batch automation'),style='Title.TLabel').pack(anchor='w',padx=16,pady=(14,5))
         saved=core.profiles()
         name=tk.StringVar(value='QA');target=tk.StringVar(value='Godot');formats=tk.StringVar(value='');limit=tk.StringVar(value='128')
         report=tk.BooleanVar(value=False);export=tk.BooleanVar(value=False)
@@ -89,11 +90,11 @@ class Production:
             formats.set(','.join(cfg['formats']))
         def conf():
             return core.profile(dict(name=name.get().strip(),target=target.get(),formats=[f.strip().lower() for f in formats.get().split(',') if f.strip()],max_mib=int(limit.get()),report=bool(report.get()),export=bool(export.get())))
-        def btn(parent,label,fn):
+        def btn(parent,label,fn,primary=False):
             def invoke():
                 try:fn()
                 except Exception as exc:messagebox.showerror('DVisual',str(exc),parent=w)
-            ttk.Button(parent,text=label,command=invoke).pack(side='left',padx=3)
+            ttk.Button(parent,text=label,command=invoke,style='Accent.TButton' if primary else 'TButton').pack(side='left',padx=3,pady=2)
         if saved:
             load(saved[0])
             pick=tk.StringVar(value=saved[0]['name'])
@@ -126,6 +127,6 @@ class Production:
                 with local(path).open('x',encoding='utf8') as f:f.write(raw)
         def save():
             core.remember(conf());w.destroy();h.status.set(t('Perfil guardado','Profile saved'))
-        bar=ttk.Frame(w);bar.pack(padx=10,pady=12)
-        btn(bar,t('Importar JSON','Import JSON'),imp);btn(bar,t('Exportar JSON','Export JSON'),share);btn(bar,t('Guardar perfil','Save profile'),save);btn(bar,t('Ejecutar','Run'),start)
+        bar=h.strip(w)
+        btn(bar,t('Importar JSON','Import JSON'),imp);btn(bar,t('Exportar JSON','Export JSON'),share);btn(bar,t('Guardar perfil','Save profile'),save);btn(bar,t('Ejecutar','Run'),start,primary=True)
         w.grab_set()

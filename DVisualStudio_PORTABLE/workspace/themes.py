@@ -109,7 +109,7 @@ class Gallery:
             text("Cambia el fondo en Ajustes › Personalizar.",9)
         f=row()
         for title,fn in [("Aplicar",self.apply),("Cancelar",self.win.destroy),("Restablecer",self.reset)]:
-            ttk.Button(f,text=title,command=fn).pack(side="left",padx=2,pady=4)
+            ttk.Button(f,text=title,command=fn,style="Accent.TButton" if title=="Aplicar" else "TButton").pack(side="left",padx=2,pady=4)
 
     def reset(self):
         self.fields=[]

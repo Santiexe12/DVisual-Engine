@@ -142,7 +142,7 @@ class QtLanguage(unittest.TestCase):
                 combo.destroy()
                 app=Workspace(root,Controller(),Store(Path(directory)/"workspace.json"))
                 self.assertIn("D’Visual Engine",root.q.windowTitle())
-                self.assertIn("0.25",root.q.windowTitle())
+                self.assertIn("31.3",root.q.windowTitle())
                 # Existing user: finish/close tutorial before changing locale.
                 for child in root.winfo_children():
                     if isinstance(child,tk.Toplevel):child.destroy()
@@ -152,7 +152,7 @@ class QtLanguage(unittest.TestCase):
                 self.assertEqual(app.settings_win.q.windowTitle(),"Ajustes de DVisual")
                 self.assertEqual(loc.preference_path().read_text().strip(),"es")
                 self.assertIn("D’Visual Engine",root.q.windowTitle())
-                self.assertIn("0.25",root.q.windowTitle())
+                self.assertIn("31.3",root.q.windowTitle())
                 self.assertEqual(bridge.app().applicationDisplayName(),"D’Visual Engine")
                 if sys.platform.startswith("linux"):
                     self.assertEqual(bridge.app().applicationName(),"io.dvisual.Studio")
