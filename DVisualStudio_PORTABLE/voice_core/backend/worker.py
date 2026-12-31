@@ -19,6 +19,7 @@ def main():
     protocol=sys.stdout.buffer;sys.stdout=sys.stderr
     lock=threading.Lock();jobs=queue.Queue(maxsize=1);stops={};closing=threading.Event()
     def send(r,kind,**kw):
+        if kind=='phase':print(f"Voice phase: {kw.get('phase')}",file=sys.stderr,flush=True)
         with lock:protocol.write(encode(dict(request_id=r,event=kind,**kw)));protocol.flush()
     def read():
         try:

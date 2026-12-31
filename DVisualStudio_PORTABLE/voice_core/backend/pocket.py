@@ -1,8 +1,17 @@
 """One adapter for the pinned Pocket TTS 4.0.1 API. No network or cloning."""
 import collections,gc,json,time,wave,os,tempfile,sys,faulthandler
+from contextlib import contextmanager
+from importlib.metadata import version,PackageNotFoundError
 from pathlib import Path
 from .models import CATALOG,model,model_dir,available,fingerprint
 from .protocol import VoiceError,segments,MAX_SECONDS
+
+@contextmanager
+def trace_stall():
+    faulthandler.dump_traceback_later(15,repeat=True,file=sys.stderr)
+    try:yield
+    finally:faulthandler.cancel_dump_traceback_later()
+
 
 class Pocket:
     def __init__(self,cache,threads=2):
@@ -18,33 +27,41 @@ class Pocket:
         start=time.perf_counter()
         try:
             if not self.runtime_ready:
-                event("phase",phase="TORCH",message="Iniciando PyTorch CPU · primera carga")
-                print(f'PyTorch import start: Python {sys.version.split()[0]}, platform {sys.platform}',file=sys.stderr,flush=True)
-                if os.name=='nt':
-                    # Only the dedicated CPU environment and Windows system directories
-                    # belong in the DLL fallback search path, not unrelated studios.
-                    system=Path(os.environ.get('SystemRoot',r'C:\Windows'))
-                    dirs=[Path(sys.executable).parent,Path(sys.base_prefix),Path(sys.base_prefix)/'DLLs',Path(sys.base_prefix)/'Lib/site-packages/PySide6',system/'System32',system]
-                    os.environ['PATH']=os.pathsep.join(str(p) for p in dirs if p.is_dir())
-                    os.environ.pop('NVTOOLSEXT_PATH',None)
-                # Capture the actual blocking import stack in the worker log.
-                faulthandler.dump_traceback_later(20,repeat=True,file=sys.stderr)
-                try:
-                    import torch
-                    print(f'PyTorch import completed in {time.perf_counter()-start:.2f} s',file=sys.stderr,flush=True)
-                    event("phase",phase="RUNTIME",message="Iniciando Pocket TTS")
-                    import pocket_tts
-                finally:faulthandler.cancel_dump_traceback_later()
-                from importlib.metadata import version
-                if version('pocket-tts')!='4.0.1' or not torch.__version__.startswith('2.9.1') or torch.version.cuda is not None:
+                # Read wheel metadata without starting the heavyweight native library.
+                if version('pocket-tts')!='4.0.1' or not version('torch').startswith('2.9.1'):
                     raise VoiceError('DEPENDENCY_MISSING','Requiere Pocket TTS 4.0.1 y Torch 2.9.1 CPU')
+                event("phase",phase="TORCH",message="Iniciando PyTorch CPU · primera carga")
+                print(f'PyTorch import start: Python {sys.version.split()[0]}, platform {sys.platform}, executable {sys.executable}',file=sys.stderr,flush=True)
+                if os.name=='nt':
+                    # Add the interpreter's actual base/runtime DLL paths. Never add Qt or
+                    # another studio's dependencies to the Voice worker DLL search path.
+                    system=Path(os.environ.get('SystemRoot',r'C:\Windows'))
+                    dirs=[Path(sys.executable).parent,Path(sys.prefix),Path(sys.prefix)/'DLLs',Path(sys.prefix)/'Library/bin',
+                          Path(sys.base_prefix),Path(sys.base_prefix)/'DLLs',Path(sys.base_prefix)/'Library/bin',
+                          system/'System32',system]
+                    os.environ['PATH']=os.pathsep.join(str(p) for p in dict.fromkeys(dirs) if p.is_dir())
+                with trace_stall():
+                    import torch
+                print(f'PyTorch import completed in {time.perf_counter()-start:.2f} s',file=sys.stderr,flush=True)
+                if not torch.__version__.startswith('2.9.1') or torch.version.cuda is not None:
+                    raise VoiceError('DEPENDENCY_MISSING','Requiere Torch 2.9.1 CPU')
+                event("phase",phase="THREADS",message="Configurando los hilos de CPU")
+                with trace_stall():
+                    torch.set_num_threads(threads)
+                    try:torch.set_num_interop_threads(1)
+                    except RuntimeError as exc:
+                        print(f'CPU interop threads already configured: {exc}',file=sys.stderr,flush=True)
+                event("phase",phase="RUNTIME",message="Iniciando Pocket TTS")
+                with trace_stall():
+                    import pocket_tts
             else:
                 import torch
-            event("phase",phase="THREADS",message="Configurando los hilos de CPU")
-            torch.set_num_threads(threads)
+                event("phase",phase="THREADS",message="Configurando los hilos de CPU")
+                with trace_stall():torch.set_num_threads(threads)
             self.threads=threads
             self.runtime_ready=True
-        except ImportError as e:raise VoiceError('DEPENDENCY_MISSING','Instala el entorno Voice CPU') from e
+        except (ImportError,PackageNotFoundError,OSError) as e:
+            raise VoiceError('DEPENDENCY_MISSING','No se pudo iniciar el motor Voice CPU. Revisa el registro y Diagnóstico: '+str(e)[:300]) from e
         return time.perf_counter()-start
 
     def load(self,mid,event,threads=None):
@@ -54,7 +71,7 @@ class Pocket:
         event("phase",phase="VERIFYING",message="Verificando los archivos del modelo")
         if not available(mid,self.cache):raise VoiceError('MODEL_MISSING','Prepara el modelo y sus voces en el diagnóstico')
         if not available(mid,self.cache,True):raise VoiceError('MODEL_INVALID','Archivos dañados: reparar modelo')
-        self.release()
+        if self.model is not None:self.release()
         start=time.perf_counter()
         self.initialize(event,threads)
         import torch
@@ -74,7 +91,7 @@ class Pocket:
         event("phase",phase="WEIGHTS",message="Cargando pesos del modelo en memoria")
         with tempfile.TemporaryDirectory(prefix='dvvoice-config-') as d:
             p=Path(d)/'model.yaml';p.write_text('\n'.join(config)+'\n',encoding='utf8')
-            with torch.no_grad():self.model=pocket_tts.TTSModel.load_model(config=p)
+            with trace_stall(),torch.no_grad():self.model=pocket_tts.TTSModel.load_model(config=p)
         if self.model.has_voice_cloning:
             self.release();raise VoiceError('MODEL_INVALID','La variante pública debe impedir clonación')
         self.loaded=mid;self.loads+=1

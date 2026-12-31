@@ -1,10 +1,11 @@
 """Voice Studio, shared W4 styling with Tk and Qt bridge. All long operations threaded."""
 from __future__ import annotations
-import os,queue,threading,time,shutil,sys
+import os,queue,threading,time,shutil,sys,subprocess,math
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk,messagebox,filedialog,simpledialog
 from workspace.studio import StudioLook
+from workspace.amateur import tr2
 from .backend.models import CATALOG,available,model,model_dir,python_path,cache,home,runtime,bundled
 from .backend.prepare import diagnose,prepare,estimate
 from .backend.protocol import VoiceError,MAX_LINES,MAX_SECONDS,segments
@@ -20,16 +21,16 @@ class App:
         self.root=root;self.look=StudioLook('voice');self.look.style(root);self.look.size(root,1240,720,900,580);root.title("D’Visual Engine — Voice")
         self.project=Project();self.service=VoiceService();self.player=Player();self.q=queue.Queue(maxsize=160);self.wave_jobs=queue.Queue(maxsize=1);self.stop=threading.Event();self.busy=False;self.wave=[];self.audio_path=None;self.current=None;self.dirty=False;self.editor_dirty=False;self.closing=False;self.preview_path=None
         self.operation_started=None
+        self.phase_deadline=None
         self.spinning=False
         self.elapsed=tk.StringVar()
         self.summary=tk.StringVar()
         self.take_stats=tk.StringVar(value='Genera una toma para medir su rendimiento.')
         self.diag_info=tk.StringVar(value='Pulsa Comprobar equipo para revisar el motor y el modelo seleccionado.')
         self.cancel_controls=[]
-        self.status=tk.StringVar(value='Prepara el motor para generar voz' if not python_path().is_file() else 'Motor local · comprobar en Diagnóstico')
+        self.status=tk.StringVar(value='Prepara el motor para generar voz' if not python_path().is_file() else 'Motor local listo para iniciar al generar')
         self.model_id=tk.StringVar(value='spanish');self.voice_id=tk.StringVar(value='');self.search=tk.StringVar();self.filter=tk.StringVar();self.count=tk.StringVar(value='0 caracteres');self.duration=tk.StringVar(value='Sin audio');self.normalize=tk.BooleanVar(value=False);self.concat=tk.BooleanVar(value=False);self.pause_ms=tk.StringVar(value='250');self.volume=tk.DoubleVar(value=75);self.threads=tk.StringVar(value='2')
         self.build();self.defaults();self.refresh();threading.Thread(target=self.wave_loop,daemon=True).start();root.protocol('WM_DELETE_WINDOW',self.close);root.after(80,self.poll)
-        root.after(250,self.prewarm)
         root.bind('<Control-s>',lambda e:self.guard(self.save));root.bind('<Control-o>',lambda e:self.guard(self.open))
     def button(self,parent,text,fn,side='left',accent=False):
         b=ttk.Button(parent,text=text,command=lambda:self.guard(fn),style='Accent.TButton' if accent else 'TButton');b.pack(side=side,padx=2,pady=2);return b
@@ -96,9 +97,17 @@ class App:
         for title,value in [('Diálogo del proyecto',self.summary),('Toma de audio activa',self.take_stats),('Equipo y almacenamiento',self.diag_info)]:
             ttk.Label(details,text=title,style='Section.TLabel').pack(anchor='w',pady=(10,4))
             ttk.Label(details,textvariable=value,justify='left',wraplength=780).pack(anchor='w',fill='x')
-        self.button(details,'Comprobar equipo',self.diag,side='top')
+        diagnostic_actions=ttk.Frame(details);diagnostic_actions.pack(fill='x',pady=(8,0))
+        self.button(diagnostic_actions,'Comprobar equipo',self.diag,accent=True)
+        self.button(diagnostic_actions,'Reiniciar motor',self.reset_engine)
+        self.button(diagnostic_actions,'Abrir registro',self.open_engine_log)
+        foot=ttk.Frame(r,padding=(12,4));foot.pack(fill='x')
+        # Cancellation is always visible, even on the diagnostics tab.
+        self.cancel_controls.append(self.button(foot,'Cancelar',self.cancel,side='right'))
         for control in self.cancel_controls:control.configure(state='disabled')
-        foot=ttk.Frame(r,padding=(12,4));foot.pack(fill='x');self.bar=ttk.Progressbar(foot,mode='determinate',length=160);self.bar.pack(side='right');ttk.Label(foot,textvariable=self.elapsed).pack(side='right',padx=8);ttk.Label(foot,textvariable=self.status,wraplength=920).pack(side='left',fill='x')
+        self.bar=ttk.Progressbar(foot,mode='determinate',length=116);self.bar.pack(side='right')
+        ttk.Label(foot,textvariable=self.elapsed).pack(side='right',padx=8)
+        ttk.Label(foot,textvariable=self.status,wraplength=660).pack(side='left',fill='x',expand=True)
     def defaults(self):
         if not self.project.voices:
             self.project.add_voice('Lola','spanish','lola');self.project.add_voice('Marius','spanish','marius');self.project.add_voice('Alba','english','alba')
@@ -262,7 +271,7 @@ class App:
             return f'Generación terminada · {len(tasks)} línea(s) · {seconds:.2f} s de audio'
         self.start(run)
     def start(self,fn):
-        self.idle();self.stop.clear();self.busy=True;self.operation_started=time.monotonic();self.elapsed.set('0 s')
+        self.idle();self.stop.clear();self.busy=True;self.operation_started=time.monotonic();self.phase_deadline=None;self.elapsed.set('0 s')
         for control in self.cancel_controls:control.configure(state='normal')
         self.gen.configure(state='disabled');self.bar.configure(value=0,maximum=100);self.status.set('Procesando…')
         def task():
@@ -270,7 +279,8 @@ class App:
             except Exception as e:self.q.put(('error',(getattr(e,'code','IO_ERROR'),str(e))))
         threading.Thread(target=task,daemon=True).start()
     def cancel(self):
-        if self.busy:self.stop.set();self.status.set('Cancelando la operación…')
+        if self.busy:
+            self.stop.set();self.phase_deadline=None;self.status.set('Cancelando la operación…')
     def managed_autosave(self):
         # Native save only, never create a temporary project or start an engine.
         import os
@@ -295,18 +305,23 @@ class App:
         self.managed_autosave()
         if self.closing:return
         if self.busy and self.operation_started is not None:
-            clock=f'{int(time.monotonic()-self.operation_started)} s'
+            now=time.monotonic();clock=f'{int(now-self.operation_started)} s'
+            if self.phase_deadline is not None and not self.stop.is_set():
+                clock+=f' · {tr2("límite","limit")} {max(0,math.ceil(self.phase_deadline-now))} s'
             if clock!=self.elapsed.get():self.elapsed.set(clock)
         try:
             for _ in range(80):
                 try:k,v=self.q.get_nowait()
                 except queue.Empty:break
                 if k=='progress':
-                    a,b,msg=v;self.stop_spinner();self.bar.configure(maximum=max(1,b),value=a);self.status.set(msg)
+                    a,b,msg=v;self.phase_deadline=None;self.stop_spinner();self.bar.configure(maximum=max(1,b),value=a);self.status.set(msg)
                 elif k=='engine':
                     if v.get('event')=='phase' and not self.spinning:
                         self.bar.configure(mode='indeterminate');self.bar.start();self.spinning=True
-                    if not self.stop.is_set():self.status.set(v.get('message',f'Audio generado · {v.get("seconds",0):.2f} s generados'))
+                    if not self.stop.is_set():
+                        if v.get('budget_seconds') is not None:
+                            self.phase_deadline=v.get('deadline_monotonic',time.monotonic()+v['budget_seconds'])
+                        self.status.set(v.get('message',f'Audio generado · {v.get("seconds",0):.2f} s generados'))
                 elif k=='take':
                     id,t=v;self.dirty=True;self.refresh_lines();self.show_audio(safe(self.project.root,t['path']),t)
                 elif k=='preview':
@@ -319,11 +334,12 @@ class App:
                 elif k in ('done','error'):
                     self.stop_spinner()
                     self.elapsed.set(f'{time.monotonic()-self.operation_started:.1f} s')
-                    self.operation_started=None
+                    self.operation_started=None;self.phase_deadline=None
                     for control in self.cancel_controls:control.configure(state='disabled')
-                    self.busy=False;self.gen.configure(state='normal');self.refresh()
+                    self.busy=False;self.gen.configure(state='normal')
                     if k=='done':self.status.set(str(v));self.bar.configure(value=100,maximum=100)
                     else:self.status.set(f'{v[0]} · {v[1]}');self.bar.configure(value=0)
+                    self.refresh()
                 elif k=='diag':self.show_diag(v)
         finally:self.root.after(80,self.poll)
     def stop_spinner(self):
@@ -408,13 +424,21 @@ class App:
             self.start(lambda:(export(self.project,dest,ids,concat,pause),f'Exportado: {dest}')[1])
     def engine_event(self,e):
         if e.get('event')=='phase':self.notice('engine',e)
-    def prewarm(self):
-        if self.closing or self.busy or not python_path().is_file() or not any(available(mid) for mid in CATALOG):return
-        threads=int(self.threads.get())
+    def reset_engine(self):
+        self.idle()
         def run():
-            result=self.service.request('capabilities',threads=threads,stop=self.stop,event=self.engine_event)
-            return f"Motor CPU listo · inicialización {result['runtime_seconds']:.1f} s"
+            # Preserve the output directory, including any current voice sample.
+            self.service.kill()
+            return 'Motor reiniciado · inicia al generar'
         self.start(run)
+    def open_engine_log(self):
+        log=self.service.log
+        if not log.is_file():
+            messagebox.showinfo('Voice Studio','Aún no hay registro del motor. Genera o comprueba el equipo primero.',parent=self.root)
+            return
+        if os.name=='nt':os.startfile(str(log))
+        elif sys.platform=='darwin':subprocess.Popen(['open',str(log)])
+        else:subprocess.Popen(['xdg-open',str(log)])
     def engine_info(self,data,threads):
         if data['runtime_present']:
             try:
@@ -430,7 +454,7 @@ class App:
         def run():
             data=self.engine_info(diagnose(mid,probe=False),threads)
             self.q.put(('diag',(mid,data)))
-            return 'Diagnóstico finalizado'
+            return 'Diagnóstico finalizado' if data.get('runtime_check','').startswith('Pocket TTS') else 'Diagnóstico finalizado · motor no disponible'
         self.start(run)
     def show_diag(self,d):
         mid,data=d
@@ -465,7 +489,7 @@ class App:
                 d=prepare(mid,local_wheels=lw,local_models=lm,stop=self.stop,progress=progress,install=ins,probe=False)
                 d=self.engine_info(d,threads);self.q.put(('diag',(mid,d)))
                 if ins and not d.get('runtime_check','').startswith('Pocket TTS'):raise VoiceError('DEPENDENCY_MISSING','La prueba del motor falló; consulta el diagnóstico')
-                return 'Preparación terminada'
+                return 'Preparación terminada' if d.get('runtime_check','').startswith('Pocket TTS') else 'Archivos preparados · motor no disponible; consulta Diagnóstico'
             self.start(run)
         self.button(dialog,'Preparar',confirm,accent=True);self.button(dialog,'Cerrar',dialog.destroy)
         def remove():

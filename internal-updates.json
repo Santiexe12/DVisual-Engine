@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "channel": "internal",
-  "version": "31.3.3",
+  "version": "31.3.4",
   "files": [
     {
       "path": "desktop/internal-version.json",
-      "sha256": "99bfb0566c8a1f33cccb6b0cfc29034fe5a3d5b3df88269753a36a58da0a4719",
+      "sha256": "aabc565f16013ec9dfb942926f2432a6f2461fd73c7809e81276629be45c4821",
       "bytes": 21
     },
     {
@@ -17,6 +17,11 @@
       "path": "desktop_manager.py",
       "sha256": "0b82a241e7951aa94c65659a166e802226f0ed4959980dab3db4adca4c177ad6",
       "bytes": 25480
+    },
+    {
+      "path": "dvisual_i18n/catalog.json",
+      "sha256": "c244d984d01e43af22069728ea2c009f18a75ca013e8aa657b213b719a3ff8a9",
+      "bytes": 276671
     },
     {
       "path": "launcher.py",
@@ -137,6 +142,26 @@
       "path": "qtui/smoke.py",
       "sha256": "7f66bc0f165908a837bd2e28eb551e0d774ef9299b150aaa1d8529eef1fb3059",
       "bytes": 2789
+    },
+    {
+      "path": "voice_core/backend/pocket.py",
+      "sha256": "9bdf24b7f8c072fb92d211b40ed68bbd0e0817deaf1f681fa281ff2a53369ea3",
+      "bytes": 9583
+    },
+    {
+      "path": "voice_core/backend/service.py",
+      "sha256": "2e74908b54ba747746f566efda57dfe6dbaebc0344751d31edde465a9bd39a72",
+      "bytes": 10007
+    },
+    {
+      "path": "voice_core/backend/worker.py",
+      "sha256": "dc66b0c14ccce387087c371b806beff1701f79fb4f3ca6cce776fe1593699d3d",
+      "bytes": 4579
+    },
+    {
+      "path": "voice_core/ui.py",
+      "sha256": "bc8650a42762274fe612d03c0473894bf54795b0c25ae9547629c72fd5dd4018",
+      "bytes": 39732
     },
     {
       "path": "workspace/amateur.py",

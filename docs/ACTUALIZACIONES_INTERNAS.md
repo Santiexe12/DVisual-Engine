@@ -66,3 +66,29 @@ Validación: instalación de la actualización desde una copia de 31.3.2 con los
 archivos del nuevo catálogo, comprobación de integridad y respaldo, pruebas de
 interfaz Qt sin pantalla, temas, navegación, guía y cancelación. Las pruebas
 en Windows con dispositivos de captura físicos siguen pendientes.
+
+## 31.3.4 · Voice Studio: carga y recuperación del motor
+
+El motor se inicia solo al pulsar Generar, Generar muestra de voz o Comprobar
+equipo; no bloquea la entrada al editor con una precarga automática.
+El supervisor limita el arranque del proceso a 20 s, la importación de
+PyTorch a 60 s, las restantes fases de carga a 90 s por fase y la síntesis
+sin nuevos fotogramas de audio a 60 s. La operación completa mantiene su
+límite máximo existente. Los tiempos son límites de recuperación, no
+estimaciones de duración: el motor puede tardar menos o requerir diagnóstico
+si supera alguno. La interfaz muestra el temporizador de la fase.
+
+Cancelar está disponible incluso en Rendimiento y diagnóstico. Durante
+una carga nativa se detiene el proceso, y durante generación se intenta
+cancelar de forma cooperativa con un plazo de 3 s antes de detenerlo.
+Los WAV anteriores y los proyectos se conservan. Un bloqueo no deja el editor
+ocupado y se puede reintentar. El comando Reiniciar motor libera su proceso
+sin borrar modelos ni muestras. Abrir registro muestra el diagnóstico local
+(actual y anterior en la carpeta Voice); los registros siguen siendo locales.
+El entorno de Windows evita dependencias de Qt ajenas a Voice, y se verifica
+la versión instalada antes de importar PyTorch. No cambia Pocket TTS, sus
+pesos, las voces ni los instaladores.
+
+Verificado con supervisión de subprocessos reales controlados que simulan
+bloqueos, recuperación y cancelación, más Qt sin pantalla. El tiempo real
+de inferencia con el modelo en Windows depende del equipo y queda pendiente.
