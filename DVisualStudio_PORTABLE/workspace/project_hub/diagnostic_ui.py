@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk,messagebox
-import queue,threading
+import queue,threading,os
+from pathlib import Path
 from dvisual_i18n import message, tr
 
 _STATUS_LABELS={"READY":"Listo","BLOCKED":"Bloqueado","WARNING":"Advertencia","UNKNOWN":"Desconocido","NOT_RUN":"No ejecutado"}
@@ -8,18 +9,24 @@ def status_label(value):
     label=_STATUS_LABELS.get(value)
     return f"{tr(label)} ({value})" if label else value
 from .diagnostics import inspect,repair_intent
+from ..hud import command_strip
+from ..model import THEMES,Store
+from ..amateur import tr2
 
 class DiagnosticWindow:
     def __init__(self,parent,controller,manager):
         self.ctl=controller;self.manager=manager;self.w=tk.Toplevel(parent);self.w.title("Diagnóstico · DVisual");self.w.geometry("780x500");self.w.minsize(620,380)
         self.q=queue.Queue();self.cancel=threading.Event();self.busy=False;self.rows=[]
-        top=ttk.Frame(self.w,padding=10);top.pack(fill="x")
+        header=ttk.Frame(self.w,padding=10);header.pack(fill="x")
+        ttk.Label(header,text=tr2("Estado del sistema","System status"),style="Title.TLabel").pack(anchor="w")
+        colors=THEMES[Store(Path(os.environ.get("LOCALAPPDATA",Path.home()))/"DVisualDesktop"/"workspace.json").state["theme"]]
+        top=command_strip(self.w,colors,padx=10)
         self.scope=tk.StringVar(value="suite")
         ttk.Combobox(top,textvariable=self.scope,values=["suite","python","publicación",*manager.SPECS],state="readonly",width=23).pack(side="left")
-        self.btn=ttk.Button(top,text="Comprobar",command=lambda:self.start(False));self.btn.pack(side="left",padx=4)
+        self.btn=ttk.Button(top,text="Comprobar",command=lambda:self.start(False),style="Accent.TButton");self.btn.pack(side="left",padx=4)
         self.deep=ttk.Button(top,text="Verificar a fondo",command=lambda:self.start(True));self.deep.pack(side="left")
-        self.stop=ttk.Button(top,text="Cancelar",command=self.cancel.set,state="disabled");self.stop.pack(side="left",padx=4)
-        self.repair=ttk.Button(top,text="Preparar / reparar",command=self.do_repair);self.repair.pack(side="right")
+        self.stop=ttk.Button(top,text="Cancelar",command=self.cancel.set,state="disabled",style="Danger.TButton");self.stop.pack(side="left",padx=4)
+        self.repair=ttk.Button(top,text="Preparar / reparar",command=self.do_repair);self.repair.pack(side="left",padx=4)
         self.status=tk.StringVar(value="Selecciona qué comprobar. No se iniciarán motores.");ttk.Label(self.w,textvariable=self.status,padding=9).pack(fill="x")
         self.out=tk.Text(self.w,wrap="word");self.out.pack(fill="both",expand=True,padx=10,pady=8)
         ttk.Button(self.w,text="Copiar resultado sin rutas",command=self.copy).pack(anchor="e",padx=10,pady=6)

@@ -11,6 +11,7 @@ from .board import Board
 from .amateur import read_mode,choose,title,tr2
 from .guide import open_tour,auto_tour
 from .palette import contrast,readable,mix,STUDIO_ACCENTS
+from .hud import INTERNAL_VERSION,apply_ttk
 ROOT=Path(__file__).resolve().parents[1]
 HOME=Path(os.environ.get("LOCALAPPDATA",Path.home()))/"DVisualDesktop"
 INFO={
@@ -37,7 +38,7 @@ class Workspace:
         self.music=Music(self.store.assets);self.music.configure(self.store.state["layout"]["music"]);self.resume_music=False;self.editor=None;self.board=None;self.redraw_job=None;self.redraw_reset=False;self.closing=False
         self.update_action=None
         self.page="home";self.category="all";self.settings_win=None;self.query=tk.StringVar();self.buttons=[];self.nav={};self.columns=2;self.last_active=object()
-        self.root.title("D’Visual Engine — Workspace | Beta 0.31.0 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title(f"D’Visual Engine — Workspace | Beta 0.31.0 · {tr2('Interna','Internal')} {INTERNAL_VERSION} · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.root.geometry(f"{min(1320,max(840,root.winfo_screenwidth()-60))}x{min(850,max(590,root.winfo_screenheight()-100))}")
         self.root.minsize(820,590)
         self.root.protocol("WM_DELETE_WINDOW",self.close)
@@ -117,9 +118,7 @@ class Workspace:
             if not isinstance(child,tk.Toplevel):child.destroy()
         c=self.c;self.root.configure(bg=c["bg"])
         if getattr(tk,"_DV_QT",False):tk.apply_theme(c,self.font(10))
-        style=ttk.Style(self.root);style.theme_use("clam")
-        style.configure("Vertical.TScrollbar",background=c["panel_hover"],troughcolor=c["bg"],bordercolor=c["bg"],arrowcolor=c["muted"],lightcolor=c["panel"],darkcolor=c["panel"])
-        style.configure("TProgressbar",background=c["accent"],troughcolor=c["panel"])
+        apply_ttk(self.root,c,lambda size,weight="normal":self.font(size,weight=="bold"))
         try:
             self.root._icon=tk.PhotoImage(file=str(ROOT/"desktop/DVisual_Logo_128.png"));self.root.iconphoto(True,self.root._icon)
             self.logo=tk.PhotoImage(file=str(ROOT/"desktop/DVisual_Logo_64.png")).subsample(2,2)
@@ -132,7 +131,7 @@ class Workspace:
             self.fluid.show()
             return
         shell=tk.Frame(self.root,bg=c["bg"]);shell.pack(fill="both",expand=True)
-        side_width=max(194,round(194*self.store.state["layout"]["font_scale"]/100))
+        side_width=max(208,round(208*self.store.state["layout"]["font_scale"]/100))
         side=tk.Frame(shell,bg=c["sidebar"],width=side_width,highlightbackground=c["border"],highlightthickness=1);side.pack(side="left",fill="y");side.pack_propagate(False)
         self.sidebar=side
         brand=tk.Frame(side,bg=c["sidebar"]);brand.pack(fill="x",padx=13,pady=(13,12))
@@ -142,7 +141,7 @@ class Workspace:
         self.label(name,"Engine",10,color=c["muted"],bg=c["sidebar"]).pack(anchor="w")
         self.nav={}
         for key,title in [("home","Inicio"),("studios","Estudios"),("projects","Proyectos")]:
-            b=self.button(side,title,lambda k=key:self.navigate(k),anchor="w",bg=c["sidebar"]);b.configure(pady=4,padx=10);b.pack(fill="x",padx=8,pady=1);self.nav[key]=b
+            b=self.button(side,title,lambda k=key:self.navigate(k),anchor="w",bg=c["sidebar"]);b.configure(pady=5,padx=10);b.pack(fill="x",padx=8,pady=2);self.nav[key]=b
         self.button(side,tr2("Gestionar · Ctrl+P","Manage · Ctrl+P"),self.open_project_hub,primary=True).pack(fill="x",padx=8,pady=3)
         tools=tk.Frame(side,bg=c["sidebar"]);tools.pack(fill="x",padx=8,pady=2)
         self.icon(tools,"edie",c["accent"],c["sidebar"],24).pack(side="left")
@@ -154,7 +153,7 @@ class Workspace:
         tk.Frame(bottom,bg=c["border"],height=1).pack(fill="x",pady=(0,5))
         self.status=self.label(bottom,"",9,color=c["green"],bg=c["sidebar"],anchor="w",wraplength=side_width-26,justify="left");self.status.pack(fill="x",padx=5,pady=(2,4))
         self.diag=self.button(bottom,"Diagnóstico",self.diagnostics,bg=c["sidebar"],anchor="w");self.diag.configure(pady=4,padx=7);self.diag.pack(fill="x")
-        self.label(bottom,"Beta 0.31.0 · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
+        self.label(bottom,f"{tr2('Interna','Internal')} {INTERNAL_VERSION} · "+("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"),8,color=c["muted"],bg=c["sidebar"]).pack(anchor="w",padx=5,pady=(3,0))
         tk.Frame(side,bg=c["border"],height=1).pack(fill="x",padx=12,pady=(8,6))
         self.label(side,"ACCESO A ESTUDIOS",8,color=c["muted"],bold=True,bg=c["sidebar"]).pack(anchor="w",padx=13,pady=(0,3))
         studio_area=tk.Frame(side,bg=c["sidebar"]);studio_area.pack(fill="both",expand=True)
@@ -172,11 +171,11 @@ class Workspace:
             row=tk.Frame(links,bg=c["sidebar"]);row.pack(fill="x",padx=4,pady=1)
             raw=self.store.state["layout"]["tiles"][key]["accent"] or STUDIO_ACCENTS[key]
             self.icon(row,key,readable(raw,c["sidebar"],3),c["sidebar"],22).pack(side="left",padx=(6,0))
-            b=self.button(row,INFO[key][0],lambda k=key:self.launch(k),bg=c["sidebar"],anchor="w");b.configure(pady=3,padx=5)
+            b=self.button(row,INFO[key][0],lambda k=key:self.launch(k),bg=c["sidebar"],anchor="w");b.configure(pady=4,padx=5)
             b.pack(side="left",fill="x",expand=True);self.side_launch.append(b);self.side_by_key[key]=b
         main=tk.Frame(shell,bg=c["bg"]);main.pack(side="left",fill="both",expand=True)
         bar=tk.Frame(main,bg=c["sidebar"]);bar.pack(fill="x",padx=0,pady=0)
-        self.page_label=self.label(bar,"Inicio",13,bold=True,bg=c["sidebar"]);self.page_label.pack(side="left",padx=18,pady=11)
+        self.page_label=self.label(bar,"Inicio",15,bold=True,bg=c["sidebar"]);self.page_label.pack(side="left",padx=18,pady=11)
         b=self.button(bar,"Ajustes",self.open_settings,bg=c["panel_hover"]);b.configure(pady=4,padx=9);b.pack(side="right",padx=(4,12),pady=7)
         self.theme_button=self.button(bar,"Temas",self.open_themes,bg=c["active"])
         self.theme_button.configure(pady=4,padx=9)
@@ -292,7 +291,7 @@ class Workspace:
             self.update_action=UpdateAction(self,ROOT)
         update_status=self.label(w,"",9,color=c["muted"],wraplength=395)
         update_button=self.button(w,tr2("Buscar actualización","Check for updates"),
-                                  lambda:self.update_action.start(w,update_button,update_status),anchor="w")
+                                  lambda:self.update_action.start(w,update_button,update_status),anchor="w",primary=True)
         update_button.pack(fill="x",padx=16,pady=(8,3))
         update_status.pack(anchor="w",padx=16,pady=(0,4))
         self.button(w,"Cerrar",lambda:self.update_action.request_cancel() if self.update_action.busy else w.destroy()).pack(anchor="e",padx=16,pady=7)
@@ -313,7 +312,7 @@ class Workspace:
             from qtui.bridge import refresh_locale
             refresh_locale()
         window.destroy();self.settings_win=None
-        self.root.title("D’Visual Engine — Workspace | Beta 0.31.0 · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
+        self.root.title(f"D’Visual Engine — Workspace | Beta 0.31.0 · {tr2('Interna','Internal')} {INTERNAL_VERSION} · "+tr("Qt" if getattr(tk,"_DV_QT",False) else "Clásico"))
         self.render_shell()
         self.open_settings()
 

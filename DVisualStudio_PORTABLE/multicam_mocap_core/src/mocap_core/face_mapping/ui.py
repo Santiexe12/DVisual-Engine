@@ -131,13 +131,14 @@ class Window(PaintPanel,W.QMainWindow):
         self.last_frame=-1
         look=StudioLook("facial")
         c=look.c
-        self.setStyleSheet(f"""QWidget {{background:{c['bg']};color:{c['text']};font-size:13px}}
-          QPushButton,QComboBox,QSpinBox,QDoubleSpinBox,QTabBar::tab {{padding:7px;border:1px solid {c['border']};border-radius:5px;background:{c['panel']}}}
-          QPushButton:hover,QTabBar::tab:selected {{border-color:{c['accent']}}}
-          QPushButton:disabled {{color:{c['muted']}}}
-          QListWidget {{border:0;background:{c['panel']}}} QListWidget::item {{padding:6px}}
-          QListWidget::item:selected {{background:{c['active']};color:{c['text']}}}
-          QPushButton[primary="true"] {{background:{c['button']};color:{c['on_button']};font-weight:bold}}""")
+        from workspace.hud import qt_stylesheet, button_colors
+        b=button_colors(c,c["button"],c["on_button"])
+        self.setStyleSheet(qt_stylesheet(c)+f"""
+          QPushButton[primary="true"]:enabled {{background:{b['bg']};color:{b['fg']};font-weight:bold}}
+          QPushButton[primary="true"]:hover:enabled {{background:{b['hover']};color:{b['hover_fg']}}}
+          QPushButton[primary="true"]:pressed {{background:{b['pressed']};color:{b['pressed_fg']}}}
+          QListWidget::item {{padding:6px}}
+        """)
         root=W.QWidget()
         self.setCentralWidget(root)
         layout=W.QVBoxLayout(root)

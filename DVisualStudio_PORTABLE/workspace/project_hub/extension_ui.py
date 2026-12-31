@@ -20,14 +20,14 @@ class Extension:
         hub.tables["resources"].configure(selectmode="extended")
         resource_parent=hub.tables["resources"].master
         # Resource toolbar stays on the existing tab; add separate export action row.
-        exportbar=ttk.Frame(resource_parent);exportbar.pack(fill="x",pady=3)
+        exportbar=hub.strip(resource_parent)
         hub.button(exportbar,"Exportar nativo…",self.export_native)
         hub.button(exportbar,"Publicar archivo independiente…",self.standalone)
     def tab(self,name,cols):
         tab=ttk.Frame(self.h.tabs,padding=8);self.h.tabs.add(tab,text=name)
         t=ttk.Treeview(tab,columns=cols,show="headings",selectmode="browse")
         for col in cols:t.heading(col,text=col);t.column(col,width=150)
-        t.pack(fill="both",expand=True);row=ttk.Frame(tab);row.pack(fill="x")
+        t.pack(fill="both",expand=True);row=self.h.strip(tab)
         return (t,row)
     def btn(self,tab,label,fn):self.h.button(tab[1],label,fn)
     def refresh(self):

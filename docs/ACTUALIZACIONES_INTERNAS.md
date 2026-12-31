@@ -52,3 +52,17 @@ los MP4 no se sustituyeron en 31.3.1. Se mantiene la atribución de los
 siete audios españoles del propietario y la licencia de su proveedor
 de síntesis debe confirmarse antes de una release pública. No se modifican
 main, los instaladores ni las Releases públicas.
+
+## 31.3.3 · Remasterización HUD e interfaces
+
+Actualización acumulativa del canal interno: controles, estados de selección,
+foco y desactivación, contraste de los cinco temas, barras de acciones
+desplazables, Workspace, Project Hub, Production, Motion (incluido Face Map),
+Animation y NPC Drawer. Se conserva el reproductor integrado de D’Visual Guide
+y las correcciones de estabilidad de 31.3.2. El apartado de Ajustes sigue
+siendo el punto de descarga; la versión interna aparece también en el Workspace.
+
+Validación: instalación de la actualización desde una copia de 31.3.2 con los
+archivos del nuevo catálogo, comprobación de integridad y respaldo, pruebas de
+interfaz Qt sin pantalla, temas, navegación, guía y cancelación. Las pruebas
+en Windows con dispositivos de captura físicos siguen pendientes.

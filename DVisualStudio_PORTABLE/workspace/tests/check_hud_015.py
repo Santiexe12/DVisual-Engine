@@ -74,6 +74,8 @@ with tempfile.TemporaryDirectory() as temp:
                "asset":(".","asset_core.app","App"),"folder_optimizer":(".","folder_optimizer.ui.app","App"),
                "npc":("npc_drawer","npc_drawer.ui.app","Editor"),"voice":(".","voice_core.ui","App")}
         folder,mod,klass=paths[key];sys.path[:0]=[str(ROOT/folder),str(ROOT/folder/"src")]
+        from workspace.amateur import save_mode
+        save_mode(Path(temp)/"DVisualDesktop","pro")
         K=getattr(importlib.import_module(mod),klass);root=tk.Tk()
         if key=="character":
             from character_core.api import CharacterCore

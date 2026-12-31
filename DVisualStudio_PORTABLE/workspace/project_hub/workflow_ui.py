@@ -25,15 +25,15 @@ def drops(window,callback):
 class Flow:
     def __init__(self,h,top):
         self.h=h
-        bar=ttk.Frame(top);bar.pack(fill='x')
+        bar=h.strip(top)
         h.button(bar,t('Plantilla','Template'),self.new)
-        h.button(bar,t('Importar lote','Import batch'),self.add)
+        h.button(bar,t('Importar lote','Import batch'),self.add,primary=True)
         h.button(bar,t('Enviar selección','Send selection'),lambda:h.send(True))
         h.button(bar,t('Exportar','Export'),self.export)
         h.button(bar,t('Instalar plugin Godot','Install Godot plugin'),self.plugin)
         self.eco=h.button(bar,'',self.toggle)
         self.eco_label()
-        self.detail=ttk.Label(top,text='',wraplength=820);self.detail.pack(anchor='w',pady=4)
+        self.detail=ttk.Label(top,text='',wraplength=820,style='Muted.TLabel');self.detail.pack(fill='x',anchor='w',pady=4)
         h.tables['resources'].bind('<<TreeviewSelect>>',lambda e:self.info())
         for key,fn in [('i',self.add),('e',self.export),('t',lambda:h.send(True))]:
             h.w.bind('<Control-'+key+'>',lambda e,f=fn:h.guard(f))

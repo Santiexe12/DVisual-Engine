@@ -8,15 +8,19 @@ from .storage import resolve
 from .handoffs import Handoffs,targets
 from .storage import HubError
 from ..amateur import tr2
+from ..hud import command_strip
 
 class Hub:
     def __init__(self,app):
-        self.app=app;self.w=tk.Toplevel(app.root);self.w.title("Proyectos · DVisual");self.w.geometry("1040x660");self.w.minsize(680,460)
+        self.app=app;self.w=tk.Toplevel(app.root);self.w.title("Proyectos · DVisual");self.w.geometry("1120x700");self.w.minsize(680,510)
         self.cancel=threading.Event();self.q=queue.Queue();self.busy=False;self.registry=None;self.rows={};self.controls=[]
         self.w.protocol("WM_DELETE_WINDOW",self.close)
         top=ttk.Frame(self.w,padding=10);top.pack(fill="x")
-        self.title=ttk.Label(top,text="Sin proyecto activo");self.title.pack(anchor="w")
-        bar=ttk.Frame(top);bar.pack(fill="x",pady=5)
+        self.c=app.c
+        header=ttk.Frame(top);header.pack(fill="x",pady=(0,8))
+        ttk.Label(header,text=tr2("Gestión del proyecto","Project management"),style="Title.TLabel").pack(anchor="w")
+        self.title=ttk.Label(header,text="Sin proyecto activo",style="Muted.TLabel",wraplength=900);self.title.pack(fill="x",anchor="w",pady=(3,0))
+        bar=self.strip(top)
         for name,fn in [("Crear",self.create),("Abrir",self.open),("Desactivar",self.deactivate),("Carpeta",self.folder),("Actualizar",self.refresh)]:self.button(bar,name,fn)
         self.tabs=ttk.Notebook(self.w);self.tabs.pack(fill="both",expand=True,padx=10)
         self.tables={}
@@ -25,15 +29,15 @@ class Hub:
             table=ttk.Treeview(tab,columns=columns,show="headings",selectmode="browse")
             for col in columns:table.heading(col,text=col);table.column(col,width=150)
             sb=ttk.Scrollbar(tab,command=table.yview);table.configure(yscrollcommand=sb.set);sb.pack(side="right",fill="y");table.pack(fill="both",expand=True)
-            self.tables[key]=table;actions=ttk.Frame(tab);actions.pack(fill="x",pady=8)
+            self.tables[key]=table;actions=self.strip(tab)
             if key=="resources":
                 for name,fn in [("Registrar",self.register),("Nueva revisión",lambda:self.register(True)),("Verificar",self.verify),("Relocalizar",self.relink),("Desvincular",self.unlink)]:self.button(actions,name,fn)
             elif key=="native":
                 self.button(actions,"Vincular proyecto",self.link);self.button(actions,"Abrir estudio",self.open_native);self.button(actions,"Desvincular",self.unlink_native)
             else:self.button(actions,"Cancelar pendiente",self.cancel_handoff)
         self.bottom=ttk.Frame(self.w,padding=10);self.bottom.pack(fill="x")
-        self.status=tk.StringVar(value="Selecciona un proyecto existente o crea uno.");ttk.Label(self.bottom,textvariable=self.status,wraplength=650).pack(side="left",fill="x",expand=True)
-        self.stop=ttk.Button(self.bottom,text="Cancelar operación",command=self.cancel.set,state="disabled");self.stop.pack(side="right")
+        self.status=tk.StringVar(value="Selecciona un proyecto existente o crea uno.");ttk.Label(self.bottom,textvariable=self.status,wraplength=520,style="Muted.TLabel").pack(side="left",fill="x",expand=True)
+        self.stop=ttk.Button(self.bottom,text="Cancelar operación",command=self.cancel.set,state="disabled",style="Danger.TButton");self.stop.pack(side="right")
         try:self.registry=active_project()
         except Exception as e:self.status.set(str(e))
         from .extension_ui import Extension
@@ -42,10 +46,18 @@ class Hub:
         self.flow=Flow(self,top)
         from .production_ui import Production
         self.production=Production(self,top)
+        def resize(e):
+            self.title.configure(wraplength=max(240,e.width-36))
+            self.flow.detail.configure(wraplength=max(240,e.width-36))
+        self.w.bind("<Configure>",resize,add="+")
         self.refresh()
         if self.registry:self.status.set("Ctrl+I · Importar   /   Ctrl+T · Enviar   /   Ctrl+E · Exportar")
-    def button(self,parent,label,fn):
-        b=ttk.Button(parent,text=label,command=lambda:self.guard(fn));b.pack(side="left",padx=2);self.controls.append(b);return b
+    def strip(self,parent):
+        return command_strip(parent,self.c,height=36,padx=0)
+    def button(self,parent,label,fn,primary=False):
+        style="Accent.TButton" if primary else "TButton"
+        b=ttk.Button(parent,text=label,style=style,command=lambda:self.guard(fn))
+        b.pack(side="left",padx=3,pady=2);self.controls.append(b);return b
     def guard(self,fn):
         if self.busy:return
         try:fn()

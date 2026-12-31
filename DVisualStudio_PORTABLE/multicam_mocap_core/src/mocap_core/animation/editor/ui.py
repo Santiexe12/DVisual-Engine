@@ -249,14 +249,26 @@ class Editor:
         ttk.Label(left,textvariable=self.v["rig_summary"],wraplength=196,justify="left").pack(anchor="w")
         ttk.Label(left,textvariable=self.v["quality"],style="Muted.TLabel",wraplength=196,justify="left").pack(anchor="w",pady=5)
         # Center: real viewport and transport.
-        viewbar=ttk.Frame(center);viewbar.pack(fill="x")
+        from workspace.hud import command_strip
+        split=ttk.Panedwindow(center,orient="vertical");split.pack(fill="both",expand=True)
+        view_region=ttk.Frame(split);timeline_region=ttk.Frame(split)
+        split.add(view_region,weight=3);split.add(timeline_region,weight=2)
+        if getattr(tk,"_DV_QT",False):
+            view_region.q.setMinimumHeight(110);timeline_region.q.setMinimumHeight(110)
+        def initial_split():
+            if not split.winfo_exists():return
+            h=split.winfo_height()
+            if getattr(tk,"_DV_QT",False):split.q.setSizes([round(h*.57),round(h*.43)])
+            else:split.sashpos(0,round(h*.57))
+        self.w.after(180,initial_split)
+        viewbar=command_strip(view_region,LOOK.c,height=32,padx=0)
         self.btn(viewbar,"Cuerpo",lambda:self.viewport.fit("body"))
         self.btn(viewbar,"Rostro",lambda:self.viewport.fit("face"))
         self.btn(viewbar,"Mano I",lambda:self.viewport.fit("left_hand"))
         self.btn(viewbar,"Mano D",lambda:self.viewport.fit("right_hand"))
         ttk.Checkbutton(viewbar,text="Huesos",variable=self.show_bones,command=self.toggle_bones).pack(side="right",padx=5)
-        self.viewport=Viewport(center,self.select_joint,self.anchor_picked);self.viewport.canvas.configure(width=320,height=160);self.viewport.pack(fill="both",expand=True,pady=(4,3))
-        transport=tk.Frame(center,bg=BG);transport.pack(fill="x")
+        self.viewport=Viewport(view_region,self.select_joint,self.anchor_picked);self.viewport.canvas.configure(width=320,height=160);self.viewport.pack(fill="both",expand=True,pady=(4,3))
+        transport=command_strip(timeline_region,LOOK.c,height=32,padx=0)
         def control(text,fn,edit=True,accent=False,side="left"):
             button=tk.Button(transport,text=text,command=lambda:self.invoke(fn),bg=LOOK.c["button"] if accent else LOOK.c["panel_hover"],
                 fg=LOOK.c["on_button"] if accent else FG,activebackground=LOOK.c["button_hover"] if accent else LOOK.c["active"],activeforeground=LOOK.c["on_button"] if accent else FG,disabledforeground=MUTED,
@@ -270,20 +282,20 @@ class Editor:
         tk.Label(transport,textvariable=self.v["time"],font=("Consolas",10),bg=BG,fg=FG).pack(side="left",padx=8)
         control("+",lambda:self.timeline.zoom_by(1.5),edit=False,side="right")
         control("−",lambda:self.timeline.zoom_by(1/1.5),edit=False,side="right")
-        timeline_actions=ttk.Frame(center);timeline_actions.pack(fill="x")
+        timeline_actions=transport
         self.btn(timeline_actions,"IN",lambda:self.range_edge(0),self.clip_buttons)
         self.btn(timeline_actions,"OUT",lambda:self.range_edge(1),self.clip_buttons)
         self.btn(timeline_actions,"Recortar",self.trim_selected,self.clip_buttons)
         self.btn(timeline_actions,"Dividir",self.split,self.clip_buttons)
         self.btn(timeline_actions,"Velocidad",self.speed,self.clip_buttons)
-        timeline_actions2=ttk.Frame(center);timeline_actions2.pack(fill="x")
+        timeline_actions2=timeline_actions
         self.btn(timeline_actions2,"Repetir",self.repeat,self.clip_buttons)
         self.btn(timeline_actions2,"Invertir",self.reverse,self.clip_buttons)
         self.btn(timeline_actions2,"Unir",self.join,self.clip_buttons)
         self.btn(timeline_actions2,"+ Marca",self.marker,self.clip_buttons)
-        ttk.Label(center,textvariable=self.v["range"],style="Muted.TLabel").pack(anchor="w")
-        self.timeline=TimelineView(center,self.seek,self.range_changed,self.trim,self.select_track)
-        self.timeline.pack(fill="x")
+        ttk.Label(timeline_region,textvariable=self.v["range"],style="Muted.TLabel").pack(anchor="w")
+        self.timeline=TimelineView(timeline_region,self.seek,self.range_changed,self.trim,self.select_track)
+        self.timeline.pack(fill="both",expand=True)
         # Right inspector.
         self.tabs=ttk.Notebook(right);self.tabs.pack(fill="both",expand=True)
         adjustments=self.scrolling_tab("Ajustes");objects=self.scrolling_tab("Objetos");rig=self.scrolling_tab("Rig")

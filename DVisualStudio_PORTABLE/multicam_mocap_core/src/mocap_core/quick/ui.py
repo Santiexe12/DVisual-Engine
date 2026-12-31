@@ -92,16 +92,16 @@ class Quick(W.QMainWindow):
         self.face_window=None
         self.setWindowTitle("D’Visual Engine / Motion Studio")
         self.resize(1120,700);self.setMinimumSize(780,580)
-        self.setStyleSheet("""
-        QWidget{background:#101b2a;color:#e7eef9;font-size:13px}
-        QPushButton,QComboBox,QSpinBox,QListWidget{background:#1d3044;border:1px solid #32485f;border-radius:5px;padding:7px}
-        QPushButton:hover{background:#294960}
-        QPushButton:disabled,QComboBox:disabled{color:#718398;background:#142131}
-        QPushButton#primary{background:#51cdb8;color:#102b2c;font-weight:bold}
-        QPushButton#primary:disabled{background:#24433f;color:#76918e}
-        QLabel#title{font-size:24px;font-weight:bold}
-        QLabel#muted{color:#a9bfd4}
-        QListWidget::item:selected{background:#2a5269}
+        from workspace.studio import StudioLook
+        from workspace.hud import qt_stylesheet, button_colors
+        c=StudioLook("motion").c
+        b=button_colors(c,c["button"],c["on_button"])
+        self.setStyleSheet(qt_stylesheet(c)+f"""
+        QPushButton#primary:enabled {{background:{b['bg']};color:{b['fg']};font-weight:bold}}
+        QPushButton#primary:hover:enabled {{background:{b['hover']};color:{b['hover_fg']}}}
+        QPushButton#primary:pressed {{background:{b['pressed']};color:{b['pressed_fg']}}}
+        QLabel#title {{font-size:24px;font-weight:bold}}
+        QLabel#muted {{color:{c['muted']}}}
         """)
         self.store=TakeStore()
         self.controller=SessionController(self.store)
