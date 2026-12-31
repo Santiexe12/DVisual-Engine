@@ -230,6 +230,7 @@ class Audio:
     def __init__(self):
         self.cancel = threading.Event()
         self.thread = None
+        self.device_lock = threading.Lock()
         self.error = None
         self.generation = 0
 
@@ -239,25 +240,26 @@ class Audio:
 
     def play(self, decoded, position):
         self.stop()
-        previous = self.thread
         self.cancel = event = threading.Event()
         generation = self.generation
         self.error = None
         started = time.monotonic()
         def run():
-            if previous is not None and previous.is_alive():
-                previous.join(timeout=1.2)
-                if previous.is_alive():
-                    if generation == self.generation:
-                        self.error = "Audio device busy"
-                    return
-            if event.is_set():
+            # A chain of rapid pause/play calls must never bypass an older
+            # native worker that is still releasing a blocked audio device.
+            if event.is_set():return
+            if not self.device_lock.acquire(timeout=1.2):
+                if generation == self.generation and not event.is_set():
+                    self.error = "Audio device busy"
                 return
-            offset = max(0, int((position + time.monotonic() - started) * RATE)) * 2
             try:
+                if event.is_set():return
+                offset = max(0, int((position + time.monotonic() - started) * RATE)) * 2
                 native_audio(decoded.pcm[offset:], event)
             except (OSError, RuntimeError, ImportError) as error:
                 if generation == self.generation and not event.is_set():
                     self.error = str(error)
+            finally:
+                self.device_lock.release()
         self.thread = threading.Thread(target=run, name="DVisualGuideAudio", daemon=True)
         self.thread.start()

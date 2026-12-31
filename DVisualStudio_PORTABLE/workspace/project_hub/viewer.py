@@ -79,7 +79,7 @@ def capture(widget):
     if hasattr(widget,'dv_rec'):return
     widget.dv_rec=Recorder(widget)
     for key,fn in [('F8',lambda:snapshot(widget)),('F9',widget.dv_rec.toggle)]:
-        shortcut=G.QShortcut(G.QKeySequence(key),widget)
+        shortcut=(getattr(G,"QShortcut",None) or W.QShortcut)(G.QKeySequence(key),widget)
         shortcut.activated.connect(fn)
 
 class Compare(W.QWidget):

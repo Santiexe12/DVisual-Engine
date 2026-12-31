@@ -295,7 +295,7 @@ class Workspace:
                                   lambda:self.update_action.start(w,update_button,update_status),anchor="w")
         update_button.pack(fill="x",padx=16,pady=(8,3))
         update_status.pack(anchor="w",padx=16,pady=(0,4))
-        self.button(w,"Cerrar",lambda:None if self.update_action.busy else w.destroy()).pack(anchor="e",padx=16,pady=7)
+        self.button(w,"Cerrar",lambda:self.update_action.request_cancel() if self.update_action.busy else w.destroy()).pack(anchor="e",padx=16,pady=7)
         self.label(w,tr2("Versión interna ","Internal version ")+read_version(ROOT),9,color=c["muted"]).pack(anchor="w",padx=16,pady=(0,12))
     def change_language(self,code,window):
         if self.update_action and self.update_action.busy:return
@@ -412,7 +412,7 @@ class Workspace:
         self.root.after(500,self.tick)
     def close(self):
         if self.update_action and self.update_action.busy:
-            self.notice(tr2("Espera a que termine la actualización.","Wait for the update to finish."))
+            self.update_action.request_cancel()
             return
         if getattr(getattr(self,'hub',None),'busy',False):
             self.notice(tr2("Espera a que termine la operación o cancélala desde Gestionar.","Wait for the operation or cancel it in Manage."))

@@ -131,7 +131,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(set(launcher.MODULES),set(old)|{"folder_optimizer","npc","voice"})
         for k in STUDIOS:
             for plat in ("posix","nt"):
-                argv,cwd,env=launcher.launch_spec(k,plat);self.assertTrue(cwd.is_dir());self.assertTrue(Path(env["PYTHONPATH"]).is_dir())
+                argv,cwd,env=launcher.launch_spec(k,plat);self.assertTrue(cwd.is_dir());self.assertTrue(all(Path(part).is_dir() for part in env["PYTHONPATH"].split(os.pathsep)))
                 if plat=="nt":self.assertTrue((cwd/argv[-1]).is_file())
         # Real Desktop registration, mock subprocess only (no modules/third-party apps launched).
         import importlib

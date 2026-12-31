@@ -102,11 +102,12 @@ class Camera:
         self.thread.start()
 
     def run(self,index,low):
-        import cv2
-        from ..capture.backend import OpenCVCameraSource,default_backends
-        source=OpenCVCameraSource("local",default_backends()[0],index,
-            dict(width=640 if low else 1280,height=480 if low else 720,fps=24,fourcc="MJPG",lock_controls=False))
+        source=None
         try:
+            import cv2
+            from ..capture.backend import OpenCVCameraSource,default_backends
+            source=OpenCVCameraSource("local",default_backends()[0],index,
+                dict(width=640 if low else 1280,height=480 if low else 720,fps=24,fourcc="MJPG",lock_controls=False))
             source.open()
             misses=0
             n=last=-1
@@ -134,8 +135,10 @@ class Camera:
             try:self.queue.get_nowait()
             except Empty:pass
             self.queue.put(exc)
-        finally:source.release()
+        finally:
+            if source is not None:source.release()
 
-    def close(self):
+    def close(self,wait=True):
         self.stop.set()
-        self.thread.join(2)
+        if wait:self.thread.join(2)
+        return not self.thread.is_alive()

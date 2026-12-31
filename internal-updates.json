@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "channel": "internal",
-  "version": "31.3.1",
+  "version": "31.3.2",
   "files": [
     {
       "path": "desktop/internal-version.json",
-      "sha256": "5b925d29ffde26dba3f8eee708f0bf060352fab89457af7e2f4aa72da5c5f77b",
+      "sha256": "eeea7b112832f598ead5e4788c02b52c4396d114b26e6396b12da874ba144e21",
       "bytes": 21
     },
     {
       "path": "desktop/internal_update.py",
-      "sha256": "381d0ef002cfa15af42e5e033680129ef607e95640e52b49f2cf4e0fbadbdd44",
-      "bytes": 13924
+      "sha256": "c74cc9a0062bff8ccb8645b78c98947498297813b9705aad3da556110f664516",
+      "bytes": 15030
     },
     {
       "path": "launcher.py",
@@ -45,8 +45,8 @@
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/perception.py",
-      "sha256": "d797fbc0a7e0ba7faf0c3c0c727871a3f24fdd4817a85b0498ce4a9369bfd411",
-      "bytes": 5659
+      "sha256": "aa04e022d5143527d9b05bd1697f3ef96cf71a4e72e07bd4c304d133c8c4b4fe",
+      "bytes": 5790
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/project.py",
@@ -60,8 +60,8 @@
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/ui.py",
-      "sha256": "7ba7558b670ade94bef4fc5690d4e578b592867d85baf5aa89ba47c125a02578",
-      "bytes": 50502
+      "sha256": "f80a87c579f9963babf692915c55d892d38eaac3e8b3cb73ad11c8ec7138beaa",
+      "bytes": 51059
     },
     {
       "path": "multicam_mocap_core/src/mocap_core/face_mapping/views.py",
@@ -125,8 +125,8 @@
     },
     {
       "path": "workspace/guide_assets.py",
-      "sha256": "a282aa6f6f5cf606065894533cff38778f26cc216885b3f0059105a808d1b5f3",
-      "bytes": 6649
+      "sha256": "47cb79f312e512c7953040d5290d448d07ed380abfe83db05a5bf7549a2deff5",
+      "bytes": 8204
     },
     {
       "path": "workspace/guide_context.py",
@@ -135,23 +135,38 @@
     },
     {
       "path": "workspace/guide_player.py",
-      "sha256": "a1a9c0ff3551ee8f151bc1df04b5625e92e0a2517a38181548c8564c1f1d334c",
-      "bytes": 10269
+      "sha256": "b1455005244cf139994c7de00dcb2fe7ac54ef21ac6f87b4a487a54efed34d76",
+      "bytes": 10450
     },
     {
       "path": "workspace/ui.py",
-      "sha256": "4234612c70fcd6e103abb38664a7d25b4d3ad9da09a9f6def5c430c59aa7abe6",
-      "bytes": 28892
+      "sha256": "b82aa05bd8c7ab188f558e75cdd90f1b8f2c91c77a3d89c33720adf61048e96f",
+      "bytes": 28866
     },
     {
       "path": "workspace/update_ui.py",
-      "sha256": "98b97ebc771a5d6594e94e42ec12b13f536b4f87db459a210e48fc533805d7d6",
-      "bytes": 4939
+      "sha256": "cd9f68e173cb6c5b0dac5332f589a30f79cccec5ce0ebee2a6c4cfb2a9d985c8",
+      "bytes": 6111
     },
     {
       "path": "workspace/visual_guide.py",
       "sha256": "0d64ca25084500688ef91efef3977c8613b802215780631dead3bb2bc752b8a1",
       "bytes": 17730
+    },
+    {
+      "path": "desktop_manager.py",
+      "sha256": "0b82a241e7951aa94c65659a166e802226f0ed4959980dab3db4adca4c177ad6",
+      "bytes": 25480
+    },
+    {
+      "path": "qtui/bridge.py",
+      "sha256": "0e550efe62efed4bd68e9c6c343562c2fe67458113337d5a62464c69cf1d4c41",
+      "bytes": 73581
+    },
+    {
+      "path": "workspace/project_hub/viewer.py",
+      "sha256": "770c3c596750df70b3763b4805fd100f73a39773d1d09d396b88431a901b30b2",
+      "bytes": 6511
     }
   ]
 }

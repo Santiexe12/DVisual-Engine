@@ -2,12 +2,14 @@
 """Versioned, hash-verified optional tutorial media. No network on import."""
 from __future__ import annotations
 
+from contextlib import contextmanager
+import errno
 import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import tempfile
+import time
 import zipfile
 from urllib.request import build_opener
 
@@ -56,6 +58,31 @@ def clip_path(clip, lang, meta=None):
     return path
 
 
+@contextmanager
+def media_lock(root, cancel, timeout=120):
+    """Wait for another studio's media installation without blocking the UI."""
+    deadline = time.monotonic() + timeout
+    while True:
+        if cancel.is_set():
+            raise InterruptedError("Visual guide download canceled")
+        lease = lock(root)
+        try:
+            lease.__enter__()
+        except OSError as exc:
+            # Only contention is retryable, not permissions or unsafe paths.
+            if exc.errno not in (errno.EAGAIN, errno.EWOULDBLOCK) and not (os.name == "nt" and exc.errno == errno.EACCES):
+                raise
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Visual guide is busy; retry after the other studio finishes") from exc
+            cancel.wait(.25)
+            continue
+        try:
+            yield
+        finally:
+            lease.__exit__(None, None, None)
+        return
+
+
 def install(meta, cancel, progress=lambda done, total: None, fetch=None, root=None):
     """Download in a worker; validate every file and commit the complete directory."""
     root = root or cache_root()
@@ -67,16 +94,17 @@ def install(meta, cancel, progress=lambda done, total: None, fetch=None, root=No
         if cancel.is_set():
             raise InterruptedError("Visual guide download canceled")
     # A separate, local lock prevents concurrent studio processes from replacing the same pack.
-    with lock(root):
-        if (target.is_dir() and not target.is_symlink()
-                and digest(safe_path(target, "manifest.json")) == meta["manifest_sha256"]):
-            # Recheck payloads when repairing rather than trusting the marker alone.
-            try:
-                if all(digest(safe_path(target, item["path"])) == item["sha256"]
-                       for clip in meta["clips"] for item in clip["files"].values()):
-                    return target
-            except (OSError, ValueError):
-                pass
+    with media_lock(root, cancel):
+        check_cancel()
+        # A partially deleted cache must be repairable, including missing manifest.
+        try:
+            if (target.is_dir() and not target.is_symlink()
+                    and digest(safe_path(target, "manifest.json")) == meta["manifest_sha256"]
+                    and all(digest(safe_path(target, item["path"])) == item["sha256"]
+                            for clip in meta["clips"] for item in clip["files"].values())):
+                return target
+        except (OSError, ValueError):
+            pass
         with tempfile.TemporaryDirectory(prefix=".guide-", dir=root) as temp:
             stage = Path(temp)
             archive = stage / "media.zip"
@@ -92,7 +120,16 @@ def install(meta, cancel, progress=lambda done, total: None, fetch=None, root=No
                         body = fetch(name, part["size"])
                     else:
                         with build_opener(NoRedirect).open(SOURCE + name, timeout=18) as response:
-                            body = response.read(part["size"] + 1)
+                            body = bytearray()
+                            deadline = time.monotonic() + 60
+                            while len(body) <= part["size"]:
+                                check_cancel()
+                                if time.monotonic() >= deadline:
+                                    raise TimeoutError("Visual guide download timed out")
+                                chunk = response.read1(min(65536, part["size"] + 1 - len(body)))
+                                if not chunk:
+                                    break
+                                body.extend(chunk)
                     if (len(body) != part["size"] or
                             hashlib.sha256(body).hexdigest() != part["sha256"]):
                         raise ValueError("Visual guide download integrity check failed")

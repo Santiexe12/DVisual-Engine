@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import stat
+import time
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, build_opener
 
@@ -105,16 +106,32 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(path, limit):
+def _check_cancel(cancel):
+    if cancel is not None and cancel.is_set():
+        raise InterruptedError("Internal update canceled before commit")
+
+
+def fetch(path, limit, cancel=None):
+    _check_cancel(cancel)
     if path != CATALOG:
         if not path.startswith("DVisualStudio_PORTABLE/"):
             raise ValueError("Invalid download path")
         validate_path(path.removeprefix("DVisualStudio_PORTABLE/"))
     with build_opener(NoRedirect).open(SOURCE + quote(path, safe="/"), timeout=18) as response:
-        body = response.read(limit + 1)
+        body = bytearray()
+        deadline = time.monotonic() + 60
+        while len(body) <= limit:
+            _check_cancel(cancel)
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Internal update download timed out")
+            chunk = response.read1(min(65536, limit + 1 - len(body)))
+            if not chunk:
+                break
+            body.extend(chunk)
     if len(body) > limit:
         raise ValueError("Update download exceeds its limit")
-    return body
+    _check_cancel(cancel)
+    return bytes(body)
 
 
 @dataclass(frozen=True)
@@ -240,14 +257,17 @@ def recover(root):
     return True
 
 
-def check(root, download=fetch):
+def check(root, download=fetch, cancel=None):
+    _check_cancel(cancel)
     root = Path(root).resolve()
     recovered = recover(root)
-    label, entries = catalog(download(CATALOG, 256 * 1024))
+    label, entries = catalog(fetch(CATALOG, 256 * 1024, cancel) if download is fetch else download(CATALOG, 256 * 1024))
+    _check_cancel(cancel)
     if version_key(label) < version_key(read_version(root)):
         return Plan(read_version(root), (), (), recovered=recovered)
     todo, present = [], []
     for entry in entries:
+        _check_cancel(cancel)
         current = digest(safe_path(root, entry.path))
         if current != entry.sha256:
             todo.append(entry)
@@ -290,7 +310,8 @@ def _installed_metadata(root, entries):
     return result
 
 
-def apply(root, plan, download=fetch):
+def apply(root, plan, download=fetch, cancel=None):
+    _check_cancel(cancel)
     if not plan.entries and not plan.repair_inventory:
         raise ValueError("No update is pending")
     root = Path(root).resolve()
@@ -308,7 +329,9 @@ def apply(root, plan, download=fetch):
             names = []
             for entry in plan.entries:
                 validate_path(entry.path)
-                body = download("DVisualStudio_PORTABLE/" + entry.path, entry.size)
+                _check_cancel(cancel)
+                path = "DVisualStudio_PORTABLE/" + entry.path
+                body = fetch(path, entry.size, cancel) if download is fetch else download(path, entry.size)
                 if len(body) != entry.size or hashlib.sha256(body).hexdigest() != entry.sha256:
                     raise ValueError(f"Update checksum mismatch: {entry.path}")
                 if entry.path == VERSION and json.loads(body) != {"version": plan.version}:
@@ -316,6 +339,7 @@ def apply(root, plan, download=fetch):
                 _write(pending / "new" / entry.path, body)
                 names.append(entry.path)
             for entry in plan.inventory:
+                _check_cancel(cancel)
                 if entry.path not in names and digest(safe_path(root, entry.path)) != entry.sha256:
                     raise ValueError(f"Files changed since the last check: {entry.path}")
             for name, body in _installed_metadata(root, plan.inventory).items():
@@ -327,6 +351,7 @@ def apply(root, plan, download=fetch):
                 names.append(VERSION)
             state = {}
             for name in names:
+                _check_cancel(cancel)
                 original = safe_path(root, name)
                 state[name] = original.exists()
                 if state[name]:
@@ -334,6 +359,8 @@ def apply(root, plan, download=fetch):
                     saved.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(original, saved)
                     os.chmod(pending / "new" / name, stat.S_IMODE(original.stat().st_mode))
+            # Cancellation is honored only before the atomic replacement begins.
+            _check_cancel(cancel)
             _write(pending / "journal.tmp", json.dumps(state).encode("utf-8"))
             os.replace(pending / "journal.tmp", pending / "journal.json")
             for name in names:

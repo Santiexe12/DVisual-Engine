@@ -113,7 +113,7 @@ class Internationalization(unittest.TestCase):
             self.assertIn("Get-FileHash",text)
         linux=(source/"linux/online_start.sh").read_text()
         self.assertIn("DV_LANGUAGE",linux);self.assertIn("sha256sum --quiet -c APP_SHA256.txt",linux)
-        self.assertIn("0.25-$hash",linux)
+        self.assertIn("0.31.0-$hash",linux)
 
 @unittest.skipUnless(QT,"Requires Qt (--qt); test uses offscreen Qt")
 class QtLanguage(unittest.TestCase):

@@ -113,6 +113,7 @@ class Window(PaintPanel,W.QMainWindow):
         self.cancel=threading.Event()
         self.task=self.infer=None
         self.camera=self.detector=self.packet=self.recording=self.take=self.basis=None
+        self.retiring_camera=None
         self.ptr=Pointer()
         self.s=Session()
         self.core=CharacterCore()
@@ -412,7 +413,10 @@ class Window(PaintPanel,W.QMainWindow):
         self.finish_paint()
         self.surface=None
         if self.camera:
-            self.camera.close()
+            # Camera reads and driver release belong to the producer thread.
+            # A slow driver must not block the Qt event loop.
+            self.retiring_camera=self.camera
+            self.camera.close(wait=False)
             self.camera=None
         if self.detector:
             self.pool.submit(self.detector.close)
@@ -485,6 +489,11 @@ class Window(PaintPanel,W.QMainWindow):
             if self.recording:self.toggle_record()
             else:self.stop_camera()
             return
+        if self.retiring_camera is not None:
+            if self.retiring_camera.thread.is_alive():
+                self.status.setText(tr("Esperando que la cámara se libere. Reintenta en unos segundos.","Waiting for the camera to release. Retry in a few seconds."))
+                return
+            self.retiring_camera=None
         allowed=self.authorize()
         if allowed is None:return
         def start(detector):

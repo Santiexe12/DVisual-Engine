@@ -178,7 +178,7 @@ try {
     $bytes=[IO.File]::ReadAllBytes($sourcePath)
     $sha=[Security.Cryptography.SHA256]::Create()
     try{$actual=[BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-','').ToLowerInvariant()}finally{$sha.Dispose()}
-    if($actual -ne 'cbdc4d18b8438bdd351cd06f4f262dd11bc6a87c11f7accd7dfeb5020883f63f'){throw (DV-Text 'El script de instalacion no coincide con esta version. Extrae nuevamente el ZIP completo.')}
+    if($actual -ne 'd54de77c1047a9c2b7c80b3582d46d2572aa75ec4466e8075666c789e56d72b6'){throw (DV-Text 'El script de instalacion no coincide con esta version. Extrae nuevamente el ZIP completo.')}
     $code=[Text.Encoding]::UTF8.GetString($bytes)
     $setupBlock=[ScriptBlock]::Create($code)
     $match=[regex]::Match($code,'(?ms)^\$workerCode=@''\r?\n(.*?)\r?\n''@\s*$')

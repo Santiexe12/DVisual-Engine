@@ -1,6 +1,6 @@
 """Desktop adapter shared by Windows and Linux; packaged runtimes are immutable."""
 from __future__ import annotations
-import hashlib,json,os,subprocess,sys,threading,queue,traceback,datetime
+import hashlib,json,os,subprocess,sys,threading,queue,traceback,datetime,time
 from pathlib import Path
 import bundled_runtime as bundle
 if __name__=="__main__" and os.name=="nt":
@@ -78,7 +78,28 @@ def npc_log(message):
     # Capture diagnostic details even if no editor process could start.
     with (LOG/"npc-startup.log").open("a",encoding="utf-8",errors="replace") as f:
         f.write(datetime.datetime.now().isoformat(timespec="seconds")+" "+str(message)+"\n")
-def check(name,exe):
+def probe_process(args,cancel=None,timeout=45,**kwargs):
+    if cancel is None:
+        return subprocess.run(args,timeout=timeout,**kwargs)
+    if cancel.is_set():raise InterruptedError("Comprobación cancelada")
+    deadline=time.monotonic()+timeout
+    with subprocess.Popen(args,**kwargs) as proc:
+        try:
+            while True:
+                if cancel.is_set():raise InterruptedError("Comprobación cancelada")
+                remaining=deadline-time.monotonic()
+                if remaining<=0:raise subprocess.TimeoutExpired(args,timeout)
+                try:
+                    out,err=proc.communicate(timeout=min(.25,remaining))
+                    return subprocess.CompletedProcess(args,proc.returncode,out,err)
+                except subprocess.TimeoutExpired:
+                    continue
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
+def check(name,exe,cancel=None,timeout=45):
     if not exe.is_file():
         if name=="npc":npc_log("No encontrado: "+str(exe))
         return False
@@ -88,16 +109,25 @@ def check(name,exe):
         args=[str(exe),"-c","import sys,struct,tkinter;assert "+version+" and struct.calcsize('P')==8;"+probe]
         if name=="npc":
             npc_log("Comprobando: "+str(exe))
-            result=subprocess.run(args,cwd=ROOT/folder,env=env_for(folder),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=FLAGS,timeout=45)
+            result=probe_process(args,cancel,timeout,cwd=ROOT/folder,env=env_for(folder),stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=FLAGS)
             npc_log("Resultado "+str(result.returncode)+": "+(result.stdout or b"").decode("utf-8",errors="replace"))
         else:
-            result=subprocess.run(args,cwd=ROOT/folder,env=env_for(folder),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=FLAGS,timeout=45)
+            result=probe_process(args,cancel,timeout,cwd=ROOT/folder,env=env_for(folder),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=FLAGS)
         return result.returncode==0
+    except InterruptedError:raise
     except (OSError,subprocess.TimeoutExpired) as e:
         if name=="npc":npc_log(str(e))
         return False
-def ready(name):
-    return next((p for p in candidates(name) if check(name,p)),None)
+def ready(name,cancel=None):
+    if cancel is None:
+        return next((p for p in candidates(name) if check(name,p)),None)
+    deadline=time.monotonic()+90
+    for p in candidates(name):
+        if cancel.is_set():raise InterruptedError("Comprobación cancelada")
+        remaining=deadline-time.monotonic()
+        if remaining<=0:raise TimeoutError("La comprobación del entorno agotó el tiempo disponible.")
+        if check(name,p,cancel,min(45,remaining)):return p
+    return None
 def lock_for(name):
     folder,lock,_,_=SPECS[name]
     return ROOT/folder/lock if lock else ROOT/"multicam_mocap_core"/"requirements-animation.lock"
@@ -121,7 +151,7 @@ def prepare(name,offline=False,repair=False):
     log=LOG/(group+".log")
     with log.open("a",encoding="utf-8") as f:
         def run(args):
-            subprocess.run([str(a) for a in args],stdout=f,stderr=subprocess.STDOUT,check=True,creationflags=FLAGS,env={k:v for k,v in os.environ.items() if k not in ("PYTHONPATH","PYTHONHOME")})
+            subprocess.run([str(a) for a in args],stdout=f,stderr=subprocess.STDOUT,check=True,creationflags=FLAGS,timeout=300,env={k:v for k,v in os.environ.items() if k not in ("PYTHONPATH","PYTHONHOME")})
         if not py.is_file():
             run([PYTHON,"-m","venv",base])
         args=[py,"-m","pip","--isolated","install","--require-hashes","--only-binary=:all:","--disable-pip-version-check","-r",lock_for(name)]
@@ -196,7 +226,7 @@ def module_worker(name,repair=False):
             w.destroy()
         return
     if name=="npc":npc_log("=== Inicio Alpha 0.12 / "+str(ROOT)+" ===")
-    w=tk.Tk();w.title("D’Visual — "+launcher.MODULES[name][1]);w.geometry("520x160")
+    w=tk.Tk();w.title("D’Visual — "+launcher.MODULES[name][1]);w.geometry("520x195")
     if name=="npc":
         def callback_error(typ,value,tb):
             npc_log("".join(traceback.format_exception(typ,value,tb)))
@@ -208,9 +238,19 @@ def module_worker(name,repair=False):
         w.report_callback_exception=callback_error
     label=ttk.Label(w,text="Comprobando entorno local…",wraplength=480);label.pack(padx=20,pady=22)
     bar=ttk.Progressbar(w,mode="indeterminate");bar.pack(fill="x",padx=20);bar.start()
-    q=queue.Queue();w.protocol("WM_DELETE_WINDOW",lambda:messagebox.showinfo("Preparación","Espera a que termine la operación.",parent=w))
+    q=queue.Queue();cancel=threading.Event();phase="probe"
+    def request_close():
+        if phase=="probe":
+            cancel.set()
+            label.config(text="Cancelando la comprobación…")
+            cancel_button.config(state="disabled")
+        else:
+            messagebox.showinfo("Preparación","Espera a que termine la operación.",parent=w)
+    cancel_button=ttk.Button(w,text="Cancelar",command=request_close)
+    cancel_button.pack(pady=10)
+    w.protocol("WM_DELETE_WINDOW",request_close)
     def task():
-        try:q.put(("ready",None if repair and name!="npc" else ready(name)))
+        try:q.put(("ready",None if repair and name!="npc" else ready(name,cancel)))
         except Exception as e:q.put(("error",str(e)))
     def install(offline):
         try:q.put(("launch",prepare(name,offline,repair)))
@@ -232,8 +272,10 @@ def module_worker(name,repair=False):
                 resource,paths=reg.resolve_resource(receipt["resource"]["resource_id"],receipt["resource"]["revision"],verify=False)
                 os.environ["DV_HANDOFF_ASSET"]=str(next(p for m,p in zip(resource["file_set"],paths) if m["role"]=="primary"))
     def poll():
+        nonlocal phase
         try:kind,value=q.get_nowait()
         except queue.Empty:w.after(100,poll);return
+        if cancel.is_set():w.destroy();return
         if kind=="ready" and value is None:
             if bundle.active():
                 messagebox.showerror("Componentes", "No se pudo cargar el estudio desde el entorno incluido. Consulta los registros y usa Diagnóstico y reparación.",parent=w)
@@ -243,12 +285,14 @@ def module_worker(name,repair=False):
             offline=(ROOT/"wheelhouse").is_dir()
             question="¿Preparar los componentes del estudio usando los archivos locales?" if offline else "Este estudio necesita algunos componentes para funcionar. ¿Descargarlos en una carpeta privada de DVisual? No se modifica tu instalación general de Python."
             if not messagebox.askyesno("Dependencias",question,parent=w):w.destroy();return
+            phase="install";cancel_button.config(state="disabled")
             label.config(text="Instalando dependencias verificadas por hash. Consulta el registro si falla.")
             threading.Thread(target=install,args=(offline,),daemon=True).start();w.after(100,poll);return
         if kind=="error":messagebox.showerror("Error",value,parent=w);w.destroy();return
         if repair:messagebox.showinfo("Reparación","Entorno privado comprobado.",parent=w);w.destroy();return
         folder,_,_,_,args=launcher.MODULES[name]
         if os.environ.get("DV_HANDOFF_ID") and kind!="handoff_done":
+            phase="handoff";cancel_button.config(state="disabled")
             label.config(text="Ejecutando transferencia nativa…")
             def transfer():
                 try:

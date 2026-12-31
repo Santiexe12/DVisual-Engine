@@ -13,14 +13,14 @@ from workspace.board import title_for
 from workspace.wallpaper import alpha_png
 class Integration(unittest.TestCase):
     def test_catalog(self):
-        self.assertEqual(len(STUDIOS),8)
+        self.assertEqual(len(STUDIOS),9)
         for catalog in (launcher.MODULES,dm.SPECS,INFO,NAMES,DESCRIPTIONS):
             self.assertEqual(set(catalog),set(STUDIOS))
         for k in ('npc','folder_optimizer'):
             argv,cwd,env=launcher.launch_spec(k,'nt')
             self.assertTrue((cwd/argv[-1]).is_file())
             self.assertEqual(title_for(k,INFO),NAMES[k])
-        self.assertEqual(dm.env_for('npc_drawer')['PYTHONPATH'],str(ROOT/'npc_drawer/src'))
+        self.assertEqual(dm.env_for('npc_drawer')['PYTHONPATH'],os.pathsep.join((str(ROOT),str(ROOT/'npc_drawer/src'))))
         self.assertEqual(dm.env_for('.')['PYTHONPATH'],str(ROOT))
     def test_existing_workspace(self):
         with tempfile.TemporaryDirectory() as t:

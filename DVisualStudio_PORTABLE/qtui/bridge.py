@@ -18,6 +18,7 @@ _STYLE={}
 _STYLE_MAP={}
 _GLOBAL=[]
 _DV_TRANSLATOR=None
+_IDLE_FLUSH=False
 def refresh_locale():
     global _DV_TRANSLATOR
     if APP is None:return
@@ -324,7 +325,7 @@ class Widget:
         self.opts.update(kw)
         q=self.q
         if "state" in kw:q.setEnabled(kw["state"]!="disabled")
-        if "font" in kw:q.setFont(qfont(kw["font"]))
+        if "font" in kw and q.font()!=qfont(kw["font"]):q.setFont(qfont(kw["font"]))
         if "cursor" in kw:
             q.setCursor({"hand2":Qt.PointingHandCursor,"fleur":Qt.SizeAllCursor,"crosshair":Qt.CrossCursor,"watch":Qt.WaitCursor}.get(kw["cursor"],Qt.ArrowCursor))
         if self.kind in ("Frame","Canvas","LabelFrame","Window"):
@@ -365,8 +366,9 @@ class Widget:
                     sheet+=rule+":hover:enabled {"+(";".join(([f"background-color:{hover}"] if hover else [])+([f"color:{hoverfg}"] if hoverfg else [])))+"}"
                 if disabled or disabled_bg:sheet+=rule+":disabled {"+(";".join(([f"color:{disabled}"] if disabled else [])+([f"background-color:{disabled_bg}"] if disabled_bg else [])))+"}"
                 if s.get("highlightcolor"):sheet+=rule+":focus {border-color:"+s["highlightcolor"]+";}"
-            self.q.setStyleSheet(sheet)
-        if "font" in s:self.q.setFont(qfont(s["font"]))
+            if self.q.styleSheet()!=sheet:self.q.setStyleSheet(sheet)
+        elif self.q.styleSheet():self.q.setStyleSheet("")
+        if "font" in s and self.q.font()!=qfont(s["font"]):self.q.setFont(qfont(s["font"]))
     def _manager(self,mode):
         if self._layout is None:
             self._layout=PackLayout(self.q) if mode=="pack" else W.QGridLayout(self.q)
@@ -401,7 +403,7 @@ class Widget:
     def columnconfigure(self,i,weight=0,**kw):self._manager("grid").setColumnStretch(i,weight)
     grid_columnconfigure=columnconfigure
     def after(self,ms,fn=None,*args):
-        if fn is None:return
+        if fn is None or self.dead:return
         token=str(next(_ids));timer=C.QTimer(self.q);timer.setSingleShot(True)
         def fire():
             self.timers.pop(token,None);timer.deleteLater()
@@ -453,7 +455,17 @@ class Widget:
             if obj.objectName() in WIDGETS:return WIDGETS[obj.objectName()]
             obj=obj.parentWidget()
     def update(self):app().processEvents()
-    update_idletasks=update
+    def update_idletasks(self):
+        # Tk's idle flush must not dispatch input, timers, or deferred deletion.
+        # Re-entering those callbacks during a shell rebuild can destroy widgets
+        # which are still being configured by the outer callback.
+        global _IDLE_FLUSH
+        if self.dead or _IDLE_FLUSH:return
+        _IDLE_FLUSH=True
+        try:
+            for event in (C.QEvent.PolishRequest,C.QEvent.LayoutRequest,C.QEvent.UpdateRequest):
+                C.QCoreApplication.sendPostedEvents(None,event)
+        finally:_IDLE_FLUSH=False
     def lift(self):self.q.raise_()
     def lower(self):self.q.lower()
     def protocol(self,k,fn):self.protocols[k]=fn
@@ -509,8 +521,10 @@ class Window(Widget):
     def grab_set(self):self.q.setWindowModality(Qt.ApplicationModal)
     def grab_release(self):self.q.setWindowModality(Qt.NonModal)
     def wait_window(self,w=None):
-        target=w or self;loop=C.QEventLoop()
-        timer=C.QTimer();timer.timeout.connect(lambda:loop.quit() if target.dead else None);timer.start(20)
+        target=w or self
+        if target.dead or self.dead:return
+        loop=C.QEventLoop()
+        timer=C.QTimer();timer.timeout.connect(lambda:loop.quit() if target.dead or self.dead else None);timer.start(20)
         (getattr(loop,"exec",None) or loop.exec_)();timer.stop()
     def mainloop(self):return (getattr(app(),"exec",None) or app().exec_)()
     def destroy(self):

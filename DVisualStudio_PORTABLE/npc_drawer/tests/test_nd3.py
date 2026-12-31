@@ -86,7 +86,7 @@ class ND3(unittest.TestCase):
         self.assertEqual(s.state["layout"]["studio_order"][-1],"npc");s.save()
         self.assertEqual(Store(p).state,s.state)
         a,cwd,env=launcher.launch_spec("npc","posix");self.assertEqual(a[-2:],["-m","npc_drawer.ui"])
-        self.assertEqual(cwd,ROOT);self.assertEqual(Path(env["PYTHONPATH"]),ROOT/"src")
+        self.assertEqual(cwd,ROOT);self.assertEqual([Path(part) for part in env["PYTHONPATH"].split(os.pathsep)],[ROOT.parent,ROOT/"src"])
         a,cwd,env=launcher.launch_spec("npc","nt");self.assertEqual(a[-1],"ABRIR_EDITOR.bat");self.assertTrue((cwd/a[-1]).exists())
         self.assertEqual(set(launcher.MODULES), {"character","motion","animation","facial","optimization","asset","folder_optimizer","npc","voice"})
 if __name__=="__main__":unittest.main()

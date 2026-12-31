@@ -34,8 +34,8 @@ if name=="workspace":
         def active(self):return None
         def open(self,key):return True
     w=tk.Tk();a=Workspace(w,Ctrl(),Store(Path(tmp.name)/"workspace.json"));w.geometry("1280x760")
-    settle();print("buttons",len(a.buttons));assert len(a.buttons)==9
-    a.navigate("studios");settle();assert len(a.buttons)==8
+    settle();print("buttons",len(a.buttons));assert len(a.buttons)==10
+    a.navigate("studios");settle();assert len(a.buttons)==9
     a.open_editor();settle();assert a.editor is not None
     a.editor.cancel();finish(w)
 else:
